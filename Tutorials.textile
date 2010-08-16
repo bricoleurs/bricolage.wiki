@@ -23,11 +23,11 @@ h2. Basic tutorials
 "Quick overview of Bricolage's user interface":http://wiki.github.com/bricoleurs/bricolage/getting-started-using-the-user-interface
 By ScottLanning
 
-Note jotted down on sending Mason code untouched through Bricolage's interpreter
-By ScottLanning
-Some quick notes on one approach to re-directing traffic when you launch a new site
+"Some quick notes on one approach to re-directing traffic when you launch a new site":http://wiki.github.com/bricoleurs/bricolage/tutorials-mass-re-direction
 By PhillipSmith
-Add Text::Textile to an element 'Rich Paragraph', a textile formatted paragraph including links, images and url's managed by Bricolage 
+
+"Add Text::Textile to an element 'Rich Paragraph', a textile formatted paragraph including links, images and url's managed by Bricolage":http://wiki.github.com/bricoleurs/bricolage/tutorials-using-textile 
 By ChristianHauser
-Create a "Hello, world!" remote webpage
+
+"Create a "Hello, world!" remote webpage":http://wiki.github.com/bricoleurs/bricolage/tutorials-creating-your-first-page
 By MikiJanosi 
