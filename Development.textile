@@ -12,6 +12,8 @@ These are the documents you should be familiar with if you intend to do Bricolag
 
 * "Starting a Project Branch":http://wiki.github.com/bricoleurs/bricolage/starting-a-project-branch: For those of you who want to undertake some major hacking.
 
+* "Build Aliases":http://wiki.github.com/bricoleurs/bricolage/build-aliases: Useful shell aliases to quickly and non-interactively rebuild a Bricolage installation.
+
 * "Git Hacks":http://wiki.github.com/bricoleurs/bricolage/git-hacks: Cool tricks. Please add your own!
 
 * "Contributing via Email":http://wiki.github.com/bricoleurs/bricolage/contributing-via-email: In case you don't want a GitHub account. Needs filling in by someone who actually decides to work this way.
