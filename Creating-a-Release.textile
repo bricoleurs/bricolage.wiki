@@ -63,13 +63,13 @@ Now that the new version of Bricolage is out free in the world, it's time to
 tag the release:
 
 <pre>
-git tag -a v2.0.0
+git tag v2.0.0
 git push --tags
 </pre>
 
 The tag is mainly kept for the purposes of record-keeping.
 
-At this point, you can add the next version to @inst/versions.txt@, change the version in @lib/Bric.pm@ and @README@, add a new section to the top of "@Bric::Changes@":changes and add a new directory to @inst/upgrade/@.
+At this point, you can add the next version to @inst/versions.txt@, change the version in @lib/Bric.pm@ and @README@, add a new section to the top of "@Bric::Changes@":changes and add a new directory to @inst/upgrade/@. You'll also want to create a milestone for the new version in "Lighthouse"(http://bricolage.lighthouseapp.com/projects/29601-bricolage/milestones).
 
 h3. Documentation Generation
 
