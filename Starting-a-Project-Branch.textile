@@ -40,6 +40,7 @@ Once you have finished developing your new feature (including tests, right?), ma
 <pre>
 git commit -m 'Event-triggered callbacks are ready to rock the house!'
 git checkout master
+git pull
 git pull . dev_event_cbs
 git push
 </pre>
