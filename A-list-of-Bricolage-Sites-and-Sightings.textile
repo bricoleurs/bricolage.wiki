@@ -38,6 +38,8 @@ active users producing static and dynamic content.
             <dd><cite>Jornal de Notícias,</cite> Porgugal's oldest newspaper, is published in full each morning by Bricolage.</dd>
             <dt><a href="http://www.kineticode.com" title="Visit Kineticode">Kineticode</a></dt>
             <dd>Kineticode, the leading provider of Bricolage-related consulting and support services, uses Bricolage to manage its Web site.</dd>
+            <dt><a href="http://www.konecranes.de/" title="Visit Konecranes">Konecranes</a></dt>
+            <dd>Konecranes is a leading provider of high-performance lifting solutions and maintenance services. The company, with 500 employees at 24 branches in Germany, has chosen Bricolage to manage all the content of its website.</dd>
             <dt><a href="http://www.lightlouver.com/" title="Visit LightLouver, LLC">LightLouver, LLC</a></dt>
             <dd>LightLouver, LLC is dedicated to creating the best daylighting and solar control products for commercial, institutional, and industrial buildings.</dd>
             <dt><a href="http://www.maccentral.com/" title="Visit MacCentral">MacCentral</a></dt>
@@ -91,8 +93,6 @@ title="Visit the Que Pasa WAP site">wap.que-pasa.co.uk</a>.</dd>
             <dd>Section15.ca sets out to give us a feminist take on Canadian history, as well as the country’s people, current events and culture. This site illustrates how Bricolage can easily handle the needs of content-rich Web sites with standard "Web 2.0" features like blogs and comments.</dd>
             <dt><a href="http://www.sportsnet.ca/" title="Visit Sportsnet.ca">Sportsnet.ca</a></dt>
             <dd>Sportsnet.ca — Canada’s regional cable sports network — provides up-to-the-minute sports news, statistics, scores and information on events, games and players.</dd>
-            <dt><a href="http://www.stahlkonecranes.de/" title="Visit Stahl Konecranes">Stahl Konecranes</a></dt>
-            <dd>Stahl Konecranes is a leading provider of high-performance lifting solutions and maintenance services. The company, with 500 employees at 24 branches in Germany, has chosen Bricolage to manage all the content of its website.</dd>
             <dt><a href="http://my.labschool.org/" title="Visit The Lab School of Washington">The Lab School of Washington</a></dt>
             <dt><a href="http://thetyee.ca" title="Visit The Tyee">The Tyee</a></dt>
             <dd>The Tyee is the independent alternative daily online newspaper based in British Columbia, Canada. It was developed to provide a platform for well written stories that <a href="http://thetyee.ca/About/Intro/" target="_blank">weren't getting covered</a> by the corporate media in BC.  Bricolage is used to manage over 7,000 articles and images, and is integrated with a separate commenting system, ad server and e-newsletter program.</dd>
