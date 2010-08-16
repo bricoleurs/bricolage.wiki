@@ -39,4 +39,4 @@ url[emburlkey]
 
 The formating is handled by the element template e.g. rich_paragraph.mc.
 
-<script src="http://gist.github.com/101376.js"></script>
+<script src="http://gist.github.com/101378.js"></script>
