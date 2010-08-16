@@ -75,4 +75,5 @@ I'll be writing some other entries for how to perform some common tasks, such as
 
 * [[Contributing a Bug Fix]]
 * [[Working with Branches]]
+* [[Starting a Project Branch]]
 * [[Git Hacks]]
