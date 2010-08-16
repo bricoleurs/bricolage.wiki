@@ -1,4 +1,3 @@
-
 h2. Use Text::Textile to format Paragraphs
 
 Ad Text::Textile to an element 'Rich Paragraph', a
@@ -39,3 +38,5 @@ url[emburlkey]
 
 
 The formating is handled by the element template e.g. rich_paragraph.mc.
+
+<script src="http://gist.github.com/101376.js"></script>
