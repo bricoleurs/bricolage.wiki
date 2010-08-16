@@ -1,3 +1,45 @@
+h2. Understanding Bricolage concepts
+
 "Discovering Bricolage":http://www.kineticode.com/docs/discovering_bricolage.pdf
 <br />
-by DavidWheeler
+by David Wheeler
+
+"Content Management with Bricolage":http://www.perl.com/pub/a/2004/08/27/bricolage.html
+<br />
+by David Wheeler August 27, 2004
+
+"Installing Bricolage":http://www.perl.com/pub/a/2004/10/28/bricolage_installation.html
+<br />
+by David Wheeler October 28, 2004
+
+"Bricolage Configuration Directives":http://www.perl.com/pub/a/2005/01/06/bricolage_configuration.html
+<br />
+by David Wheeler January 06, 2005
+
+"Document Modeling with Bricolage":http://www.perl.com/pub/a/2005/11/23/bricolage_analysis.html
+<br />
+by David Wheeler November 23, 2005
+
+"Distribution jobs, bric_queued, and bric_dist_mon":http://marc.info/?t=118962976800001&r=1&w=2
+<br />
+Mailing list thread October 2007
+
+h2. Technical documents
+
+"XML Schema Documentation for Bricolage":http://www.unit12.net/misc/bric-soap-schema-docs/assets.xsd.html
+<br />
+By Christian Niles
+
+h2. Articles, press and reviews
+
+"eWeek's Enterprise Apps review of Bricolage 1.8.1":http://www.eweek.com/article2/0,1759,1627959,00.asp
+<br />
+by By Jim Rapoza August 2, 2004
+
+h2. Historical documents
+
+"Industrial Strength Web Publishing":http://www.arachna.com/edu/talks/iswp/index.html
+<br />
+Ian Kallen July 2000
+<br />
+Delivered at the O'Reilly Open Source Conference in San Diego
