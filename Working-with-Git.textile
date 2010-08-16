@@ -65,7 +65,12 @@ git remote add upstream git://github.com/bricoleurs/bricolage.git
 git fetch upstream
 </pre>
 
-Anytime you want to merge in the latest changes from the upstream repository, just issue that @git fetch upstream@ command and you'll be good to go.
+Anytime you want to merge in the latest changes from the upstream repository, just issue the command @git pull upstream master@ to pull the latest from the master branch of the upstream repository and you'll be good to go. You should also push it up to your fork:
+
+<pre>
+git pull upstream master
+git push
+</pre>
 
 h3. Where to Go From Here
 
