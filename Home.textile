@@ -12,10 +12,12 @@ Some entry points to get you started with Bricolage.
 * [[Recommended reading]]
 * [[Installation tips]]
 * [[Tutorials]]
+* [[Bricolage Documentation]]
 * [[Admin menu guide]]
 * [[Glossary]]
 * [[Extending the user interface]]
 * [[Useful SQL]]
+
 
 h2. Getting the Source
 
