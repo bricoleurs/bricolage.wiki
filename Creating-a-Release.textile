@@ -82,22 +82,25 @@ The documentation is generated with the @podsite@ script (part of "Pod::Site":ht
 
 h4. In more detail
 
-Currently there is @/var/home/bricolage/src/update_devel_docs@ and a cron job set up to run it every night again. To get it to work, Pod::Site was installed, with @/var/home/bricolage/bin/podsite@ on the server, and @Pod::Simple@ got "patched":https://rt.cpan.org/Ticket/Display.html?id=45839 and installed.
+Currently there is @/var/home/bricolage/src/update_devel_docs@ and a cron job set up to run it every night again. To get it to work, Pod::Site was installed, with @/var/home/bricolage/perl5/bin/podsite@ on the server.
 
 So, after a minor release, all you have to do is SSH to bricolagecms.org and:
 
 <pre>
-cp bricolage.cc/www/downloads/bricolage-1.10.3.tar.gz .
-tar zxf bricolage-1.10.3.tar.gz
-cd bricolage-1.10.3
-/var/home/bricolage/bin/podsite \
-  --module-root . \
-  --module-name Bricolage \
-  --doc-root /var/home/bricolage/bricolage.cc/www/docs/1.10/api \
-  --base-uri /docs/1.10/api \
+cd src
+cp ../bricolage.cc/www/downloads/bricolage-2.0.0.tar.gz .
+tar zxf bricolage-2.0.0.tar.gz
+cd bricolage-2.0.0
+/var/home/bricolage/perl5/bin/podsite \
+  --doc-root /home/bricolage/bricolage.cc/www/docs/2.0/api \
+  --versioned-title \
+  --label 'API Browser' \
+  --replace-css --replace-js \
+  --base-uri /docs/2.0/api \
   --base-uri /docs/current/api \
-  --version-in lib/Bric.pm \
-  -e Bric::Biz::Site
+  --name Bricolage \
+  --main-module Bric \
+  --sample-module Bric::Admin
 </pre>
 
 The second @--base-uri@ option is only needed for the latest major release, so that the symlink from @/var/home/bricolage/bricolage.cc/www/docs/current@ to 1.10 will work properly. After a major release (2.0, 2.2, etc.), the symlink would need to be updated.
