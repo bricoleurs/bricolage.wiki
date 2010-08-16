@@ -2,22 +2,22 @@ __Before you jump into the tutorials, you'll probably want to ensure you've done
 
 h2. Screencast tutorials
 
-"Using a VMware image to evaluate Bricolage 1.10.3":http://bricolage.cc/news/announce/2007/10/01/vmware/
+"Using a VMware image to evaluate Bricolage 1.10.3":http://bricolagecms.org/news/announce/2007/10/01/vmware/
 By Cameron Miller and Phillip Smith
 
-"Uploading Media to the Web in Bricolage":http://www2.adams.edu/about/site/uploading/uploading.php
+"Uploading Media to the Web in Bricolage":http://www.adams.edu/about/site/uploading/uploading.php
 By Adams State College
 
-"Basic Website Creation in Bricolage":http://www2.adams.edu/about/site/basic/basic.php
+"Basic Website Creation in Bricolage":http://www.adams.edu/about/site/basic/basic.php
 By Adams State College
 
-"How to Create Links in Bricolage":http://www2.adams.edu/about/site/uploading/uploading.php
+"How to Create Links in Bricolage":http://www.adams.edu/about/site/uploading/uploading.php
 By Adams State College
 
-"Uploading Media to the Web":http://www2.adams.edu/about/site/howtolink/howtolink.php
+"Uploading Media to the Web":http://www.adams.edu/about/site/howtolink/howtolink.php
 By Adams State College
 
-"Creating a Menu Tree in Bricolage":http://www2.adams.edu/about/site/menu_trees/menu_trees.php
+"Creating a Menu Tree in Bricolage":http://www.adams.edu/about/site/menu_trees/menu_trees.php
 By Adams State College
 
 h2. Basic tutorials
