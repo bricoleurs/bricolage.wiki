@@ -4,6 +4,58 @@ DISCLAIMER: These tips are provided in the hopes that they will be useful, but d
 
 h3.  Bricolage 1.10.5
 
+h4. Fix Broken Checkouts
+
+Sometimes you'll be working in Bricolage, click an "Edit" link for a story, and get an error such as:
+
+<pre>
+Can't call method "allowed_desks" on an undefined value at
+/usr/local/bricolage/comp/widgets/story_prof/edit_meta.html line 342,
+<GEN211> line 165.
+</pre>
+
+This is because stories are placed on desks both by adding the desk ID to the story and by adding the story to a group for the desk, and only one of those ways is actually working. If you know the ID of the story, first check to make sure that the @desk__id@ and @workflow__id@ columns are both set to 0:
+
+<pre>
+SELECT workflow__id, desk__id
+  FROM story
+ WHERE id = $story_id;
+</pre>
+
+If either is not set to 0, but the story is supposed to be checked in, then set them to 0:
+
+<pre>
+UPDATE story
+   SET workflow__id = 0, desk__id = 0
+ WHERE id = $story_id;
+</pre>
+
+If both are properly set to 0 and you still get the error, then the problem is that the story is still in a desk asset group. You can see a list of stories in this state by running this query:
+
+<pre>
+SELECT sm.id, s.primary_uri
+  FROM story_member sm
+  JOIN story s ON s.id = sm.object_id
+  JOIN member m ON sm.member__id = m.id
+ WHERE s.desk__id = 0
+   AND m.grp__id IN ( SELECT asset_grp FROM desk );
+</pre>
+
+If you see some stories there, you can fix them with this query:
+
+<pre>
+DELETE FROM member WHERE id IN (
+   SELECT m.id
+     FROM story_member sm
+     JOIN story s ON s.id = sm.object_id
+     JOIN member m ON sm.member__id = m.id
+    WHERE s.desk__id = 0
+      AND m.grp__id IN ( SELECT asset_grp FROM desk )
+);
+</pre>
+
+If you're having this problem with media or templates, just replace "story" with "media" or "template" in the above queries.
+
 h4.  Delete old site groups 
 
 (that for some reason weren't removed from the database automatically when I deleted them using the Bricolage web interface)
