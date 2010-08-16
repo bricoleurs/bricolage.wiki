@@ -6,7 +6,7 @@ So you've been "hacking on Bricolage":start for a while, "fixed a few bugs":bugs
 [GSoC]http://code.google.com/soc/
 [callbacks]http://justatheory.com/bricolage/design/tasks_jobs_actions.html
 
-Bricolage development branches always start with the string "dev_". So if you were going to implement event-triggered callbacks, you might want to create a branch called "dev_event_cbs," like so:
+Bricolage development branches always start with the string "dev_". So if you were going to implement event-triggered callbacks, you might want to create a branch called "dev_event_cbs," like so (assuming that you're using Git 1.7):
 
 <pre>
 git checkout -b dev_event_cbs master
