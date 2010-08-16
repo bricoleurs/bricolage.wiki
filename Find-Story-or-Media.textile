@@ -1,0 +1,30 @@
+---+Find Story/Media Interface Links 
+
+Available in results of Find Story/Media search results.
+
+h3. Check Out 
+
+Check box on right used in conjunction with Check Out button at the bottom of the screen to Check Out Content.  Will appear as a name if Content is already Checked Out.
+
+h3. Log 
+
+A log of all Content activity including Saves, Versions, Check Ins, and Publishes.  Useful to see who/what went wrong for a bad piece of Content.  
+
+h3. Reactivate 
+
+Appears when “Included Deleted” box is checked in the Advanced Search.  Used with the Check Out button at the bottom of the screen to reactivate Deleted Content.
+
+h3. Republish 
+
+Check box on right used in conjunction with Published Checked button on bottom of the screen to publish Content.  A confirmation screen is required. Will appear as a name if Content is aleardy checked out.
+
+h3. Story Title 
+
+Click to Preview Content.
+
+h3. View 
+
+Allows user to see last version of the Content.
+
+
+-- Matt Rolf
