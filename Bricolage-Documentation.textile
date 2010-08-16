@@ -1,0 +1,48 @@
+ <h2>FAQ</h2>
+          <p>The Bricolage <a href="http://bricolagecms.org/docs/faq/" title="Bricolage FAQ">Frequently Asked Questions</a> address the evaluation of Bricolage, common errors and instalation issues, element administration, template administration, and more.</p>
+          <h2>Introduction</h2>
+          <p>O&#x2019;Reilly has published <a href="http://www.masonbook.com/book/appendix-d.mhtml" title="Content Mangement with Bricolage"><q>Content Management with Bricolage</q></a> as an appendix to its book, <cite>Embedding Perl in HTML with Mason</cite>. This introduction to Bricolage covers installation, concepts, element administration, and of course Mason templating.</p>
+          <h2>Tutorials</h2>
+          <p>Adams State College in Colorado uses Bricolage to power its site. The college maintains a <a href="http://www2.adams.edu/about/site/about_tutorials/about_tutorials.php">series of online Flash-based tutorials</a>. These are a great way to see Bricolage in action.</p>
+          <h2>HOWTOs</h2>
+          <p>A few <a href="http://bricolagecms.org/docs/howtos/" title="Bricoalge HOWTOs">HOWTOs</a> have been written by capable contributors and published here here on the Bricolage Website. They include:</p>
+        <div class="list">
+          <ul>
+            <li><a href="http://bricolagecms.org/docs/howtos/2004/09/18/separate_instance_config/" title="">Running Bricolage on the Same Machine as the Front-End Server</a>: Marhsall Roch details how to make your Bricolage and your delivery server happily coexist when they run on the same box.</li>
+            <li><a href="http://bricolagecms.org/docs/howtos/2004/04/19/virtual_host_config/" title="">How to run Bricolage on a Virtual Host and on Non-Standard Ports</a>: Michael Robinton explains what to do to run your Bricolage instance under a virtual host and on high ports.</li>
+            <li><a href="http://bricolagecms.org/docs/howtos/2003/01/18/include_images/" title="">How to Include Images in Your Stories</a>: Sandy R. address a common templating requirement.</li>
+          </ul>
+        </div>
+          <h2>Wiki</h2>
+          <p>The <a href="http://wiki.bricolage.cc/">wiki</a> is a repository of user-contributed documentation.  This will hopefully become a good place to find useful scripts and HOWTOs; if you struggle to figure something out, add a note to the wiki once you do!</p>
+          <h2>Online Documentation Browsers</h2>
+          <p>The complete Bricolage API &amp; command-line documentation is available for browsing online. Documentation browsers are available for all major releases of Bricolage, as well as the current development branch from the source code repository.</p>
+        <div class="list">
+          <ul>
+            <li><a href="http://bricolagecms.org/docs/current/api/" title="Current Stable Release Doc Browser">Current Stable Release</a></li>            <li><a href="http://bricolagecms.org/docs/1.10/api/" title="Bricolage 1.10 Doc Browser">Version 1.10</a></li>            <li><a href="http://bricolagecms.org/docs/1.8/api/" title="Bricolage 1.8 Doc Browser">Version 1.8</a></li>            <li><a href="http://bricolagecms.org/docs/1.6/api/" title="Bricolage 1.6 Doc Browser">Version 1.6</a></li>            <li><a href="http://bricolagecms.org/docs/1.4/api/" title="Bricolage 1.4 Doc Browser">Version 1.4</a></li>            <li><a href="http://bricolagecms.org/docs/1.2/api/" title="Bricolage 1.2 Doc Browser">Version 1.2</a></li>            <li><a href="http://bricolagecms.org/docs/1.0/api/" title="Bricolage 1.0 Doc Browser">Version 1.0</a></li>          </ul>
+        </div>
+          <h2>Installed Documentation</h2>
+          <p>Bricolage uses a form of embedded documentation called <q>POD</q> to document its API inside the Bricolage source files. If you have Bricolage installed then you can read the documentation using the perldoc command and a properly setup <code>$PERL5LIB</code> environment variable. For example:</p>
+          <pre>% PERL5LIB=/usr/local/bricolage perldoc Bric::Admin</pre>
+          <p>If you don&#x2019;t have Bricolage installed, feel free to browse the documentation <a href="http://bricolagecms.org/docs/current/api/" title="Current Stable Release Documentation Browser">online</a>.</p>
+          <h2>Entry Points</h2>
+          <h3>Administration</h3>
+        <div class="list">
+          <ul>
+            <li><a href="http://bricolagecms.org/docs/current/api/Bric::Admin" title="Bric::Admin Documentation">Bric::Admin</a>: The Admin Guide, which includes installation and configuration instructions.</li>            <li><a href="http://bricolagecms.org/docs/current/api/Bric::Security" title="Bric::Security Documentation">Bric::Security</a>: Information about Bricolage security.</li>            <li><a href="http://bricolagecms.org/docs/current/api/Bric::DBA" title="Bric::DBA Documentation">Bric::DBA</a>: The Database Admin Guide&#x2014;care and feeding of your PostgreSQL database made easy.</li>          </ul>
+        </div>
+          <h3>Usage</h3>
+        <div class="list">
+          <ul>
+            <li><a href="http://bricolagecms.org/docs/current/api/Bric::ElementAdmin" title="Bric::ElementAdmin Documentation">Bric::ElementAdmin</a>: The Element Admin Guide, which describes how to model documents by creating new Bricolage elements.</li>            <li><a href="http://bricolagecms.org/docs/current/api/Bric::AssetEditing" title="Bric::AssetEditing Documentation">Bric::AssetEditing</a>: Learn how to enter content into Bricolage.</li>            <li><a href="http://bricolagecms.org/docs/api/current/Bric::Alert" title="Bric::Alert Documentation">Bric::Alert</a>: The Bricolage Alert system explained.</li>          </ul>
+        </div>
+          <h3>Templating</h3>
+        <div class="list">
+          <ul>
+            <li><a href="http://bricolagecms.org/docs/current/api/Bric::Templates" title="Bric::Templates Documentation">Bric::Templates</a>: Learn to use the Mason templating system.</li>            <li><a href="http://bricolagecms.org/docs/current/api/Bric::AdvTemplates" title="Bric::AdvTemplates Documentation">Bric::AdvTemplates</a>: Advanced material on the Mason templating system.</li>            <li><a href="http://bricolagecms.org/docs/current/api/Bric::HTMLTemplate" title="Bric::HTMLTemplate Documentation">Bric::HTMLTemplate</a>: Introduction to the HTML::Template templating system.</li>          </ul>
+        </div>
+          <h3>Command-Line Programs</h3>
+        <div class="list">
+          <ul>
+            <li><a href="http://bricolagecms.org/docs/current/api/bric_soap" title="bric_soap Documentation">bric_soap</a>: The SOAP comman-line interface.</li>            <li><a href="http://bricolagecms.org/docs/current/api/bric_apachectl" title="bric_apachectl Documentation">bric_apachectl</a>: The Bricolage startup script.</li>            <li><a href="http://bricolagecms.org/docs/current/api/bric_dist_mon" title="bric_dist_mon Documentation">bric_dist_mon</a>: The Bricolage distribution monitor.</li>            <li><a href="http://bricolagecms.org/docs/current/api/bric_ftpd" title="bric_ftpd Documentation">bric_ftpd</a>: The Bricolage virtual FTP template server.</li>          </ul>
+        </div>
