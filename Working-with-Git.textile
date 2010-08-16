@@ -1,5 +1,3 @@
-h1. Overview
-
 Welcome to the Bricolage Git repository. We hope you enjoy your stay. In the bad old days, the Bricolage repository was hosted by "SourceForge CVS":CVS. Later we migrated to "Subversion":SVN, thanks to the generous hosting efforts of the "Perl.org":Perl team. Today, we're on GitHub, with all of the history we could put together from the old repositories intact and ready for you to get hacking. So what are you waiting for? "Fork":Fork and push!
 
 [CVS]http://bricolage.cvs.sourceforge.net/viewvc/bricolage/bricolage/
@@ -11,11 +9,11 @@ The Bricolage project follows the standard "GitHub model":Contribute for contrib
 
 [Contribute]http://github.com/guides/fork-a-project-and-submit-your-modifications
 
-h1. Contributing to Bricolage
+h2. Contributing to Bricolage
 
 Still with me? Okay then, let's get you started hacking on Bricolage. The "GitHub guide":Contribute for the standard fork/clone/push/pull request model of contributing is a great place to start, but we'll cover all the basics here, too, as well as various contribution scenarios (fixing bugs, adding features, updating documentation, etc.).
 
-h2. Getting Started
+h3. Getting Started
 
 First, you'll need a GitHub account. If you don't have one, go and "sign up now":Signup. I'll wait here while you do that…
 
@@ -40,6 +38,16 @@ Okay, lecture over, let's clone your fork of Bricolage. I'm assuming, of course,
 git clone git@github.com:username/bricolage.git
 </pre>
 
-Congratulations! You now have your very own Bricolage repository.
+Congratulations! You now have your very own Bricolage repository. Now you'll want to make sure that you can always pull down changes from the upstream canonical repository. To do so, do this:
 
-XXX More to come…
+<pre>
+cd bricolage
+git remote add upstream git://github.com/bricoleurs/bricolage.git 
+git fetch upstream
+</pre>
+
+Anytime you want to merge in the latest changes from the upstream repository, just issue that @get fetch upstream@ command and you'll be good to go.
+
+h3. Where to Go From Here
+
+I'll be writing some other entries for how to perform some common tasks, such as fixing a bug, adding a feature, or undertaking a major project, and how to send them upstream. As I write each one, I'll link to it from here.
