@@ -26,6 +26,7 @@ Now export the branch and create the distribution tarball.
 <pre>
 git checkout-index -af --prefix ~/Desktop/rev_2_0/
 cd ~/Desktop/rev_2_0/
+rm .gitignore
 make dist
 </pre>
 
