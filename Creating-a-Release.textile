@@ -15,8 +15,9 @@ git checkout master
 git pull
 git pull upstream master
 git push
-git checkout -b rev_2_0 master
-git push origin rev_2_0
+git checkout -b rev-2.0 master
+git push origin -u rev-2.0
+git push upstream -u rev-2.0
 </pre>
 
 h3. Creating the Tarball
