@@ -3,3 +3,6 @@ People and organizations that provide commercial Bricolage services:
 (Provide commercial Bricolage services? Add you name and link to the Wiki.)
 
 * "Kineticode":http://www.kineticode.com/
+* "Gossamer Threads":http://gossamer-threads.com/
+* "Pectopah Productions":http://pectopah.com/
+ * "Community Bandwidth":http://www.communitybandwidth.ca
