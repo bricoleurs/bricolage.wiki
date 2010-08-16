@@ -1,0 +1,41 @@
+---+Workspace Interface Links 
+
+Available by clicking on “My Workspace” at the top left.
+
+h3. Check In Drop Down 
+
+Drop down on the right that lets user Check In and move the Content to another Desk or the Shelf.  Used in conjunction with the Check In Assets button at the bottom of the screen.
+
+h3. Check In to . . . 
+
+Link at the top of each piece of Content that Checks In the Content to whatever Desk it is currently on.
+
+h3. Clone
+
+Create a copy of the Content.  Useful when the user needs to tweak the information on a Story, but also wants to Publish an old copy as an archive on the Web Server.
+
+h3. Delete
+
+Check box used to delete the Content.  Used in conjunction with the Delete Checked button at the bottom of the screen.  
+
+h3. Edit 
+
+Enter Story/Media Profile to edit the Content.
+
+h3. Log 
+
+A log of all Content activity including Saves, Versions, Check Ins, and Publishes.  Useful to see who/what went wrong for a bad piece of Content.  
+
+h3. Notes 
+
+View or add Notes about the current Version of the Content. 
+
+h3. Select All 
+
+Button that checks all Delete check boxes.
+
+h3. Story Title 
+
+Click to Preview Content.
+
+-- Matt Rolf
