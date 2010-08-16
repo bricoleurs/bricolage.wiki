@@ -2,6 +2,17 @@ Here you will find some useful SQL queries. The number beside the description te
 
 DISCLAIMER: These tips are provided in the hopes that they will be useful, but directly modifying the database can be disastrous. You run these commands at your own risk. Be sure to have a rollback plan.
 
+
+h3. Bricolage 2.0
+
+Had a scenario where a bunch of stories that were created with bric_soap had the wrong workflow. I used this to fix them:
+
+<pre>
+UPDATE public.story SET workflow__id = 101, desk__id = 101 where "primary_uri" LIKE '%themes%' AND "workflow__id" LIKE '%1027%' AND "desk__id" LIKE '%1027%'
+</pre>
+
+You'd want to replace the workflow__id and desk__id with the IDs that you're system uses for the workflow & desk your after. 
+
 h3.  Bricolage 1.10.5
 
 h4. Fix Broken Checkouts
