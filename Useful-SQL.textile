@@ -17,12 +17,12 @@ Can't call method "allowed_desks" on an undefined value at
 This is because stories are placed on desks both by adding the desk ID to the story and by adding the story to a group for the desk, and only one of those ways is actually working. If you know the ID of the story, first check to make sure that the @desk__id@ and @workflow__id@ columns are both set to 0:
 
 <pre>
-SELECT workflow__id, desk__id
+SELECT workflow__id, desk__id, usr__id
   FROM story
  WHERE id = $story_id;
 </pre>
 
-If either is not set to 0, but the story is supposed to be checked in, then set them to 0:
+If either the @workflow_id@ or @desk__id@ is not set to 0, but the story is supposed to be checked in, then set them to 0:
 
 <pre>
 UPDATE story
@@ -30,7 +30,13 @@ UPDATE story
  WHERE id = $story_id;
 </pre>
 
-If both are properly set to 0 and you still get the error, then the problem is that the story is still in a desk asset group. You can see a list of stories in this state by running this query:
+If @usr__id@ is not @NULL@ but the story is supposed to be checked in, then set it to @NULL@:
+
+<pre>
+UPDATE story SET usr_id = NULL WHERE id = $story_id;
+</pre>
+
+If @workflow__id@ and @desk__id@ are properly set to 0 and @usr__id@ is @NULL@ but you still get the error, then the problem is that the story is still in a desk asset group. You can see a list of stories in this state by running this query:
 
 <pre>
 SELECT sm.id, s.primary_uri
