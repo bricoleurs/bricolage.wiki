@@ -74,3 +74,4 @@ h3. Where to Go From Here
 I'll be writing some other entries for how to perform some common tasks, such as fixing a bug, adding a feature, working in a maintenance branch, merging between branches, and undertaking a major project—and how to send your contributions upstream. As I write each one, I'll link to it from here.
 
 * [[Contributing a Bug Fix]]
+* [[Working with Branches]]
