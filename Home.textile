@@ -1,11 +1,54 @@
-Welcome to the bricolage wiki!
+h1. Welcome to the Bricolage Wiki
+
+bq. Bricolage, an open-source enterprise-class content management and publishing system, greatly simplifies the complex tasks of creating, managing, and publishing the vast libraries of content essential to any organization. Includes advanced features such as fully-configurable workflows, customizable document types, multisite management capabilities, and comprehensive Perl- and PHP-based templating support. Built to support large organizations.
+
+If you're new to Bricolage be sure to visit the "official Bricolage site":http://www.bricolage.cc/ to learn of the various "support options":http://www.bricolage.cc/support/ available.
+
+h2. Getting Started
+
+Some entry points to get you started with Bricolage.
+
+* [[Definitions]]
+* [[Recommended reading]]
+* [[Installation tips]]
+* [[Tutorials]]
+* [[Admin menu guide]]
+* [[Glossary]]
+* [[Extending the user interface]]
+* [[Useful SQL]]
+
+h2. Getting the Source
+
+If you’re interested in hacking on Bricolage, you’ll need to sign up for an account and "provide your SSH key":http://github.com/guides/providing-your-ssh-key. Then simply visit the "Bricolage source tree":http://github.com/bricoleurs/bricolage/ and click the *Fork* button. You will then be able to clone your Bricolage fork like so (replace username with your GitHub username):
 
 <pre>
 <code>
-Some code fragment
+git clone git@github.com:username/bricolage.git
 </code>
 </pre>
 
-Testing the addition of a "gist"
+Make your changes to your fork, push them to GitHub, and we’ll pull changes into the canonical repository as appropriate. If you want to get our attention to your changes more quickly, click the Pull Request link on your fork’s repository page and make sure to select bricoleurs as a recipient.
 
-<script src="http://gist.github.com/101340.js"></script>
+To check out a branch, such as the 1.10.x maintenance branch, do this in your cloned copy:
+
+<pre>
+<code>
+git checkout --track -b rev_1_10 origin/rev_1_10
+</code>
+</pre>
+
+You can now make changes to the branch, commit them to your local copy as you make them, and then, when you’re ready, push them back to your fork on GitHub, like so: git push origin
+
+To get back to the master branch, just check it out:
+
+<pre>
+<code>
+git checkout master
+</code>
+</pre>
+
+To see what branches and tags there are, browse the entire repository via the "Bricolage GitHub repository tree":http://github.com/bricoleurs/bricolage/.
+
+To learn how to use Git and GitHub, we strongly recommend that you peruse the "GitHub guides":http://github.com/guides, as well as the "Git documentation":http://git-scm.com/documentation.
+
+
