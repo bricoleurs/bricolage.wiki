@@ -1,0 +1,19 @@
+h3. Mail Lists
+
+The list of Bricolage mail lists is on the "Main Site":http://bricolage.cc/support/lists/.
+
+h3. IRC
+
+You can often find folks hanging out and occasionally discussing development issues on the @#bricolage@ channel on the "MagNET IRC network":http://irc.perl.rog/.
+
+h3. Git
+
+If you're developing Bricolage then you should be working with the latest code from the "Bricolage Git repository":master. See [[Working with Git]] for information on forking the repository and checking out a working copy, and [[Contributing a Bug Fix]] for details on how to contribute to the project.
+
+[master]http://github.com/bricoleurs/bricolage/tree/master
+
+h3. Bug Tracking
+
+Bricolage has a dedicated "Bug tracking server":bugs. You should use this system to report bugs in Bricolage. If you're looking for something to do you can also use the system to find open bugs and fix them.
+
+[bugs]http://bugs.bricolage.cc/
