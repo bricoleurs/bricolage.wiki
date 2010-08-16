@@ -1,3 +1,11 @@
+h2. Mac OS X 10.6 “Snow Leopard”
+
+h2. Mac OS X 10.5 “Leopard”
+
+h2. Mac OS X 10.4 “Tiger”
+
+h2. Mac OS X 10.3 “Panther”
+
 I installed Bricolage on OS X for the first time by following "David Wheeler's instructions":http://www.justatheory.com/computers/os/macosx/my_adventures.html for OS X 10.2. Much of what he has written still applies, and you should probably read it in addition to this document. If you come up against any problems with these instructions, check Davidís.
 
 *I ran all commands as root!* You need to be well aware of what this means before you begin. As root, you have access to the entire filesystem, including critical system files. Root is not the same as the administrator account you use through the GUI; it has even more power. Be careful and consider yourself warned.
@@ -261,5 +269,6 @@ When running =make=, be sure you say "no" when asked to install the optional Per
 
 *Note for Server users:* If you are using Mac OS X Server, you must choose a "multi" install to avoid conflicting with the default Apple Apache instance. If you donít, you will not be able to run both at the same time or administer the Apache through Server Settings. Since we are only installing one copy of Bricolage on this machine, I changed "Executable Directory" to =/usr/local/bin= so that =bric_apachectl= ends up in the path by default.
 
--- Bric.MarshallRoch - 2 May 2004
+—Marshall Roch
 
+h2. Mac OS X 10.2 “Jaguar”
