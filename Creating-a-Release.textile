@@ -1,0 +1,128 @@
+h3. Preparation
+
+If you are a Bricolage release manager and you're getting ready to release a new version, here are the steps you'll need to take to create a distribution tarball. First, proof-read the list of changes in "@Bric::Changes@":changes. Be sure to add today's date to the header for the new release:
+
+[changes]http://bricolage.cc/docs/current/api/?Bric::Changes
+
+<pre>=head1 VERSION 2.x.x (2009-06-01)</pre>
+
+Make sure that the versions in @inst/versions.txt@ are correct.
+
+If this is a major release, you'll need to create a new branch, so that it can be maintained for bug fixes separately, and then tag the release in that branch. To create a branch, make the copy from the @master@ branch:
+
+<pre>
+git checkout master
+git pull
+git pull upstream master
+git push
+git checkout -b rev_2_0 master
+git push origin rev_2_0
+</pre>
+
+h3. Creating the Tarball
+
+Now export the branch and create the distribution tarball.
+
+<pre>
+git checkout-index -af --prefix ~/Desktop/rev_2_0/
+cd ~/Desktop/rev_2_0/
+make dist
+</pre>
+
+This will create a distribution tarball named @bricolage-2.0.0.tar.gz@ in the @rev_2_0@ directory. Copy this tarball somewhere, and do a full test with it, to make sure that Bricolage does indeed build and properly install itself.
+
+<pre>
+cp bricolage-2.x.x.tar.gz /tmp/src
+cd /tmp/src
+tar zxvf bricolage-2.x.x.tar.gz
+cd bricolage-1.x.x
+perl Makefile.PL
+make
+# Shut down the database server.
+make test
+# Start the database server.
+sudo make install
+sudo make devtest
+sudo bric_apachectl start
+# Log in to the UI and test it a bit.
+sudo make uninstall
+</pre>
+
+Be sure to run @make devtest@ after everything is installed to ensure that it is all functioning correctly. Users won't be running these tests, as they muck up the database. But that's okay for our validation of the release tarball. Use @make uninstall@ to clean up the mess. If you have to go back and make any changes, be sure to commit them to your Git repository and push them up to GitHub, and then do the whole thing over again. Once everything appears to be working properly, release!
+
+h3. Tag and Release
+
+Releases consist minimally of uploading the dist tarball to "SourceForge":sf and "bricolage.cc":cc, the latter via the project "Bricolage instance":bricolage.
+
+[sf]http://sourceforge.net/project/showfiles.php?group_id=34789
+[cc]http://www.bricolage.cc/downloads/
+[bricolage]https://cm.bricolage.cc/
+
+Now that the new version of Bricolage is out free in the world, it's time to
+tag the release:
+
+<pre>
+git tag -a v2.0.0
+git push --tags
+</pre>
+
+The tag is mainly kept for the purposes of record-keeping.
+
+At this point, you can add the next version to @inst/versions.txt@, change the version in @lib/Bric.pm@ and @README@, add a new section to the top of "@Bric::Changes@":changes and add a new directory to @inst/upgrade/@.
+
+h3. Documentation Generation
+
+h4. General
+
+Once the new version of Bricolage has been released, you'll need to regenerate the documentation on the Web site. There is documentation for each major version of Bricolage. The documentation for each version is generated from the latest minor release. So if you've just released, say, version 1.10.4, then the documentation should be generated for the "1.10" Documentation section. If you've just released 2.0.0, then you'll need to create a new "2.0" section and add a link to it on the documentation page of the Web site.
+
+The documentation is generated with the @pod_browser@ script on the Bricolage Web server. Read its instructions carefully, and then generate the documentation on the Web server.
+
+h4. In more detail
+
+Currently there is @/usr/local/www/bin/update_devel_docs@ and a cron job set up to run it every night again. To get it to work, @pod_browser@ was copied from  to @/usr/local/bin@ on the server, and @Pod::Simple@ got patched and installed.
+
+So, after a minor release, all you have to do is SSH to bricolage.cc and:
+
+<pre>
+cd /usr/local/src
+cp /usr/local/www/doc_roots/bricolage.cc/downloads/bricolage-1.10.3.tar.gz .
+tar zxf bricolage-1.10.3.tar.gz
+cd zxf bricolage-1.10.3
+/usr/local/bin/pod_browser \
+  --app-root . \
+  --app-name Bricolage \
+  --doc-root /var/home/bricolage/bricolage.cc/www/docs/1.10/api \
+  --base-uri /docs/1.10/api \
+  --version-in Bric.pm
+</pre>
+
+That's it.
+
+There is a symlink @/usr/local/www/doc_roots/bricolage.cc/current@ to 1.10. After a major release (2.0, 2.2, etc.), the symlink would need to be updated and @/ui/js/tree.js@ would also need to be modified on line 28 so that it properly recognized the symlink.
+
+h3. Where to Send Notices
+
+h4. Mail Lists
+
+* announce@lists.bricolage.cc
+* users@lists.bricolage.cc
+* devel@lists.bricolage.cc
+* mason-announce@lists.sourceforge.net
+* mason-users@lists.sourceforge.net
+* pgsql-announce@postgresql.org
+* pgsql-general@postgresql.org
+* announce@perl.apache.org
+* modperl@perl.apache.org
+* html-template-users@lists.sourceforge.net
+* templates-announce@template-toolkit.org
+* templates@template-toolkit.org
+* general@oscom.org
+
+h4. Web Sites
+
+* "bricolage.cc":http://www.bricolage.cc/
+* "CMS Matrix":http://www.cmsmatrix.org/
+* "Fresh Meat":http://freshmeat.net/projects/bricolage/
+* "use Perl":http://use.perl.org/
+* "Bugzilla":http://bugs.bricolage.cc/
