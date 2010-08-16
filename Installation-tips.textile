@@ -45,3 +45,33 @@ You also need to install the following CPAN modules:
  * Text::Diff::HTML
 
 Once you've installed bricolage manually, if you want it to auto start on machine boot then symlink bin/bric_apachectl to /etc/init.d and do a "sudo update-rc.d bric_apachectl defaults 92". Note that you will need to edit the bric_apachectl file to tell it where your BRICOLAGE_ROOT is if you didn't use /usr/local/bricolage.
+
+
+h2. Red Hat
+
+Installed 1.10.2 successfully on Red Hat Enterprise Linux AS release 4 (Nahant Update 3).
+
+Before installing any modules from CPAN make sure to run:
+
+<pre>
+	<code>
+$ export LANG='en_US'
+	</code>
+</pre>
+
+Otherwise several modules will fail for strange reasons.
+The following rpms you will want to install before running CPAN
+
+ * libxml2-devel
+ * db4-devel
+ * gmp-devel
+ * expat-devel
+
+You will need to install the CPAN modules below.
+
+h2. CPAN modules
+
+To install any of the SFTP moving modules, Math::Pari is required. The package needs pari installed. When the module is installed via CPAN pari should download and install automatically after confirming you wish this done.
+An additional module to speed up publishing over SSH:
+
+ * Math::BigInt::GMP
