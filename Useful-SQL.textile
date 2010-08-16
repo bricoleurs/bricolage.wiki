@@ -388,7 +388,8 @@ DELETE FROM media WHERE active = '0';
 
 -- Bric.DavidWheeler - 25 Oct 2005
 
-h3.  Delete all failed jobs (1.8.5)
+h3. Delete all failed jobs (1.8.5)
+
 <pre><code>
 DELETE FROM job WHERE failed = '1';
 </code></pre>
@@ -420,6 +421,7 @@ Then restart.
 h3.  Bricolage 1.8.3
 
 h4.  Find all "Pages" for a story with a given URI (1.8.3)
+
 <pre><code>
 select * from story_container_tile t, element e, at_type at
 where t.element__id = e.id and t.active = '1'
