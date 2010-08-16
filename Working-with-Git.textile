@@ -77,4 +77,5 @@ I'll be writing some other entries for how to perform some common tasks, such as
 * [[Working with Branches]]
 * [[Starting a Project Branch]]
 * [[Merging with Git]]
+* [[Contributing via Email]]
 * [[Git Hacks]]
