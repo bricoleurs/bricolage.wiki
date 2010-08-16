@@ -23,7 +23,7 @@ git add lib/Bric.pm
 git commit -m 'Fixed typo in `Bric.pm`.
 </pre>
 
-Or, to commit all your current changes at once, just use @git commit -a@:
+Or, if you don't add any new files, you can commit all your current changes at once with @git commit -a@:
 
 <pre>
 git commit -am 'Removed the `$Id` variable from all files.'
@@ -63,7 +63,7 @@ But if you'd like to alert them to the fix so that they pull it in sooner rather
 <blockquote>
 Fellow Bricoluers,
 
-I've fixed Bug #1449 in the branch named "1449" in my fork. As you know, this is a particularly insidious bug that has effected a lot of our user base. I think it'd be worthwhile to pull it into the project repository in order to get it into the next release of Bricolage.
+I've fixed Bug #1449 in the branch named "1449" in my fork. As you know, this is a particularly insidious bug that has affected a lot of our user base. I think it'd be worthwhile to pull it into the project repository in order to get it into the next release of Bricolage.
 
 Thanks!
 </blockquote>
@@ -77,7 +77,7 @@ git checkout master
 git pull upstream master
 git push
 git branch -D 1449
-git push origin :heads/1449
+git remote --delete origin 1449
 </pre>
 
 Thank you for your contribution, we greatly appreciate it. And we hope you enjoy hacking on Bricolage on GitHub.
