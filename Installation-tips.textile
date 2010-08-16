@@ -75,3 +75,63 @@ To install any of the SFTP moving modules, Math::Pari is required. The package n
 An additional module to speed up publishing over SSH:
 
  * Math::BigInt::GMP
+
+h2. Install and run as non-root
+
+To install Bricolage without root permissions you can in principal follow the normal Bricolage installation instructions.
+
+The easiest way is to just compile and install everything as the same normal user, i.e., Perl, mod_perl, Apache, PostgreSQL and Bricolage. Doing this with PostgreSQL seemed the most important thing to me, because Bricolage tries to change the effective UID into the postgres user during install. The other software could probably also be done with setting more openly permissions on files and directories.
+
+Choose a prefix, eg., ~USERNAME/usr/local and use it everywhere, e.g. with ./configure --prefix=/home/USERNAME/usr/local, and as library path in your CPAN config, etc.
+
+During PostgreSQL I needed to do some things manually and a bit different than the install instructions said. I did
+
+<pre>
+	<code>
+ ./configure --prefix=/home/USERNAME/usr/local --enable-multibyte=UNICODE --with-pgport=5433         # non-default port
+ make
+ make check
+ make install
+ mkdir -p /home/USERNAME/usr/local/pgsql/data
+ mkdir -p /home/USERNAME/usr/local/pgsql/logs
+ /home/USERNAME/usr/local/bin/initdb -D /home/USERNAME/usr/local/pgsql/data
+ /home/USERNAME/usr/local/bin/pg_ctl -D /home/USERNAME/usr/local/pgsql/data -l /home/USERNAME/usr/local/pgsql/logs/postgresql.log start
+ /home/USERNAME/usr/local/bin/createdb testdb       # to test whether
+ /home/USERNAME/usr/local/bin/psql testdb           # it works
+	</code>
+</pre>
+
+Ar latest before the Bricolage install itself prepend your install directory before your PATH (export PATH=/home/USERNAME/usr/local/bin:${PATH}), it makes the default config programs (especially for PostgreSQL and Apache) directly found and you save a lot of explicit commandline arguments.
+
+I chose to install every CPAN module manually via the CPAN shell, not Bricolage's make cpan.
+
+Then Bricolage itself. Here are some dialogs in Bricolage which might be interesting:
+
+<pre>
+	<code>
+ perl Makefile.PL
+ make
+    Found PostgreSQL's pg_config at '/home/USERNAME/usr/local/bin/pg_config'.
+    Is this correct? [yes]
+    Found Apache server binary at '/home/USERNAME/usr/local/bin/httpd'.
+    Is this correct? [yes]
+    Postgres Database Server Port Number (default is unset, i.e., 5432) [] 5433
+    Postgres Root Username [postgres] USERNAME
+    Are you sure you want to use 'USERNAME'? [yes]
+    Postgres Root Password (leave empty for no password):
+    Postgres System Username [USERNAME]
+    Bricolage Database Name [bric]
+    Bricolage Root Directory [/usr/local/bricolage] /home/USERNAME/usr/local/bricolage
+ make test
+ make install
+    This process must (usually) be run as root.
+    Continue as non-root user? [yes]
+ # Start/Test
+ BRICOLAGE_ROOT=/home/USERNAME/usr/local/bricolage /home/USERNAME/usr/local/bin/bric_apachectl start
+
+ 	</code>
+</pre>
+
+During make install ignore the lots of warnings about failing chown commands, because that's only possible for root but already ok for us.
+
+Done. You should be able to connect to your apache's port. For non-root users this must not be smaller than 1024.
