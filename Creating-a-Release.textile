@@ -88,7 +88,7 @@ So, after a minor release, all you have to do is SSH to bricolagecms.org and:
 <pre>
 cp bricolage.cc/www/downloads/bricolage-1.10.3.tar.gz .
 tar zxf bricolage-1.10.3.tar.gz
-cd zxf bricolage-1.10.3
+cd bricolage-1.10.3
 /var/home/bricolage/bin/podsite \
   --module-root . \
   --module-name Bricolage \
