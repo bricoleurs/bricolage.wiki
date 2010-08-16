@@ -1,5 +1,3 @@
-h2. Story
-
 All content in Bricolage is some sort of Story, and they are roughly analogous to pages. 
 
 That's an over simplification.
