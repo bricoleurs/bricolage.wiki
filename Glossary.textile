@@ -1,4 +1,3 @@
-
 A collection of Bricolage vernacular.
 
  *  [[Admin Menu Guide]]
@@ -8,7 +7,7 @@ A collection of Bricolage vernacular.
  *  [[Profile Sections]]
  *  [[[Story and Media]]
  *  [[Workspace Interface]]
- *  [Desk Interface]]
+ *  [[Desk Interface]]
  *  [[Find Story or Media]]
  *  [[Default Elements]]
  *  [[Definitions]]
