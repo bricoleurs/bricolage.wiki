@@ -21,7 +21,7 @@ Now go ahead and make your changes as described in [[Contributing a Bug Fix]]. O
 git format-patch origin
 </pre>
 
-This will extract all commits in the current branch but not in the origin branch and save them in multiple files, one per commit, formatted to resemble UNIX mailbox format. You can then use "get-send-mail":mail to send the patches off to the mail list. There, a core developer can integrate them as appropriate with "git-am":am.
+This will extract all commits in the current branch but not in the origin branch and save them in multiple files, one per commit, formatted to resemble UNIX mailbox format. You can then use "git-send-mail":mail to send the patches off to the mail list. There, a core developer can integrate them as appropriate with "git-am":am.
 
 [mail]http://www.kernel.org/pub/software/scm/git/docs/git-send-email.html
 [am]http://www.kernel.org/pub/software/scm/git/docs/git-am.html
