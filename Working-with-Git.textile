@@ -19,7 +19,7 @@ First, you'll need a GitHub account. If you don't have one, go and "sign up now"
 
 [Signup]https://github.com/signup/
 
-Okay, done? Great, now you need to "provide your SSH key":SSH. Go on, I'll wait again, no big deal…
+Okay, done? Great, now you need to "provide your SSH key":http://github.com/guides/providing-your-ssh-key. Go on, I'll wait again, no big deal…
 
 Back? Excellent! One more thing to do: you need to "download and install":download Git and then configure it. At a minimum, you'll want to set up your name and email address. Git doesn't rely on usernames like Subversion or CVS; you have to give it the whole cigar. Here's how:
 
