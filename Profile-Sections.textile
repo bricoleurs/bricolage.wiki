@@ -1,0 +1,24 @@
+---+Profile Sections
+
+h3. #1 – Information 
+
+Information about the Story/Media.  Version, Type, Title, Description, etc.  
+
+h3. #2 – Content/Element Name 
+
+Section where Elements are added and edited. 
+
+h3. #3 - Categories 
+
+Lists categories the Story/Media is in. Can be used to change categories.
+
+h3. #4 - Output Channels 
+
+Select more than one to create different types of files – html, php, etc. 
+
+h3. #5 - Associations 
+
+Associate keywords or add contributors.
+
+
+-- Matt Rolf
