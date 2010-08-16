@@ -1,5 +1,5 @@
  <h2>FAQ</h2>
-          <p>The Bricolage <a href="http://bricolagecms.org/docs/faq/" title="Bricolage FAQ">Frequently Asked Questions</a> address the evaluation of Bricolage, common errors and instalation issues, element administration, template administration, and more.</p>
+          <p>The Bricolage <a href="http://wiki.github.com/bricoleurs/bricolage/frequently-asked-questions/" title="Bricolage FAQ">Frequently Asked Questions</a> address the evaluation of Bricolage, common errors and instalation issues, element administration, template administration, and more.</p>
           <h2>Introduction</h2>
           <p>O&#x2019;Reilly has published <a href="http://www.masonbook.com/book/appendix-d.mhtml" title="Content Mangement with Bricolage"><q>Content Management with Bricolage</q></a> as an appendix to its book, <cite>Embedding Perl in HTML with Mason</cite>. This introduction to Bricolage covers installation, concepts, element administration, and of course Mason templating.</p>
           <h2>Tutorials</h2>
