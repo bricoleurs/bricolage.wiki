@@ -1,0 +1,47 @@
+h2. Template Differences from 1.8 to 1.10
+
+There were several API changes going from version 1.8 to 1.10 of Bricolage.
+If you have templates in version 1.8, going to 1.10 will sometimes require
+some adjustments to be made.
+
+---Rough mapping (fixme)
+
+<pre>
+1.8:
+ my $element = Bric::Biz::AssetType->lookup({id => $element_id});
+1.10:
+ my $element = Bric::Biz::ElementType->lookup({id => $element_id});
+
+$element->is_active, $element->get_top_level work the same..
+get_output_channels. get_containers.
+
+1.8:
+ foreach my $data ($element->get_data) {
+     my $meta = $data->get_meta('html_info');
+1.10:
+ foreach my $data ($element->get_field_types) {
+</pre>
+
+The $data in 1.10 basically encompasses the old $data
+plus the old $meta. We have these replacements (otherwise the same):
+
+<pre>
+1.8                        ===  1.10
+type => $meta->{type}      ===  ???
+label => $meta->{disp}     ===  name => $data->get_name
+default => $meta->{value}  ===  default_val => $data->get_default_val
+options => $meta->{vals}   ===   => $data->get_vals
+multiple => $meta->{multiple} ===  => $data->get_multiple
+size => $meta->{length}    ===  length => $data->get_length
+rows => $meta->{rows}      ===   => $data->get_rows
+cols => $meta->{cols}      ===   => $data->get_rows
+</pre>
+
+And for setters, it's similar, 1.8 had some things
+like $data->set_key_name, $data->set_required, $data->set_quantifier,
+etc., but also the meta crap:
+<pre>
+$data->set_attr(html_info => disp => $field->{label});
+</pre>
+
+-- Bric.ScottLanning - 26 Apr 2007
