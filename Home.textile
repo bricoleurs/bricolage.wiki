@@ -1,1 +1,3 @@
 Welcome to the bricolage wiki!
+
+Test update.
