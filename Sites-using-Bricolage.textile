@@ -1,1 +1,2 @@
-Soon to be moved here. Currently, the list is here: "http://www.bricolagecms.org/showcase/":http://www.bricolagecms.org/showcase/
+There is a short list with some screenshots on the Bricolage website here: "http://www.bricolagecms.org/showcase/":http://www.bricolagecms.org/showcase/
+And a longer list in the wiki here: "http://wiki.github.com/bricoleurs/bricolage/a-list-of-bricolage-sites-and-sightings":http://wiki.github.com/bricoleurs/bricolage/a-list-of-bricolage-sites-and-sightings
