@@ -1,5 +1,7 @@
 h2. Screencast tutorials
 
+**Before you jump into the tutorials, you'll probably want to ensure you've done the [[Recommended reading]] and have Bricolage installed and working.**
+
 "Using a VMware image to evaluate Bricolage 1.10.3":[http://bricolage.cc/news/announce/2007/10/01/vmware/
 By Cameron Miller and Phillip Smith
 
