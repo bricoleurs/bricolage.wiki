@@ -45,3 +45,20 @@ $data->set_attr(html_info => disp => $field->{label});
 </pre>
 
 -- Bric.ScottLanning - 26 Apr 2007
+
+h2. Integrating with third-party projects, libraries, etc.
+
+Dawn was pointing out some formatting options (e.g, for character entities, encoding, etc.) and I wanted to note this project as one to look at integrating: http://code.google.com/p/typogrify/
+
+Also, I've been finding this editor easier for simple markup than loading a WYSYWYG-style editor: <br />
+http://alexking.org/projects/js-quicktags
+
+Chris Schultz mentioned NiceEdit (http://nicedit.com/) which looks like it could also be a simple, fast, WYSIWYG option for Bricolage. This example (http://nicedit.com/examples5.php) of having "inline" editing of span elements, with an AJAX save option is *very* cool.
+
+
+-- Bric.PhillipSmith - 10 Jan 2008
+
+
+See also Bric.MakeUp  for "Makeup", a port of John Grubers excellent "Markdown". The port is finished, and has been in production for some time at http://www.newint.org.
+
+-- Bric.BradHarder - 02 Jan 2008
