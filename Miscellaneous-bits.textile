@@ -62,3 +62,49 @@ Chris Schultz mentioned NiceEdit ("http://nicedit.com/":http://nicedit.com/) whi
 See also Bric.MakeUp  for "Makeup", a port of John Grubers excellent "Markdown". The port is finished, and has been in production for some time at http://www.newint.org.
 
 -- Bric.BradHarder - 02 Jan 2008
+
+h2. How to work with Media Elements in Bricolage
+
+References: Bric::Biz::Asset::Business::Media, Bric::Util::MediaType
+
+
+h3. Uploading and Adding Metadata for Media Elements in Bricolage
+
+<pre><code>
+$media = $media->upload_file($file_handle, $file_name)
+$media = $media->upload_file($file_handle, $file_name, $media_type)
+$media = $media->upload_file($file_handle, $file_name, $media_type, $size)
+</pre></code>
+
+Reads a file from the passed $file_handle and stores it in the media object under $file_name. If $media_type is passed, it will be used to set the media type of the file. *Otherwise, upload_file() will use Bric::Util::MediaType to determine the media type.* If $size is passed, its value will be used for the size of the file; otherwise, upload_file() will figure out the file size itself.
+
+Side Effects: Closes the $file_handle after reading. Updates the media document's URI.
+
+
+h3. Also of interest:
+
+   $ $uri = $media->get_local_uri(): Returns the uri of the media object for the Bricolage application server.
+   $ $uri = $media->get_path(): Returns the path of the media object on the Bricolage file system.
+   $ $mt_obj = $media->get_media_type(): Returns the media type object associated with this object.
+   $ $size = $media->get_size(): This is the size of the media file in bytes
+
+
+h3. Accessing Metadata for Media Elements in Bricolage
+
+
+Although not all media elements yet have all their metadata stored in the Bricolage database (see wishlist below) you can still use the appropriate CPAN module within your Bricolage templates to access the metadata of a media file on the fly. This is what Scott is doing with this excellent Perl PodcastGeneration script which relies on the MP3::Info module.
+
+
+
+h2. Bricolage Media Handling Wishlist
+
+Images that are uploaded as Media Elements in Bricolage automatically have some of their metadata (compression, interlaced ect) automatically added to the Media Element definition in the database. Apparently the Perl Image::Info module is used to gather this information while uploading.
+
+
+For example the "Illustration" and "Photograph" elements which are including in each default Bricolage installation, are of the media element type 'Image'. Their element definition comes with the following test input fields predefined: Height, Width, Resolution, Compression, Color Type.
+(You can of course add your own later too.)
+
+The interesting thing is the Perl module Image::Info is used to prepopulate these fields. I now have to figure out how to use other modules for other media type to pre-populate audio and video feilds.
+
+
+"David Wheeler suggests":http://marc.info/?l=bricolage-devel&m=118971998619137&w=2 "Take a look at Bric::App::MediaFunc. It would need to be updated to support audio file formats (probably using Audio::Info, IIRC). You would also need to add values to the database a la sql/Pg/Bric/Biz/Asset/Business/Media.val (and for mysql, too)."
