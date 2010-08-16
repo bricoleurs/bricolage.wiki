@@ -1,0 +1,27 @@
+These are the documents you should be familiar with if you intend to do Bricolage development. It's not as overwhelming as it looks: Just start with something simple and work your way up!
+
+* "Community":http://wiki.github.com/bricoleurs/bricolage/community: Mail lists, IRC, etc.
+
+* "Working with Git":http://wiki.github.com/bricoleurs/bricolage/working-with-git: This will get you set up with a GitHub account, fork the project, and clone it to your local disk.
+
+* "Contributing a Bug Fix":http://wiki.github.com/bricoleurs/bricolage/contributing-a-bug-fix:  Takes you through the basic steps to fix a bug in the master branch :formerly called trunk and push it up to GitHub.
+
+* "Working with Branches":http://wiki.github.com/bricoleurs/bricolage/working-with-branches: How to go about working in a maintenance branch, such as rev_1_10.
+
+* "Merging with Git":http://wiki.github.com/bricoleurs/bricolage/merging-with-git: Mostly about merging from a maint branch to master.
+
+* "Starting a Project Branch":http://wiki.github.com/bricoleurs/bricolage/starting-a-project-branch: For those of you who want to undertake some major hacking.
+
+* "Git Hacks":http://wiki.github.com/bricoleurs/bricolage/git-hacks: Cool tricks. Please add your own!
+
+* "Contributing via Email":http://wiki.github.com/bricoleurs/bricolage/contributing-via-email: In case you don't want a GitHub account. Needs filling in by someone who actually decides to work this way.
+
+* "Creating a Release":http://wiki.github.com/bricoleurs/bricolage/creating-a-release: How to create and test a tarball, where to upload it, and where to send announcements.
+
+* "Coding Standards":http://wiki.github.com/bricoleurs/bricolage/coding-standards: For Perl, SQL, in Emacs and Vim.
+
+* "Contributing Actions and Movers":http://wiki.github.com/bricoleurs/bricolage/contributing-actions-and-movers: Why don't more people do this?
+
+* "Debugging":http://wiki.github.com/bricoleurs/bricolage/debugging: Tips to debug issues with Bricolage.
+
+* "Performance Tuning":http://wiki.github.com/bricoleurs/bricolage/performance-tuning: Why is Bricolage going slowly? Tips to help you find out.
