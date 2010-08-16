@@ -5,7 +5,7 @@ A collection of Bricolage vernacular.
  *  [[General Bricolage Interface]]
  *  [[Profile Buttons, Check Boxes, & Dropdowns]]
  *  [[Profile Sections]]
- *  [[[Story and Media]]
+ *  [[Story and Media]]
  *  [[Workspace Interface]]
  *  [[Desk Interface]]
  *  [[Find Story or Media]]
