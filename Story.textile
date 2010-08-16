@@ -10,6 +10,7 @@ Of course, it doesn't have to be an html file; you could output PHP, JSP, RSS, J
 
 h2. Important Points
 
+
  * Every file output by Bricolage comes from a Story or is a [[Media]] File.
  * There can be many different [[Story Types]], each with it's own [[Template]].
  * Not all [[Story Types]] have to have end up as pages on your web server.
