@@ -1,0 +1,56 @@
+<p>Installing Bricolage when you only have one web server seems to be a confusing point for a lot of users. With only one machine, the front-end Web server and back-end Bricolage server have to run side-by-side, on different ports. Since both the front-end and back-end servers use Apache, it is technically possible to run them both as VirtualHosts, but that isn&#x2019;t recommended for performance reasons.  Instead, it is better to run the servers separately on different ports.</p>
+          <h2>Terminology</h2>
+        <div class="list">
+          <ul>
+            <li><p><b>Bricolage server:</b> The Bricolage Content Mangement System. This is the server that runs, among other things, the Bricolage web user interface. It <b>does not</b> serve your website to visitors. Although this runs on top of Apache, I mean different things when I say "Bricolage server" and <q>Apache server.</q></p></li>
+            <li><p><b>Apache server:</b> The front-end Apache Web server. This is the server that serves content to your site&#x2019;s visitors.</p></li>
+            <li><p><b>Apache installation:</b> An <q>installation</q> of Apache consists of all of the actual files installed during the normal Apache installation process.</p></li>
+            <li><p><b>Apache instance:</b> An <q>instance</q> of Apache is a running Apache process that responds to HTTP requests. Different instances can run from the same installation, and can use different configuration files to do different things.</p></li>
+          </ul>
+        </div>
+          <h2>One install, many instances</h2>
+          <p>The best way to run Bricolage on the same machine as your front-end server is to run Bricolage and the front-end server as separate instances. You accomplish this by passing the <code>-f</code> argument to <code>httpd</code>, e.g.</p>
+          <pre># /usr/sbin/httpd &#x002d;f /usr/local/bricolage/conf/httpd.conf
+# /usr/sbin/httpd &#x002d;f /etc/httpd/conf/httpd.conf</pre>
+          <p>The above starts two instances of Apache, one configured for Bricolage and the other configured for the standard front-end server.</p>
+          <h2>Installation</h2>
+          <h3>Front-end Web server</h3>
+          <p>Install the front-end server as you normally would install an Apache Web server. If you&#x2019;re using a system that supports a package manager (RPM, apt-get, Portage, yum, etc.), no additional configuration will be required.</p>
+          <p>Manually installing Apache is outside the scope of this HOWTO.  You should look up instructions for your distribution. Note that as of version 1.8.2, Bricolage allows mod_perl as a DSO, which means you don&#x2019;t need to recompile Apache if your distribution&#x2019;s Apache package does not contain mod_perl statically compiled (e.g. Debian&#x2019;s <code>apache-perl</code> package).</p>
+          <h3>Bricolage</h3>
+          <p>Installing Bricolage is very straightforward. When asked during normal installation which port to use, pick something other than the one your front-end server will run on. Usually, the front-end server runs on port 80, so you&#x2019;d probably want to chose something like 8080 for Bricolage. If you&#x2019;re using SSL, you should choose something like 8443 when asked about the SSL port:</p>
+          <pre>    Apache User: [nobody] your choice
+    Apache Group: [nobody] your choice
+    Apache Port: [80] 8080
+    Are you sure you want to use &#39;8080&#39;? [yes]
+    Apache Server Name: [your.server.name.example.com]</pre>
+          <p>Once you start Bricolage, you will be able to access it by adding the port number to the URL. For example, if your front-end server is running at http://www.example.com/, Bricolage is available at http://www.example.com:8080/.</p>
+          <h2>Setting up destinations</h2>
+          <p>Once Bricolage and the front-end server are installed and running, you need to tell Bricolage to publish your documents to the DocumentRoot of the front-end server so that they can be served to visitors. <b>Bricolage does not serve content to visitors</b>, only to your organization&#x2019;s content contributors!</p>
+          <p>Check the httpd.conf of the front-end server to determine where its DocumentRoot is. On many systems, it is in /var/www/htdocs/, /var/www/localhost/htdocs/, /var/www/public_html/, or something similar. An easy way to figure this out is to do:</p>
+          <pre># grep &quot;DocumentRoot&quot; /etc/httpd/conf/httpd.conf</pre>
+          <p>Next, log into the Bricolage user interface (UI) as an administrator and open Admin > Distribution > Destinations. Add a new destination:</p>
+        <div class="list">
+          <ul>
+            <li><p><b>Name:</b> Your choice</p></li>
+            <li><p><b>Move Method:</b> File System</p></li>
+            <li><p><b>Copy Resources:</b> Unchecked</p></li>
+            <li><p><b>Publishes:</b> Checked</p></li>
+            <li><p><b>Previews:</b> Unchecked</p></li>
+            <li><p><b>Output Channels:</b> Your choice</p></li>
+          </ul>
+        </div>
+          <p>Add a new action:</p>
+        <div class="list">
+          <ul>
+            <li><p><b>Type:</b> Move </p></li>
+          </ul>
+        </div>
+          <p>Add a new server:</p>
+        <div class="list">
+          <ul>
+            <li><p><b>Hostname:</b> The base URL used to access your website, e.g. http://www.example.com</p></li>
+            <li><p><b>Document Root:</b> The value for the front-end server&#x2019;s DocumentRoot, found above (e.g. <code>/var/www/localhost/htdocs</code>)</p></li>
+          </ul>
+        </div>
+          <p>Now, when you publish an asset in Bricolage, it will be copied to a directory under the front-end server&#x2019;s DocumentRoot and will be available through a browser.</p>
