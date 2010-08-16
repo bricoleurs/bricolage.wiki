@@ -10,7 +10,7 @@ Bricolage development branches always start with the string "dev_". So if you we
 
 <pre>
 git checkout -b dev_event_cbs master
-git push origin -u +dev_event_cbs
+git push origin -u dev_event_cbs
 </pre>
 
 The call to `git checkout -b` creates the new branch from the "master" branch. The call to `git push`, meanwhile, pushes the new branch to your forked copy of the Bricolage repository on GitHub. The `-u` option sets the local branch to track the remote branch.
