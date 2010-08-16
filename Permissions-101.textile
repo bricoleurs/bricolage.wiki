@@ -1,6 +1,6 @@
 h2. First things first
 
-Read the "http://www.bricolage.cc/docs/1.10/api/::docs::current::api::Bric::Security#AUTHORIZATION":http://www.bricolage.cc/docs/1.10/api/::docs::current::api::Bric::Security#AUTHORIZATION page several times. 
+Read the "http://www.bricolage.cc/docs/current/api/?Bric::Security":http://www.bricolage.cc/docs/current/api/?Bric::Security#AUTHORIZATION page several times. 
 
 h2. The basics 
 
