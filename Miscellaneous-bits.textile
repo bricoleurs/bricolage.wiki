@@ -84,10 +84,17 @@ Side Effects: Closes the $file_handle after reading. Updates the media document'
 h3. Also of interest:
 
 <pre><code>
-   $uri = $media->get_local_uri(): Returns the uri of the media object for the Bricolage application server.
-   $uri = $media->get_path(): Returns the path of the media object on the Bricolage file system.
-   $mt_obj = $media->get_media_type(): Returns the media type object associated with this object.
-   $size = $media->get_size(): This is the size of the media file in bytes
+# Returns the uri of the media object for the Bricolage application server.
+$uri = $media->get_local_uri();
+
+# Returns the path of the media object on the Bricolage file system.
+$uri = $media->get_path();
+
+# Returns the media type object associated with this object.
+$mt_obj = $media->get_media_type();
+
+# This is the size of the media file in bytes
+$size = $media->get_size();
 </pre></code>
 
 h3. Accessing Metadata for Media Elements in Bricolage
