@@ -1,6 +1,6 @@
 h2.  Overview
 
-In addition to the excellent documentation found in Bricolage itself, and [[http://www.bricolage.cc/docs/1.10/api/::docs::current::api::bric_soap][available online here]], these recipes document some common site administration needs that can be achieved with bric_soap.
+In addition to the excellent documentation found in Bricolage itself, and "available online here":http://www.bricolage.cc/docs/current/api/?Bric::SOAP, these recipes document some common site administration needs that can be achieved with bric_soap.
 
 h2.  Moving things between desks:
 
