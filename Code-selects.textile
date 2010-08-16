@@ -11,6 +11,15 @@ for ('A'..'Z') {
 return \%values;
 </pre></notextile>
 
+Keys and values are mapped to option values and labels, so the above code will generate HTML like this:
+<notextile><pre>
+&lt;option value="A"&gt;The letter A&lt;/option&gt;
+&lt;option value="B"&gt;The letter B&lt;/option&gt;
+&lt;option value="C"&gt;The letter C&lt;/option&gt;
+(etc.)
+</pre></notextile>
+
+
 Starting with Bricolage 1.10.4, a code select can access itself (as a Bric::Biz::Element::Field object) with the _$field_ variable. This feature was originally added so the code select could access its story element:
 <notextile><pre>
 &#35; this is the code select field object
