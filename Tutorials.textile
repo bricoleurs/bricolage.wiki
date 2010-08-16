@@ -17,3 +17,17 @@ By Adams State College
 
 "Creating a Menu Tree in Bricolage":http://www2.adams.edu/about/site/menu_trees/menu_trees.php
 By Adams State College
+
+h2. Basic tutorials
+
+"Quick overview of Bricolage's user interface":http://wiki.github.com/bricoleurs/bricolage/getting-started-using-the-user-interface
+By ScottLanning
+
+Note jotted down on sending Mason code untouched through Bricolage's interpreter
+By ScottLanning
+Some quick notes on one approach to re-directing traffic when you launch a new site
+By PhillipSmith
+Add Text::Textile to an element 'Rich Paragraph', a textile formatted paragraph including links, images and url's managed by Bricolage 
+By ChristianHauser
+Create a "Hello, world!" remote webpage
+By MikiJanosi 
