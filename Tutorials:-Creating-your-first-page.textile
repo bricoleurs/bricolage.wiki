@@ -14,17 +14,7 @@ h2. Creating a "Hello, world!" Webpage on a Remote Server
 
 * Create and deploy an autohandler category template for your OC (TEMPLATE->New Template)
 
-<pre>
-	<code>
-<html>
-<body>
-<%perl>
-   $burner->chain_next;
-</%perl>
-</body>
-</html>
-	</code>
-</pre>
+<script src="http://gist.github.com/101402.js"></script>
 
 * Create a new story via the Primary workflow (STORY->New Story)
 ** Story Type: your story element type
