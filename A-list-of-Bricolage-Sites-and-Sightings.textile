@@ -1,6 +1,5 @@
  <p>Bricolage is used to manage a vast array of Websites in a variety of organizations world-wide. Here is a sampling of some of the best-known sites to be powered by Bricolage. </p>
           <dl class="sites">
-            <dt><a href="http://www.2magazine.com/" title="Visit 2: The Magazine for Couples">2: The Magazine for Couples</a></dt>
             <dt><a href="http://www.adcouncil.org/" title="Visit Ad Council">Ad Council</a></dt>
             <dt><a href="http://www.adams.edu/" title="Visit Adams State College">Adams State College</a></dt>
             <dd>Adams State College located in the beautiful San Luis Valley, is the
