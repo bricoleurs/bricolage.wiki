@@ -18,8 +18,7 @@ git checkout --track -b rev_1_10 origin/rev_1_10
 
 The call to @git fetch origin@ makes sure that you have copies of all the remote branchs. Then the call to @git checkout@ creates a new local branch, named “rev_1_10,” and sets it to track the branch of the same name stored in your fork of Bricolage. This means that when you make changes to your local rev_1_10 branch and push them back to GitHub, they'll be pushed to the remote rev_1_10 branch.
 
-You only need to create the local tracking branch once in your local repository. Once that's done, you can always switch to it in the future using 
-@git checkout@:
+You only need to create the local tracking branch once in your local repository. Once that's done, you can always switch to it in the future using @git checkout@:
 
 <pre>
 git checkout rev_1_10
