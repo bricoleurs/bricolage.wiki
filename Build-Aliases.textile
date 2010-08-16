@@ -8,6 +8,7 @@ First, there's a function that does most of the work:
 bbuild() {
     sudo /usr/local/bricolage/bin/bric_apachectl stop
     rm -rf /usr/local/bricolage
+    perl Makefile.PL
     sudo make $@ BRICOLAGE_SSL_CERT=/etc/ssl/certs/servercert.pem BRICOLAGE_SSL_KEY=/etc/ssl/private/serverkey.pem dev
 }
 </pre>
