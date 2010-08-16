@@ -76,30 +76,30 @@ h4. General
 
 Once the new version of Bricolage has been released, you'll need to regenerate the documentation on the Web site. There is documentation for each major version of Bricolage. The documentation for each version is generated from the latest minor release. So if you've just released, say, version 1.10.4, then the documentation should be generated for the "1.10" Documentation section. If you've just released 2.0.0, then you'll need to create a new "2.0" section and add a link to it on the documentation page of the Web site.
 
-The documentation is generated with the @pod_browser@ script on the Bricolage Web server. Read its instructions carefully, and then generate the documentation on the Web server.
+The documentation is generated with the @podsite@ script (part of "Pod::Site":http://github.com/theory/pod-site/) on the Bricolage Web server. Read its instructions carefully, and then generate the documentation on the Web server.
 
 h4. In more detail
 
-Currently there is @/usr/local/www/bin/update_devel_docs@ and a cron job set up to run it every night again. To get it to work, @pod_browser@ was copied from  to @/usr/local/bin@ on the server, and @Pod::Simple@ got patched and installed.
+Currently there is @/var/home/bricolage/src/update_devel_docs@ and a cron job set up to run it every night again. To get it to work, Pod::Site was installed, with @/var/home/bricolage/bin/podsite@ on the server, and @Pod::Simple@ got "patched":https://rt.cpan.org/Ticket/Display.html?id=45839 and installed.
 
 So, after a minor release, all you have to do is SSH to bricolage.cc and:
 
 <pre>
-cd /usr/local/src
-cp /usr/local/www/doc_roots/bricolage.cc/downloads/bricolage-1.10.3.tar.gz .
+cp bricolage.cc/www/downloads/bricolage-1.10.3.tar.gz .
 tar zxf bricolage-1.10.3.tar.gz
 cd zxf bricolage-1.10.3
-/usr/local/bin/pod_browser \
-  --app-root . \
-  --app-name Bricolage \
+/var/home/bricolage/bin/podsite \
+  --module-root . \
+  --module-name Bricolage \
   --doc-root /var/home/bricolage/bricolage.cc/www/docs/1.10/api \
   --base-uri /docs/1.10/api \
-  --version-in Bric.pm
+  --version-in Bric.pm \
+  -e Bric::Biz::Site
 </pre>
 
 That's it.
 
-There is a symlink @/usr/local/www/doc_roots/bricolage.cc/current@ to 1.10. After a major release (2.0, 2.2, etc.), the symlink would need to be updated and @/ui/js/tree.js@ would also need to be modified on line 28 so that it properly recognized the symlink.
+There is a symlink @/var/home/bricolage/bricolage.cc/www/docs/current@ to 1.10. After a major release (2.0, 2.2, etc.), the symlink would need to be updated.
 
 h3. Where to Send Notices
 
