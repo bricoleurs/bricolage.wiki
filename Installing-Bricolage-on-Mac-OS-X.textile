@@ -1,5 +1,3 @@
-h2. Installing Bricolage on Mac OS X 10.3 Panther
-
 I installed Bricolage on OS X for the first time by following "David Wheeler's instructions":http://www.justatheory.com/computers/os/macosx/my_adventures.html for OS X 10.2. Much of what he has written still applies, and you should probably read it in addition to this document. If you come up against any problems with these instructions, check Davidís.
 
 *I ran all commands as root!* You need to be well aware of what this means before you begin. As root, you have access to the entire filesystem, including critical system files. Root is not the same as the administrator account you use through the GUI; it has even more power. Be careful and consider yourself warned.
