@@ -93,7 +93,7 @@ cd zxf bricolage-1.10.3
   --module-name Bricolage \
   --doc-root /var/home/bricolage/bricolage.cc/www/docs/1.10/api \
   --base-uri /docs/1.10/api \
-  --version-in Bric.pm \
+  --version-in lib/Bric.pm \
   -e Bric::Biz::Site
 </pre>
 
