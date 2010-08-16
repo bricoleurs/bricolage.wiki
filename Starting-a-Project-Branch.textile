@@ -30,7 +30,7 @@ Now switch back to your project branch and merge in the changes:
 
 <pre>
 git checkout dev_event_cbs
-git merge master
+git pull master
 </pre>
 
 The beautiful thing about Git merges is that they are self-tracking, so you don't have to remember where you left off the last time you merged, as you would with CVS or Subversion. Furthermore, if there are no conflicts, Git will simply replay all of the merges into your branch. This means that you get the complete commit record from master. If there are conflicts, Git will let you know. Just go and resolve them by modifying the files containing the conflicts and then @git commit@ when you're done.
