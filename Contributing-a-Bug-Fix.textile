@@ -33,7 +33,7 @@ Note that you can use "GitHub-Flavored Markdown":markdown in your commit message
 
 [messages]http://www.tpope.net/node/106
 
-Alos, there are "some":svn "great":magic "tutorials":tutorial and "howtows":howtwo "out":book "there":everyday, so check them out for more on day-to-day use of Git. Overall, you'll want to commit in lots of small commits rather than one big final commit, so that you can easily go back and change things if you need to.
+Also, there are "some":svn "great":magic "tutorials":tutorial and "howtows":howtwo "out":book "there":everyday, so check them out for more on day-to-day use of Git. Overall, you'll want to commit in lots of small commits rather than one big final commit, so that you can easily go back and change things if you need to.
 
 [markdown]http://github.github.com/github-flavored-markdown/
 [svn]http://git.or.cz/course/svn.html
