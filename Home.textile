@@ -5,3 +5,7 @@ Welcome to the bricolage wiki!
 Some code fragment
 </code>
 </pre>
+
+Testing the addition of a "gist"
+
+<script src="http://gist.github.com/101340.js"></script>
