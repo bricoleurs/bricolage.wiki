@@ -1,6 +1,6 @@
 h2. Grease Monkey Scripts
 
-A collection of Greasemonkey scripts to enhance the Bricolage UI.
+A collection of "Greasemonkey":http://greasemonkey.mozdev.org/ scripts to enhance the Bricolage UI.
 
 *delete-all.user.js*: Add a "Select All" link to the Delete column of the Story Profile
 
