@@ -19,4 +19,11 @@ Some entry points to get you started with Bricolage.
 
 h2. Getting the Source
 
-Want to get hacking on Bricolage, read [[Working with Git]]. 
+Want to get hacking on Bricolage, read:
+* [[Working with Git]]. 
+* [[Contributing a Bug Fix]]
+* [[Working with Branches]]
+* [[Starting a Project Branch]]
+* [[Merging with Git]]
+* [[Contributing via Email]]
+* [[Git Hacks]]
