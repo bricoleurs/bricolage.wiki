@@ -33,9 +33,7 @@ git config --global user.email you@yourdomain.example.com
 Just for the hell of it, you might want to turn on pretty colors, too, so that diffs, statuses, and branches are colored in your terminal:
 
 <pre>
-git config --global color.diff auto
-git config --global color.status auto
-git config --global color.branch auto
+git config --global color.ui auto
 </pre>
 
 If you're familiar with Subversion, I highly recommend that you check out the "Git-SVN Crash Course":Crash for more deets like this.
