@@ -1,0 +1,41 @@
+
+h2. Use Text::Textile to format Paragraphs
+
+Ad Text::Textile to an element 'Rich Paragraph', a
+textile formatted paragraph including links, images and url's managed by Bricolage.
+
+An example of the mainly used Textile modifiers. The modifier 'image' and 'story' had been added and the 'url' modified that it can use related elements of Bricolage. 
+
+<pre>
+	<code>
+h1. Title
+
+some text to come
+some text to come
+some text to come
+
+h2. Subtitle
+
+some text to come
+some text to come
+some text to come
+
+|_ header ||
+|cell 1|cell2|
+
+* one
+* two
+* three
+
+image[embimagekey]
+
+story[embrelstorykey]
+
+"This is the new title":story[embrelstorykey]
+
+url[emburlkey]
+	</code>
+</pre>
+
+
+The formating is handled by the element template e.g. rich_paragraph.mc.
