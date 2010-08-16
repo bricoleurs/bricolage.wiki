@@ -1,4 +1,4 @@
----+Workspace Interface Links 
+Back to [[Glossary]]
 
 Available by clicking on “My Workspace” at the top left.
 
