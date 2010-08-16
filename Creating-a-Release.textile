@@ -2,7 +2,7 @@ h3. Preparation
 
 If you are a Bricolage release manager and you're getting ready to release a new version, here are the steps you'll need to take to create a distribution tarball. First, proof-read the list of changes in "@Bric::Changes@":changes. Be sure to add today's date to the header for the new release:
 
-[changes]http://bricolage.cc/docs/current/api/?Bric::Changes
+[changes]http://bricolagecms.org/docs/current/api/?Bric::Changes
 
 <pre>=head1 VERSION 2.x.x (2009-06-01)</pre>
 
@@ -52,11 +52,11 @@ Be sure to run @make devtest@ after everything is installed to ensure that it is
 
 h3. Tag and Release
 
-Releases consist minimally of uploading the dist tarball to "SourceForge":sf and "bricolage.cc":cc, the latter via the project "Bricolage instance":bricolage.
+Releases consist minimally of uploading the dist tarball to "SourceForge":sf and "bricolagecms.org":cms, the latter via the project "Bricolage instance":bricolage.
 
 [sf]http://sourceforge.net/project/showfiles.php?group_id=34789
-[cc]http://www.bricolage.cc/downloads/
-[bricolage]https://cm.bricolage.cc/
+[cms]http://www.bricolagecms.org/downloads/
+[bricolage]https://cm.bricolagecms.org/
 
 Now that the new version of Bricolage is out free in the world, it's time to
 tag the release:
@@ -82,7 +82,7 @@ h4. In more detail
 
 Currently there is @/var/home/bricolage/src/update_devel_docs@ and a cron job set up to run it every night again. To get it to work, Pod::Site was installed, with @/var/home/bricolage/bin/podsite@ on the server, and @Pod::Simple@ got "patched":https://rt.cpan.org/Ticket/Display.html?id=45839 and installed.
 
-So, after a minor release, all you have to do is SSH to bricolage.cc and:
+So, after a minor release, all you have to do is SSH to bricolagecms.org and:
 
 <pre>
 cp bricolage.cc/www/downloads/bricolage-1.10.3.tar.gz .
@@ -120,8 +120,8 @@ h4. Mail Lists
 
 h4. Web Sites
 
-* "bricolage.cc":http://www.bricolage.cc/
+* "bricolagecms.org":http://www.bricolagecms.org/
 * "CMS Matrix":http://www.cmsmatrix.org/
 * "Fresh Meat":http://freshmeat.net/projects/bricolage/
 * "use Perl":http://use.perl.org/
-* "Bugzilla":http://bugs.bricolage.cc/
+* "Lighthouse":http://bricolage.lighthouseapp.com/
