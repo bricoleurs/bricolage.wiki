@@ -32,6 +32,10 @@ active users producing static and dynamic content.
             <dd>ITadmin GmbH provides consulting and expertise in systems and network administration.</dd>
             <dt><a href="http://www.itn.co.uk/about_itn/" title="Visit ITN">ITN</a></dt>
             <dd>ITN is the world's largest independent news organisation, producing news and factual programming for television, radio, new media and more. ITN is also a diverse and dynamic commercial media organisation providing a range of broadcast services to customers around the world. Bricolage is used by the ITN New Media Development.</dd>
+            <dt><a href="http://www.ifex.org/" title="Visit IFEX.org">IFEX</a></dt>
+            <dd>The International Freedom of Expression eXchange (IFEX) is a global network of 88 organisations working to defend and promote the right to free expression.
+<br />
+<br />IFEX.org uses Bricolage to power both its website (with content in English, French, Spanish and Arabic) and its large network of email alerts and publications.</dd>
             <dt><a href="http://jn.sapo.pt/" title="Visit Jornal de Not&iacute;cias">Jornal de Notícias</a></dt>
             <dd><cite>Jornal de Notícias,</cite> Porgugal's oldest newspaper, is published in full each morning by Bricolage.</dd>
             <dt><a href="http://www.kineticode.com" title="Visit Kineticode">Kineticode</a></dt>
