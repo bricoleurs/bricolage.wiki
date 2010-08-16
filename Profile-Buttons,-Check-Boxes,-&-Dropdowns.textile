@@ -1,4 +1,4 @@
----+Profile Buttons, Check Boxes, & Dropdowns
+Back to [[Glossary]]
 
 h3. Cancel 
 
