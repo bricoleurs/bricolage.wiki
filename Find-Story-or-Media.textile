@@ -1,4 +1,4 @@
----+Find Story/Media Interface Links 
+Back to [[Glossary]]
 
 Available in results of Find Story/Media search results.
 
