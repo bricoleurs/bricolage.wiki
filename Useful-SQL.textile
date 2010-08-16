@@ -33,7 +33,7 @@ UPDATE story
 If @usr__id@ is not @NULL@ but the story is supposed to be checked in, then set it to @NULL@:
 
 <pre>
-UPDATE story SET usr_id = NULL WHERE id = $story_id;
+UPDATE story SET usr__id = NULL WHERE id = $story_id;
 </pre>
 
 If @workflow__id@ and @desk__id@ are properly set to 0 and @usr__id@ is @NULL@ but you still get the error, then the problem is that the story is still in a desk asset group. You can see a list of stories in this state by running this query:
