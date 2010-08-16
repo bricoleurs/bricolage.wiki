@@ -36,7 +36,7 @@ apt-get install binutils cpp gcc make (and libpq-dev if using postgres)
 
 You should edit pg_hba.conf in /etc/postgresql-8.X to allow root to login to postgres for the installation, needs local trust access.
 
-You also need to run a2enmod qpreq
+You also need to run "a2enmod apreq" at the command prompt. 
 
 You also need to install the following CPAN modules:
 
