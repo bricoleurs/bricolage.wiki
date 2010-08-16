@@ -1,3 +1,7 @@
 Welcome to the bricolage wiki!
 
-Test update.
+<pre>
+<code>
+Some code fragment
+</code>
+</pre>
