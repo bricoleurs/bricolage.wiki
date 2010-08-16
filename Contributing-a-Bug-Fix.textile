@@ -50,10 +50,10 @@ git add lib/Bric/Changes.pm
 git commit -m 'Give credit where credit is you.'
 </pre>
 
-When you're done, the bug is fixed, and all tests pass, make sure everything is committed and then push the branch to your forked repository on GitHub:
+When you're done, the bug is fixed, and all tests pass, make sure everything is committed and then push the branch to your forked repository on GitHub (using the nifty Git 1.7 syntax):
 
 <pre>
-git push --all
+git push origin --set-upstream +1449
 </pre>
 
 Great! Now your own fork has the changes on GitHub, free to be pulled in by anyone else who has cloned your fork. But your aim, of course, is to get the bug fix into the project repository. Chances are good that a project administrator will see your bug fix sooner or later and simply pull them in.
@@ -61,7 +61,7 @@ Great! Now your own fork has the changes on GitHub, free to be pulled in by anyo
 But if you'd like to alert them to the fix so that they pull it in sooner rather than later, hit the home page for your fork of the project and click the !http://github.com/images/modules/repos/pull_request_button.png! button. This will open up a lightbox window in which you can type up a message to the project administrators, perhaps something like:
 
 <blockquote>
-Fellow Bricoluers,
+Fellow Bricoleurs,
 
 I've fixed Bug #1449 in the branch named "1449" in my fork. As you know, this is a particularly insidious bug that has affected a lot of our user base. I think it'd be worthwhile to pull it into the project repository in order to get it into the next release of Bricolage.
 
