@@ -42,14 +42,14 @@ If you're familiar with Subversion, I highly recommend that you check out the "G
 
 [Crash]http://git.or.cz/course/svn.html
 
-Okay, now you're ready to grab the Bricolage repository. Hit the "Bricolage repository":repo page and click the !http://github.com/images/modules/repos/fork_button.png! button. This will create a complete copy of the Bricolage repository within your GitHub account. Yeah, it's kind of like the old "scary idea"scaryfork of forking, but GitHub has made it an okay thing. __Really!__ Just trust me, okay? Okay, great.
+Okay, now you're ready to grab the Bricolage repository. Hit the "Bricolage repository":repo page and click the !http://github.com/images/modules/repos/fork_button.png! button. This will create a complete copy of the Bricolage repository within your GitHub account. Yeah, it's kind of like the old "scary idea" of forking, but GitHub has made it an okay thing. __Really!__ Just trust me, okay? Okay, great.
 
 [repo]http://github.com/bricoleurs/bricolage/tree
 [scaryfork]http://en.wikipedia.org/wiki/Fork_(software_development)
 
 Now you've got your own fork. This is your own personal copy of the Bricolage source tree, and you can do anything you want with it. Sure, you could run with it in an entirely different direction, but the community would frown on that and baby kittens would cry. You're much more likely to fix bugs, add features, and maintain hacks that only your personal installation requires. It's all good.
 
-So let's get started. Git is a distributed version control system. Whereas in Subversion there was a Canonical repository living on a server somewhere, and you sent all your commits there, with Git, you __clone__ a remote repository to your local computer, and work exclusively with your cloned copy. When you commit, you commit right on your hard disk (this is great for working on flights, BTW). When you've reached a spot where you're ready to send it to your remote copy of the repository, you __push__ it there.
+So let's get started. Git is a distributed version control system. Whereas in Subversion there was a canonical repository living on a server somewhere, and you sent all your commits there, with Git, you __clone__ a remote repository to your local computer, and work exclusively with your cloned copy. When you commit, you commit right on your hard disk (this is great for working on flights, BTW). When you've reached a spot where you're ready to send it to your remote copy of the repository, you __push__ it there.
 
 Okay, lecture over, let's clone your fork of Bricolage. I'm assuming, of course, that you have "Git":Git installed. Just switch to a directory where you want to keep your repository and do this, replacing "username" with your actual GitHub username:
 
