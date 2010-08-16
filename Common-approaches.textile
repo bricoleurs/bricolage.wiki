@@ -1,0 +1,8 @@
+
+Will probably also keep some notes on how different projects approach things differently. I'll call that CommonApproaches.
+
+Great resource on understanding different approaches to URI / OC formats <br />
+http://marc.info/?l=bricolage-general&m=110062607723869&w=2
+
+How to take advantage of all those great Perl modules <br />
+http://www.cpan.org/misc/cpan-faq.htm
