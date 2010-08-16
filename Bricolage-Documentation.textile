@@ -5,12 +5,13 @@
           <h2>Tutorials</h2>
           <p>Adams State College in Colorado uses Bricolage to power its site. The college maintains a <a href="http://www2.adams.edu/about/site/about_tutorials/about_tutorials.php">series of online Flash-based tutorials</a>. These are a great way to see Bricolage in action.</p>
           <h2>HOWTOs</h2>
-          <p>A few <a href="http://bricolagecms.org/docs/howtos/" title="Bricoalge HOWTOs">HOWTOs</a> have been written by capable contributors and published here here on the Bricolage Website. They include:</p>
+          <p>A few HOWTOs have been written by capable contributors and published here here on the Bricolage Website. They include:</p>
         <div class="list">
           <ul>
-            <li><a href="http://bricolagecms.org/docs/howtos/2004/09/18/separate_instance_config/" title="">Running Bricolage on the Same Machine as the Front-End Server</a>: Marhsall Roch details how to make your Bricolage and your delivery server happily coexist when they run on the same box.</li>
-            <li><a href="http://bricolagecms.org/docs/howtos/2004/04/19/virtual_host_config/" title="">How to run Bricolage on a Virtual Host and on Non-Standard Ports</a>: Michael Robinton explains what to do to run your Bricolage instance under a virtual host and on high ports.</li>
-            <li><a href="http://bricolagecms.org/docs/howtos/2003/01/18/include_images/" title="">How to Include Images in Your Stories</a>: Sandy R. address a common templating requirement.</li>
+            <li><a href="http://wiki.github.com/bricoleurs/bricolage/howto-running-bricolage-on-the-same-machine-as-the-front-end-server" title="">Running Bricolage on the Same Machine as the Front-End Server</a>: Marhsall Roch details how to make your Bricolage and your delivery server happily coexist when they run on the same box.</li>
+            <li><a href="http://wiki.github.com/bricoleurs/bricolage/howto-how-to-run-bricolage-on-a-virtual-host-and-on-non-standard-ports" title="">How to run Bricolage on a Virtual Host and on Non-Standard Ports</a>: Michael Robinton explains what to do to run your Bricolage instance under a virtual host and on high ports.</li>
+            <li><a href="http://wiki.github.com/bricoleurs/bricolage/howto-how-to-include-images-in-your-stories/" title="">How to Include Images in Your Stories</a>: Sandy R. address a common templating requirement.</li>
+           <li><a href="http://wiki.github.com/bricoleurs/bricolage/howto-how-to-use-bricolage-workflows">How to Use Bricolage Workflows</a>
           </ul>
         </div>
           <h2>Wiki</h2>
