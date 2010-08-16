@@ -1,14 +1,25 @@
-
 Tell us your code select stories: Matt Rolf asks "Who out there has used code select and what are you using it for? How do you like it? Share your stories!"
 
 ------------------
+Code selects can be used for building simple lists, like 5,10,15,20,...,100 or letters from A-Z:
+<notextile><pre>
+my %values;
+for ('A'..'Z') {
+    $values{$_} = "The letter $_";
+}
+return \%values;
+</pre></notextile>
 
-Jul 7, 2008, 2:38 PM 
-Re: Tell us your code select stories [In reply to]
-I love code selects! 
+Starting with Bricolage 1.10.4, a code select can access itself (as a Bric::Biz::Element::Field object) with the _$field_ variable. This feature was originally added so the code select could access its story element:
+<notextile><pre>
+&#35; this is the code select field object
+$field
 
-The simplest thing I've used them for is building quick lists, like 
-5,10,15,20,...,100 or letters from A-Z. 
+&#35; this is the containing story instance or subelement
+$field->get_parent
+</pre></notextile>
+
+---
 
 I think Bret has mentioned this before on the list, but Sportsnet's 
 bricolage installation uses code selects extensively, mostly with the 
@@ -24,18 +35,6 @@ In a more complicated use, we also use a code select that displays a
 list of stories in the same category (using Story::list()) to allow 
 stories to be inserted and shuffled around a "top stories" listing. 
 Same deal goes with the code select knowing what category to look in. 
-
-
-On 7-Jul-08, at 4:59 PM, Matt Rolf wrote: 
-
-> Who out there has used code select and what are you using it for? 
-> How do you like it? Share your stories! 
-> 
-> -Matt 
-
---- 
-Greg Heo 
-
 
 
 
