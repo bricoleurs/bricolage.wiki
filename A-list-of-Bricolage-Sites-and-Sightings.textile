@@ -1,0 +1,115 @@
+ <p>Bricolage is used to manage a vast array of Websites in a variety of organizations world-wide. Here is a sampling of some of the best-known sites to be powered by Bricolage. </p>
+          <dl class="sites">
+            <dt><a href="http://www.2magazine.com/" title="Visit 2: The Magazine for Couples">2: The Magazine for Couples</a></dt>
+            <dt><a href="http://www.adcouncil.org/" title="Visit Ad Council">Ad Council</a></dt>
+            <dt><a href="http://www.adams.edu/" title="Visit Adams State College">Adams State College</a></dt>
+            <dd>Adams State College located in the beautiful San Luis Valley, is the
+designated Regional Education Provider for southern Colorado. Bricolage manages the primary web presence for the college with over 70
+active users producing static and dynamic content.
+<br />
+<br />For a look at the Adams State College Bricolage installation in action, visit <a target="_blank" href="http://www2.adams.edu/about/site/about_tutorials/about_tutorials.php">this series of online tutorials</a>. (Links to individual tutorial sections are in the right-hand column.)</dd>
+            <dt><a href="http://www.ambusi.com/" title="Visit American Business Institute">American Business Institute</a></dt>
+            <dd>AmBusi is a Membership Organization dedicated to helping small businesses save time and money. All membership content, and public content preview is managed through Bricolage.</dd>
+            <dt><a href="http://www.archenergy.com/" title="Visit Architectural Energy Corporation">Architectural Energy Corporation</a></dt>
+            <dd>Architectural Energy Corporation (AEC) is a leading business-to-business energy engineering firm concerned with energy, buildings, and the environment.</dd>
+            <dt><a href="http://www-bmu.psychiatry.cam.ac.uk/" title="Visit Brain Mapping Unit, University of Cambridge">Brain Mapping Unit, University of Cambridge</a></dt>
+            <dt><a href="http://www.branded-content.co.uk/" title="Visit Branded Content by Que Pasa">Branded Content by Que Pasa</a></dt>
+            <dd>This showcase site for the journalist writings of Que Pasa Communications uses Bricolage to manage all of the content on the site. The content is also syndicated from Bricolage via xml onto the companion mobile site (<a href="http://wap.branded-content.co.uk">wap.branded-content.co.uk</a>) and demonstrates how Bricolage can be used to manage content into a highly dynamic front-end.</dd>
+            <dt><a href="http://www.bricolage.cc" title="Visit Bricolage">Bricolage</a></dt>
+            <dd>Yes, Bricolage eats its own dog food. The Bricolage Web site is of course managed in Bricolage.</dd>
+            <dt><a href="http://www.canadianart.ca/" title="Visit Canadian Art magazine">Canadian Art magazine</a></dt>
+            <dd>Canada's visual art magazine and the Canadian Art Foundation. This site demonstrates Bricolage’s adept ability to meet the needs of traditional publishers who are making the transition to publishing both in print and online. With relatively little training, the Canadian Art staff have quickly taken the reins and are easily able to update the site on a daily basis with new interactive features, slideshows, and stories.</dd>
+            <dt><a href="http://www.denison.edu" title="Visit Denison University">Denison University</a></dt>
+            <dd>Denison University in Ohio added its name to the list of organizations running Bricolage in August 2007.  They migrated 20,000 assets of official campus content into the new system.</dd>
+            <dt><a href="http://dfafunds.com/" title="Visit Dimensional Fund Advisors">Dimensional Fund Advisors</a></dt>
+            <dt><a href="http://dn.sapo.pt/" title="Visit Di&aacute;rio de Not&iacute;cias">Diário de Notícias</a></dt>
+            <dd><cite>Diário de Notícias,</cite> Portugal's oldest newspaper, is managed by Bricolage.</dd>
+            <dt><a href="http://www.domeproductions.com/" title="Visit DOME Productions">DOME Productions</a></dt>
+            <dd>One of North America's leading production facilities providers, Dome offers mobile broadcast trucks and fly-packs (high definition,  digital and analog), and a range of telecommunications services. The site contains detailed spec sheets for all its broadcast trucks, with each sheet available in English and French, in both web and PDF formats. With Bricolage output channels, updating all four documents is a one-click process.</dd>
+            <dt><a href="http://et.yahoo.com/" title="Visit Entertainment Tonight Online">Entertainment Tonight Online</a></dt>
+            <dt><a href="http://www.insightonconflict.org/" title="Visit Insight on Conflict">Insight on Conflict</a></dt>
+            <dd>This unique resource provides access to the inspiring and valuable lessons of those living in conflict areas and working for peace. This site shares the same CMS as the parent site (<a href="http://www.peacedirect.org">www.peacedirect.org</a>) and uses many of Bricolage's templating strengths to build topic maps and paged indexes whilst remaining easy for editors to work with.</dd>
+            <dt><a href="http://www.itadmin.com/" title="Visit ITadmin GmbH">ITadmin GmbH</a></dt>
+            <dd>ITadmin GmbH provides consulting and expertise in systems and network administration.</dd>
+            <dt><a href="http://www.itn.co.uk/about_itn/" title="Visit ITN">ITN</a></dt>
+            <dd>ITN is the world's largest independent news organisation, producing news and factual programming for television, radio, new media and more. ITN is also a diverse and dynamic commercial media organisation providing a range of broadcast services to customers around the world. Bricolage is used by the ITN New Media Development.</dd>
+            <dt><a href="http://jn.sapo.pt/" title="Visit Jornal de Not&iacute;cias">Jornal de Notícias</a></dt>
+            <dd><cite>Jornal de Notícias,</cite> Porgugal's oldest newspaper, is published in full each morning by Bricolage.</dd>
+            <dt><a href="http://www.kineticode.com" title="Visit Kineticode">Kineticode</a></dt>
+            <dd>Kineticode, the leading provider of Bricolage-related consulting and support services, uses Bricolage to manage its Web site.</dd>
+            <dt><a href="http://www.lightlouver.com/" title="Visit LightLouver, LLC">LightLouver, LLC</a></dt>
+            <dd>LightLouver, LLC is dedicated to creating the best daylighting and solar control products for commercial, institutional, and industrial buildings.</dd>
+            <dt><a href="http://www.maccentral.com/" title="Visit MacCentral">MacCentral</a></dt>
+            <dd>MacCentral, <cite>Macworld's</cite> news service, is managed by Mac Publishing's Bricolage Server.</dd>
+            <dt><a href="http://www.macworld.com/" title="Visit Macworld">Macworld</a></dt>
+            <dd><cite>Macworld</cite>, the Mac product experts, uses Bricolage to manage its entire site.</dd>
+            <dt><a href="http://www.nashvillescene.com/" title="Visit Nashville Scene">Nashville Scene</a></dt>
+            <dd>The Nashville Scene is a Nashville, Tenn., alternative newsweekly covering
+news, politics, and entertainment. In business since 1989, the Scene has
+maintained an online presence since 1995 and transitioned to Bricolage 1.8.6
+along with a 2005 redesign of its website. The Scene uses Bricolage not only
+to deliver all its editorial and advertising content to the website, but
+also to manage its large entertainment listings database, outputting both to
+print and online.</dd>
+            <dt><a href="http://www.netstumbler.com/" title="Visit NetStumbler.com">NetStumbler.com</a></dt>
+            <dd>NetStumbler.com a popular source for current Wi-Fi/Wireless News and uses Bricolage to manage the entire site.
+</dd>
+            <dt><a href="http://www.newint.org" title="Visit New Internationalist">New Internationalist</a></dt>
+            <dd>New Internationalist (NI) workers' co-operative exists to report on issues of world poverty and inequality; to focus attention on the unjust relationship between the powerful and the powerless worldwide; to debate and campaign for the radical changes necessary to meet the basic needs of all; and to bring to life the people, the ideas and the action in the fight for global justice.</dd>
+            <dt><a href="http://www.osr.nsw.gov.au" title="Visit Office of State Revenue: New South Wales Government">Office of State Revenue: New South Wales Government</a></dt>
+            <dd>Office of State Revenue administers State taxation, collects revenue, outstanding fines
+and penalties, develops policy and implements legislation relating to
+State taxation for and on behalf of the people of New South Wales Government.
+</dd>
+            <dt><a href="http://www3.oup.co.uk/jnls/" title="Visit Oxford University Press Journals">Oxford University Press Journals</a></dt>
+            <dt><a href="http://www.peacedirect.org/" title="Visit Peace Direct">Peace Direct</a></dt>
+            <dd>A new organisation supporting grass roots peacemaking in conflict areas,
+Peace Direct benefited from Bricolage's low cost of implementation and
+easy deployment to enable contributors from across the world to add
+content to the site.</dd>
+            <dt><a href="http://www.plsweb.com/" title="Visit Performance Learning Systems&lt;sup&gt;&amp;reg;&lt;/sup&gt;">Performance Learning Systems<sup>&reg;</sup></a></dt>
+            <dd>Performanc Learning Systems manages its entire site in Bricolage.</dd>
+            <dt><a href="http://playlistmag.com/" title="Visit PlaylistMag.com">PlaylistMag.com</a></dt>
+            <dd>A site dedicated to capturing the excitement of the digital music marketplace. Managed by Mac Publishing's Bricolage server.</dd>
+            <dt><a href="http://www.thepirtgroup.com/" title="Visit Primedia">Primedia</a></dt>
+            <dd>PIRT, the Primedia Internet Resources and Technology Group, uses Bricolage to manage the Web sites for a number of its publications.</dd>
+            <dt><a href="http://www.que-pasa.co.uk/" title="Visit Que Pasa">Que Pasa</a></dt>
+            <dd>Yet another demonstration of Bricolage's ability to handle just
+about any type of site format, Que Pasa also features a
+WAP-friendly site generated from the same content using a
+secondary set of output channels. For those with the capability,
+it's available at <a href="http://wap.que-pasa.co.uk/"
+title="Visit the Que Pasa WAP site">wap.que-pasa.co.uk</a>.</dd>
+            <dt><a href="http://www.rfa.org/" title="Visit Radio Free Asia">Radio Free Asia</a></dt>
+            <dd>Funded by the U.S. Congress with a mandate to broadcast exhaustive, unbiased news to Asian countries that lack free media, RFA manages and publishes its content in 10 different languages via Bricolage.</dd>
+            <dt><a href="http://www.rand.org/" title="Visit RAND Corporation">RAND Corporation</a></dt>
+            <dd>The original <q>think tank,</q> RAND is in the process of rebuilding its entire library of online publications using Bricolage.</dd>
+            <dt><a href="http://www.redfin.com/stingray/do/start" title="Visit Redfin">Redfin</a></dt>
+            <dd>Redfin is the industry's first online brokerage for residential real estate. Read about their "plumbing upgrade" to Bricolage <a href="http://blog.redfin.com/devblog/2008/03/plumbing_upgrade_were_using_bricolage_for_content_management.html">here</a>.</dd>
+            <dt><a href="http://www.section15.ca/" title="Visit Section15.ca">Section15.ca</a></dt>
+            <dd>Section15.ca sets out to give us a feminist take on Canadian history, as well as the country’s people, current events and culture. This site illustrates how Bricolage can easily handle the needs of content-rich Web sites with standard "Web 2.0" features like blogs and comments.</dd>
+            <dt><a href="http://www.sportsnet.ca/" title="Visit Sportsnet.ca">Sportsnet.ca</a></dt>
+            <dd>Sportsnet.ca — Canada’s regional cable sports network — provides up-to-the-minute sports news, statistics, scores and information on events, games and players.</dd>
+            <dt><a href="http://www.stahlkonecranes.de/" title="Visit Stahl Konecranes">Stahl Konecranes</a></dt>
+            <dd>Stahl Konecranes is a leading provider of high-performance lifting solutions and maintenance services. The company, with 500 employees at 24 branches in Germany, has chosen Bricolage to manage all the content of its website.</dd>
+            <dt><a href="http://my.labschool.org/" title="Visit The Lab School of Washington">The Lab School of Washington</a></dt>
+            <dt><a href="http://thetyee.ca" title="Visit The Tyee">The Tyee</a></dt>
+            <dd>The Tyee is the independent alternative daily online newspaper based in British Columbia, Canada. It was developed to provide a platform for well written stories that <a href="http://thetyee.ca/About/Intro/" target="_blank">weren't getting covered</a> by the corporate media in BC.  Bricolage is used to manage over 7,000 articles and images, and is integrated with a separate commenting system, ad server and e-newsletter program.</dd>
+            <dt><a href="http://www.uach.mx" title="Visit The University of Chihuahua (Mexico)">The University of Chihuahua (Mexico)</a></dt>
+            <dd>The University of Chihuahua (Mexico) main website. </dd>
+            <dt><a href="http://www.tuxamoon.de/" title="Visit TUXAMOON">TUXAMOON</a></dt>
+            <dd>TUXAMOON is an independent German online magazine which provides a wealth of stories and reviews on cultural topics such as music, literature, society and politics. The writers, who are based throughout Germany, appreciate not only the ease-of-use and flexibility which Bricolage offers, but also its powerful workflow and versioning capabilities.</dd>
+            <dt><a href="http://www.uibgroup.com/" title="Visit United Insurance Brokers">United Insurance Brokers</a></dt>
+            <dd>The website for medium sized British insurance brokers. Bricolage manages almost all areas of the site, controlling all of the image assets as well as formatting all of the pages via a library of around 30 templates.</dd>
+            <dt><a href="http://www.urbandb.com/" title="Visit UrbanDB">UrbanDB</a></dt>
+            <dd>A volunteer driven effort to archive matters related to urban form, starting with  skyscraper construction activities in the Greater Toronto Area. The site is managed by a Bricolage server heavily integrated with <a href="http://postgis.refractions.net/" title="Geographic Objects for PostgreSQL">PostGIS.</dd>
+            <dt><a href="http://www.vergabe24.de" title="Visit Vergabe24">Vergabe24</a></dt>
+            <dd>Vergabe24 is Germany's largest portal around several tender solutions and its common information site. Four existing tender platforms joined their forces to create this new portal.</dd>
+            <dt><a href="http://www.who.int" title="Visit World Health Organization">World Health Organization</a></dt>
+            <dd>The WHO maintains its site in Bricolage, and provides the UI for site updates to over 500 users throughout the organization.</dd>
+            <dt><a href="http://www.zahnaerzte-in-sachsen.de" title="Visit Zahn&auml;rzte in Sachsen (&quot;dentists in saxony&quot;)">Zahnärzte in Sachsen ("dentists in saxony")</a></dt>
+            <dd>Zahnärzte in Sachsen provides information and services around dentists everyday life. Besides masses of information there is a job exchange, education events, online accounting, download area and news. Also practice employees, patients and press can find important information and tools
+here, e.g. schooling events, a dentists search and the current emergency plan.</dd>
+            <dt><a href="http://www.zws.de/" title="Visit ZWS">ZWS</a></dt>
+            <dd>ZWS are the experts when it comes to innovative systems which use renewable energy sources. They have chosen Bricolage to manage the content of their corporate website and all microsites for their branches in Germany and Austria. Thanks in particular to its ability to handle text and media files on different servers while utilizing both a central and a peripheral approach, it simplifies both the provision and sharing of content.</dd>
+          </dl>
