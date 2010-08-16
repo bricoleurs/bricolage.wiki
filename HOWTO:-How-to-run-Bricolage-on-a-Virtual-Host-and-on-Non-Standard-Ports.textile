@@ -1,0 +1,113 @@
+<h2>Requirements</h2>
+          <p>The following constitutes a minimum installation of:</p>
+        <div class="list">
+          <ul>
+            <li><p>Apache 1.3.22</p></li>
+            <li><p>mod_perl 1.27</p></li>
+            <li><p>Bricolage 1.4.0</p></li>
+            <li><p>apache_ssl 1.3.22+ssl_1.47 or mod_ssl 2.8.4-1.3.20</p></li>
+          </ul>
+        </div>
+          <p>The most recent versions of these applications and libraries are recommended. You must be familiar with the configuration of both SSL and Apache.</p>
+          <h2>Caveats</h2>
+          <p>This HOWTO describes two different methods to run Bricolage. One as a stand-alone process with or without virtual hosts for Bricolage admin and user purposes, and the other as a second instance of Apache running as a virtual host on an existing production Apache installation (<strong>not recommended</strong>).</p>
+          <p>So why the warning? Bricolage is a <strong>heavy</strong> process. Each Apache child starts life with a minimum 25 megabyte memory requirement and grows from there. More recent versions of Bricolage are even more resource-intensive. Granted, some of that memory is shared, but if Bricolage is run as a virtual host on a production installation, then <strong>each</strong> child process bears this overhead even though it may never be called upon to deliver Bricolage content.</p>
+          <p>If it is necessary to host Bricolage on a server with a production Apache installation, it is the author&#x2019;s opinion that running a second instance of Apache on alternate ports with a restricted number of children will provide more efficient use of the server memory resources.</p>
+          <p>If you still wish to run Bricolage on a virtual host, this HOWTO will tell you how to do that, too, but you&#x2019;ve been warned.</p>
+          <h2>Simple Virtual Hosting Configuration</h2>
+          <p>Setting up a Bricolage to run as a virtual host is as simple as editing your <em>bricolage.conf</em> file and restarting the server. By default, Bricolage automatically configures Apache so that it runs on a virtual host, even if that virtual host is the default host name. You can change the virtual host name for Bricolage by changing the <code>VHOST_SERVER_NAME</code> and <code>NAME_VHOST</code> directives. For example, if your server uses only one IP address, or you want your virtual host name to respond to requests on any IP address on your server, set the directives like so:</p>
+          <pre>NAME_VHOST        = *
+VHOST_SERVER_NAME = your.virtual.host.name.example.com</pre>
+          <p>If you need to specify the IP address, do so in the <code>NAME_VHOST</code> directive:</p>
+          <pre>NAME_VHOST        = 192.168.1.1
+VHOST_SERVER_NAME = your.virtual.host.name.example.com</pre>
+          <p>Then restart Bricolage. It will now respond to requests to your.virtual.host.name.example.com on 192.168.1.1. Be sure not to include a <code>VirtualHost</code> directive in your <em>httpd.conf</em>, as Bricolage will overwrite it and Apache will issue a warning.</p>
+          <h2>Manually Configuring The Bricolage Apache Server</h2>
+          <p>Install Bricolage using the procedure described in <a href="/docs/current/api/Bric::Admin">Bric::Admin</a>. You may use any installation directories for Bricolage that you choose; however this HOWTO assumes that the defaults have been chosen (<em>/usr/local/bricolage/...</em>). Follow these additional instructions as you perform the installation:</p>
+        <div class="list">
+          <ul>
+            <li><p>When you come to the portion of the installation that asks:</p>
+              <pre>Bricolage comes with two sets of defaults. You&#39;ll
+have the opportunity to override these defaults but 
+choosing wisely here will probably save you the trouble. 
+Your choices are:
+
+  s - &quot;single&quot;   one installation for the entire system
+
+  m - &quot;multi&quot;    an installation that lives next to other
+                 installations on the same machine</pre>
+              <p>Choose: <q>m - &quot;multi&quot;</q></p></li>
+            <li><p>Once installation is complete, edit <em>/usr/local/bricolage/bricolage.conf</em>, changing <code>MANUAL_APACHE = Off</code> to read <code>MANUAL_APACHE = ON</code>. This will cause Bricolage to generate the file <em>/usr/local/bricolage/tmp/bricolage/bric_httpd.conf</em>, when it is started then stopped in the next step. This file contains the necessary Apache configuration directives for running Bricolage on a virtual host.</p></li>
+            <li><p>Shut down your regular Apache process and restart it using:</p>
+              <pre>/usr/local/bricolage/bin/bric_apachectl start</pre>
+              <p>then stop Apache by issuing the command</p>
+              <pre>/usr/local/bricolage/bin/bric_apachectl stop</pre></li>
+            <li><p>Move or copy <em>/usr/local/bricolage/tmp/bricolage/bric_httpd.conf</em> to your Apache configuration directory and place an include statement in your main <em>httpd</em>.conf file to pull it in, i.e.:</p>
+              <pre>Include conf/bric_httpd.conf</pre>
+              <p>Edit the <em>bric_httpd.conf</em> file to remove the <code>Listen</code> directives at the top of the file and insert this line immediately after the <code>&lt;VirtualHost ...&gt;</code> directives:</p>
+              <pre>PerlModule Bric::App::ApacheStartup</pre>
+              <p>If your Bricolage root is anything other than <em>/usr/local/bricolage</em>, you should actually insert two lines after the <code>&lt;VirtualHost ...&gt;</code> directives:</p>
+              <pre>PerlSetEnv BRICOLAGE_ROOT /path/to/my/bricolage
+PerlModule Bric::App::ApacheStartup</pre>
+              <p>Or, to get more flexibility, use these two lines:</p>
+              <pre>PerlPassEnv BRICOLAGE_ROOT
+PerlModule Bric::App::ApacheStartup</pre>
+              <p>But then you&#x2019;ll need to set the <code>$BRICOLAGE_ROOT</code> environment variable before starting Bricolage.</p></li>
+            <li><p>Edit the <em>bric_httpd.conf</em> file to change the line(s) containing the directive</p>
+              <pre>ServerName _default_</pre>
+              <p>to</p>
+              <pre>ServerName your.virtual.host.name.example.com</pre>
+              <p>You may also use IP based virtual hosting by changing the <code>&lt;VirtualHost ...&gt;</code> directive to a fixed IP address.</p></li>
+            <li><p>Edit <em>/usr/local/bricolage/conf/bricolage.conf</em>, changing <code>MANUAL_APACHE = On</code> back to <code>MANUAL_APACHE = Off</code>.</p></li>
+            <li><p>Start your Apache server as you normally would. If you&#x2019;re using the <code>PerlPassEnv</code> directive in your <em>httpd.conf</em> and your Bricolage root directory is something other than <em>/usr/local/bricolage</em>, be sure to set the <code>$BRICOLAGE_ROOT</code> environment variable before starting Apache. Bricolage should now be available on the virtual host name you defined.</p></li>
+          </ul>
+        </div>
+          <h2>Using Alternate Ports</h2>
+          <p>This is the preferred method to run Bricolage in order to minimize resource utilization where a standard Apache web service must be provided as well as Bricolage admin and user services. The standard Apache service is not modified. Instead, a second master <code>httpd</code> process is run that provides Bricolage services on alternate ports. You may choose any ports you wish; in this HOWTO, ports 81 and 444 are used. SSL service on port 444 is not required, so ignore references to the setup of this service if it is not needed.</p>
+          <p>Install Bricolage using the procedure described in <a href="/docs/current/api/Bric::Admin">Bric::Admin</a>. You may use any installation directories for Bricolage that you choose; however this HOWTO assumes that the defaults have been chosen (<em>/usr/local/bricolage/...</em>).</p>
+          <p>In most cases the default suggestions made by the configuration script will be the correct choice. There are several questions which must be answered as follows:</p>
+          <pre>Apache User:          [nobody]  your choice
+Apache Group:         [nobody]  your choice
+Apache Port:          [80]     81 
+Are you sure you want to use &#39;81&#39;? [yes]
+Apache Server Name:   [your.server.name.example.com]</pre>
+          <p>If you&#x2019;re using SSL, be sure to select an alternate port for SSL, too:</p>
+          <pre>Do you want to use SSL? [no] yes
+# use your path to bricolage certificate if applicable
+SSL certificate file location
+    [/usr/local/apache/conf/ssl.crt/server.crt]
+SSL certificate key file location
+    [/usr/local/apache/conf/ssl.key/server.key]
+Apache SSL Port:      [443] 444
+Are you sure you want to use &#39;444&#39;? [yes]
+
+
+Bricolage comes with two sets of defaults. You&#39;ll have the
+opportunity to override these defaults but choosing wisely
+here will probably save you the trouble. Your choices are:
+
+   s &#x002d; &quot;single&quot;   one installation for the entire system
+
+   m &#x002d; &quot;multi&quot;    an installation that lives next to other
+                  installations on the same machine
+
+  Your choice? [s] m</pre>
+          <p>The rest of the installation can proceed in the normal fashion.</p>
+        <div class="list">
+          <ul>
+            <li><p>Edit <em>/usr/local/bricolage/conf/bricolage.conf</em> and
+<em>/usr/local/bricolage/httpd.conf</em> as required for your
+installation. See <a href="/docs/current/api/Bric::Admin" title="Bric::Admin Documentation">Bric::Admin</a> for details. It is recommended
+that the number of number of servers and clients be limited
+in <em>/usr/local/bricolage/httpd.conf</em> to not overuse host resources. My
+system, which has 500m of memory and concurrently provides production web
+services, is set as follows:</p>
+              <pre>MinSpareServers      2
+MaxSpareServers      4
+StartServers         2
+MaxClients           6
+</pre></li>
+            <li><p>You may now start bricolage by typing the command line:</p>
+              <pre>/usr/local/bricolage/bin/bric_apachectl start</pre></li>
+          </ul>
+        </div>
