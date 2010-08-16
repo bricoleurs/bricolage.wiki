@@ -27,6 +27,7 @@ Now export the branch and create the distribution tarball.
 git checkout-index -af --prefix ~/Desktop/rev_2_0/
 cd ~/Desktop/rev_2_0/
 rm .gitignore
+perl Makefile.PL # 1.11.3 and higher only!
 make dist
 </pre>
 
