@@ -1,10 +1,10 @@
 h3. Mail Lists
 
-The list of Bricolage mail lists is on the "Main Site":http://bricolage.cc/support/lists/.
+The list of Bricolage mail lists is on the "Main Site":http://bricolagecms.org/support/lists/.
 
 h3. IRC
 
-You can often find folks hanging out and occasionally discussing development issues on the @#bricolage@ channel on the "MagNET IRC network":http://irc.perl.rog/.
+You can often find folks hanging out and occasionally discussing development issues on the @#bricolage@ channel on the "Perl IRC network":http://irc.perl.rog/.
 
 h3. Git
 
