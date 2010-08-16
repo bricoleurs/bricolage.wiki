@@ -1,6 +1,7 @@
 Tell us your code select stories: Matt Rolf asks "Who out there has used code select and what are you using it for? How do you like it? Share your stories!"
 
-------------------
+---
+
 Code selects can be used for building simple lists, like 5,10,15,20,...,100 or letters from A-Z:
 <notextile><pre>
 my %values;
