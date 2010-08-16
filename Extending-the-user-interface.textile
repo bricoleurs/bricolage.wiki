@@ -32,4 +32,27 @@ To use this to write a user stylesheet, prepend all style rules with "#bricolage
 
 -- Marshall Roch
 
-SkinFirefox - how to use the Firefox extension "Stylish" to skin Bricolage
+h3. Skin Firefox
+
+How to use the Firefox extension "Stylish" to skin Bricolage
+
+A problem we have here is making test servers look different than prod. This isn't really a full solution, but, if you use Firefox...
+...there's an extension called Stylish https://addons.mozilla.org/firefox/2108/ that lets you add per-site user stylesheets, like a CSS version of Greasemonkey if you know that. This means that you can override the CSS for any particular sites you want.
+
+After you've installed the extension and restarted Firefox, login to Bricolage. In the lower-right corner will be a new icon with a paintbrush, click on that. Select 'Create style for miles...' and you'll be at a dialog to add a style. You can fiddle with the Sites button or whatever, or simply try pasting this into the text box:
+
+<pre><code>
+@namespace url(http://www.w3.org/1999/xhtml);
+
+@-moz-document domain(test.example.com), domain(stage.example.com) {
+
+  td.workflowTab { background-color: #ff0000 ! important; }
+
+}
+</code></pre>
+
+I added two sites to show how you can apply your styles to multiple sites.
+
+The part you'll want to change is the style itself. td.workflowTab just happens to be the class for the "tab" at the top of each page, and #ff0000 sets it to bright red. The '! important' part tells Firefox to use your "user" style, since otherwise the "author" stylesheet takes precedence. You can look at the stylesheets (for example with the 'Web Developer' extension) to figure out how to "skin" Bricolage how you want it.
+
+-- Scott Lanning
