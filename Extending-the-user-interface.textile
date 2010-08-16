@@ -2,10 +2,10 @@ h2. Grease Monkey Scripts
 
 A collection of Greasemonkey scripts to enhance the Bricolage UI.
 
-delete-all.user.js: Add a "Select All" link to the Delete column of the Story Profile
+*delete-all.user.js*: Add a "Select All" link to the Delete column of the Story Profile
 
 <script src="http://gist.github.com/101403.js"></script>
 
-briccatsearch.user.js: Search-as-you-type interface for "New Story" or "New Media" category lists.
+*briccatsearch.user.js*: Search-as-you-type interface for "New Story" or "New Media" category lists.
 
 <script src="http://gist.github.com/101403.js"></script>
