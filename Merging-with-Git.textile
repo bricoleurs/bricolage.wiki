@@ -112,7 +112,7 @@ git push origin master
 git remote rm merger
 </pre>
 
-This allows you to pull in all changes from the forked repository, including the merge. If that is the only difference between the fork and the canonical repository, this will work well. If it's not the only difference, you might have to "cherry-pick":cherry commits to pull in. YMMV:ymmv.
+This allows you to pull in all changes from the forked repository, including the merge. If that is the only difference between the fork and the canonical repository, this will work well. If it's not the only difference, you might have to "cherry-pick":cherry commits to pull in. "YMMV":ymmv.
 
 [cherry]http://www.kernel.org/pub/software/scm/git/docs/git-cherry-pick.html
 [ymmv]http://www.urbandictionary.com/define.php?term=YMMV
