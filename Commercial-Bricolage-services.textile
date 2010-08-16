@@ -2,7 +2,23 @@ People and organizations that provide commercial Bricolage services:
 
 (Provide commercial Bricolage services? Add you name and link to the Wiki.)
 
-* "Kineticode":http://www.kineticode.com/
-* "Gossamer Threads":http://gossamer-threads.com/
-* "Pectopah Productions":http://pectopah.com/
- * "Community Bandwidth":http://www.communitybandwidth.ca
+**Buelskaemper Information Architecture**
+"Buelskaemper Information Architecture":http://www.buelskaemper.com/, based in Germany, offers implementation concepts and services including accessible and well-designed CSS-driven Web sites and Mason templating.
+
+**Community Bandwidth**
+"Community Bandwidth":http://www.communitybandwidth.ca provides Bricolage services and consulting to non-profit and progressive publishers in the UK, US, and Canada. 
+
+**Digital Craftsmen**
+"Digital Craftsmen":http://www.digitalcraftsmen.net/ provide Bricolage implementation services and hosting options in the UK and Europe.
+
+**Endeworks**
+"Endeworks":http://www.endeworks.jp/, based in Japan, which offers application development and consulting services, provides Bricolage implementation and hosting services.
+
+**Gossamer Threads**
+"Gossamer Threads":http://gossamer-threads.com/ has been working with Perl and developing applications in Perl since 1995. Drawing upon their experience with the language, they’ve set up a hosting platform to support Bricolage the way it should be supported.
+
+**Kineticode**
+Founded by Bricolage maintainer and lead developer David Wheeler, "Kineticode":http://www.kineticode.com/ is the leading provider of Bricolage-related support services.
+
+**Pectopah Productions**
+"Pectopah":http://pectopah.com/ specializes in building large, complex web sites and services using open-source applications and custom web software. Our content management system (CMS) of choice is Bricolage, an open-source enterprise-class application.
