@@ -13,7 +13,7 @@ git checkout -b dev_event_cbs master
 git push origin -u +dev_event_cbs
 </pre>
 
-The call to `git checkout -b` creates the new branch from the "master" branch. The call to `git push`, meanwhile, pushes the new branch to your forked copy of the Bricolage repository on GitHub. The `-U` option sets the local branch to track the remote branch.
+The call to `git checkout -b` creates the new branch from the "master" branch. The call to `git push`, meanwhile, pushes the new branch to your forked copy of the Bricolage repository on GitHub. The `-u` option sets the local branch to track the remote branch.
 
 Now you're set to work on your new branch like you would any other branch. You can do whatever you like in this branch, though we do recommend that you commit early and often and use the "Git-standard message format":message. Push to your fork regularly, too.
 
