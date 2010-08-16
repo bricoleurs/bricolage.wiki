@@ -40,11 +40,11 @@ Once you have finished developing your new feature (including tests, right?), ma
 <pre>
 git commit -m 'Event-triggered callbacks are ready to rock the house!'
 git checkout master
-git merge dev_event_cbs
+git pull . dev_event_cbs
 git push
 </pre>
 
-This time, @git merge@ will play back all of your commits in the dev_event_cbs branch as if you had written them directly into master in the first place. This gives you the luxury to drop the dev_event_cbs branch, as it's now redundant:
+This time, @git pull@ will play back all of your commits in the dev_event_cbs branch as if you had written them directly into master in the first place (this is known as a "Fast-Forward" merge). This gives you the luxury to drop the dev_event_cbs branch, as it's now redundant:
 
 <pre>
 git branch -d dev_event_cbs
