@@ -54,8 +54,8 @@ When you're done, the bug is fixed, and all tests pass, make sure everything is 
 
 <pre>
 git checkout master
-git merge #1449
-git branch -d #1449
+git merge 1449
+git branch -d 1449
 </pre>
 
 Great! You've merged all the changes from your branch, and dropped the branch since it's no longer needed (all of the commits from the branch were played back into master, just as if you'd committed them there). Sure, for a simple bug fix you probably could have stayed in master. But with Git it's just as easy to create a working branch for a single bug and work on it there, and only merge it back into master when you're done, so that you keep things well compartmentalized.
