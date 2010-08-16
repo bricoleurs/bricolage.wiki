@@ -80,4 +80,4 @@ Thanks!
 
 Be sure that the checkbox next to “bricoleurs” is checked and then hit the “Send Pull Request” button. There, you're done.
 
-Thank you for your contribution, we greatly aporeciate it. And we hope you enjoy hacking on Bricolage on GitHub.
+Thank you for your contribution, we greatly appreciate it. And we hope you enjoy hacking on Bricolage on GitHub.
