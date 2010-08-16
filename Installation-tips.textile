@@ -44,6 +44,7 @@ You also need to install the following CPAN modules:
  * Text::LevenshteinXS
  * Text::Diff::HTML
 
+The instructions above only apply for version 1.11 as 1.10 doesn't support Apache2 or mysql.
 Once you've installed bricolage manually, if you want it to auto start on machine boot then symlink bin/bric_apachectl to /etc/init.d and do a "sudo update-rc.d bric_apachectl defaults 92". Note that you will need to edit the bric_apachectl file to tell it where your BRICOLAGE_ROOT is if you didn't use /usr/local/bricolage.
 
 
