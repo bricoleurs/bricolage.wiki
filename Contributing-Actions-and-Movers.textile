@@ -1,0 +1,9 @@
+A relatively simple way to contribute to Bricolage is to provide actions and movers. These are plugin modules that can add new functionality to Bricolage without needing to make changes to the existing API.
+
+An "action" is an act that is performed on files before they are distributed. Say you want to clean the HTML of all of your HTML files before they're distributed. You'll need to create an action to do this. Consult "@Bric::Dist::Action@":action for information on how to create actions.
+
+[action]http://bricolage.cc/docs/current/api/?Bric::Dist::Action
+
+Say you need to distribute files via a protocol that Bricolage doesn't currently support -- say, an new variant of FTP called "FooTP." You'll need to create a new mover. Consult "@Bric::Dist::Action::Mover@":mover for details on how to do that.
+
+[mover]http://bricolage.cc/docs/current/api/?Bric::Dist::Action::Mover
