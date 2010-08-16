@@ -1,0 +1,66 @@
+h2. Front End Options
+
+Just notes on regularly referred to options for achieving functionality on the front-end / content delivery server...
+
+h2. Search
+
+Good mailing list thread on search: http://marc.info/?t=119041791600001&r=1&w=2
+
+A summary of the options:
+
+ * "ht:dig (C++)":http://www.htdig.org/
+ * "Google / Google-mini":http://www.google.com/enterprise/mini/
+ * "Zend_Search_Lucene (PHP)":http://framework.zend.com/manual/en/zend.search.lucene.html 
+ * "Apache Lucene (Java)":http://lucene.apache.org/java/docs/  
+ * "Solr (Java)": http://lucene.apache.org/solr/
+ * "KinoSearch (CPAN / Perl)":http://www.rectangular.com/kinosearch/
+ * "Mnogo": http://www.mnogosearch.org/
+ * "SWISH-E (Compiled)":http://www.swish-e.org
+ * "Ferret (Ruby)":http://ferret.davebalmain.com/trac/
+ * "Plucene (CPAN, Perl)":http://search.cpan.org/~tmtm/Plucene-1.25/lib/Plucene.pm
+
+
+h2. Comment options
+
+h3. Front-end comment options (Free or F/OSS)
+
+"Simple Comments (Perl / CGI)":http://www.webreference.com/programming/perl/comments/
+
+Other options are being discussed in details here:<br />
+"http://marc.info/?t=119318823700003&r=1&w=2":http://marc.info/?t=119318823700003&r=1&w=2
+
+h3. Front-end comment options (Not free / Commercial / Hosted)
+
+"Pluck's Sitelife product":http://www.pluck.com/products/sitelife.html
+
+h3. Bricolage-powered comments
+
+*Note:* This concept was confirmed as production-ready by SimonWilcox in "this mailing list post":http://marc.info/?l=bricolage-general&m=119323978411011&w=2, and is in use on "http://www.branded-content.co.uk":http://www.branded-content.co.uk
+
+*Here's the general idea:*
+
+ * Comment is submitted
+ ** Comment form posts to form-handling script
+ ** Usual validation / error-checking
+ ** Successful post is written to a file (.csv or .xml or .txt) with a timestamped filename to prevent naming conflicts
+ ** Files are either
+ *** Transfered via a regular cron job from the front-end server to the Bricolage server
+ *** Or, if the bric_soap binary is available on the front-end server, left on the front-end server for importing from there
+ ** Wherever the files are, they are expanded into Bricolage-friendly XML documents and imported via 'bric_soap story create' into Bricolage
+ * The comment is now a "Comment" story in the "Comments" workflow in Bricolage
+ * The comment story enters the first desk of the comment workflow: Review
+ * The comment story triggers an alert to the comment reviewer(s)
+ * If the comment reviewers determine the comment is fine
+ ** The comment is published
+ ** The comment template triggers a publish another on the story that has the comment
+ ** The story template displays the associated comment stories
+ * If the comment reviewers determine the comment is not okay
+ ** The comment story is simply deleted or shelved
+
+*Questions*
+
+ * Should contributor records by created for each commenter? 
+ * What happens if every story has ~20-50 associated comment stories?
+
+
+-- Bric.PhillipSmith - 28 Oct 2007
