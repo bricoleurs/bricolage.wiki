@@ -77,7 +77,7 @@ git checkout master
 git pull upstream master
 git push
 git branch -D 1449
-git remote --delete origin 1449
+git push origin --delete 1449
 </pre>
 
 Thank you for your contribution, we greatly appreciate it. And we hope you enjoy hacking on Bricolage on GitHub.
