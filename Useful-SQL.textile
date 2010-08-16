@@ -68,14 +68,13 @@ h4.  Delete old site groups
 
 In my case I had created some new test sites, then deleted them. However when I added new users to Bricolage the old site groups were still offered as options to be selected. Therefore I had to go directly into the database and set these groups to active = false. Change '2nd test site' to the site name you are trying to remove. Note: should work for all Bric versions
 
-<pre><code>
-UPDATE "grp"
-SET "active" = 'FALSE'
-WHERE "name" ~ '2nd test site'
-</code></pre>
+<pre>
+UPDATE grp
+SET active = FALSE
+WHERE name ~ '2nd test site'
+</pre>
 
 -- Bric.DawnBuie - 23 Jul 2008
-
 
 h3.  Reactivate deactivated contributor
 
@@ -452,13 +451,12 @@ DELETE FROM job WHERE failed = '1';
 job_member rows cascade-delete, but member rows don't. I think
 this is the SQL, but I didn't test it:
 
-<pre><code>
+<pre>
 delete from member where id in
   (select member__id from job_member, job
    where job.id = job_member.object_id
      and job.failed = '1');
-</code></pre>
-]
+</pre>
 
 -- Bric.MarshallRoch - 15 Jun 2005
 
@@ -466,7 +464,7 @@ David Wheeler suggested this in an email- and it worked for me:
 
 Kill bric_queued and Bricolage, then do this in psql:
 
-  UPDATE job SET executing = 0 WHERE executing = 1;
+pre. UPDATE job SET executing = false WHERE executing = true;
 
 Then restart.
 
@@ -476,7 +474,7 @@ h3.  Bricolage 1.8.3
 
 h4.  Find all "Pages" for a story with a given URI (1.8.3)
 
-<pre><code>
+<pre>
 select * from story_container_tile t, element e, at_type at
 where t.element__id = e.id and t.active = '1'
   and e.active = '1' and e.type__id = at.id
@@ -487,7 +485,7 @@ where t.element__id = e.id and t.active = '1'
   )
   and at.paginated = '1'
 order by t.place;
-</code></pre>
+</pre>
 
 You could also remove the at.paginated part (as well as all the
 'element e' stuff) to get all container elements
