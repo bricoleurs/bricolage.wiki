@@ -29,5 +29,5 @@ By PhillipSmith
 "Add Text::Textile to an element 'Rich Paragraph', a textile formatted paragraph including links, images and url's managed by Bricolage":http://wiki.github.com/bricoleurs/bricolage/tutorials-using-textile 
 By ChristianHauser
 
-"Create a "Hello, world!" remote webpage":http://wiki.github.com/bricoleurs/bricolage/tutorials-creating-your-first-page
+"Create your first webpage":http://wiki.github.com/bricoleurs/bricolage/tutorials-creating-your-first-page
 By MikiJanosi 
