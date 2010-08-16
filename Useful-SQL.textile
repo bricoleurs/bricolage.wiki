@@ -1,10 +1,6 @@
-h2. Useful SQL
-
 Here you will find some useful SQL queries. The number beside the description tells which version of Bricolage it was used in; it may also apply to other versions.
 
-DISCLAIMER: These tips are provided in the hopes that they will be useful,
-but directly modifying the database can be disastrous. You run these commands
-at your own risk. Be sure to have a rollback plan.
+DISCLAIMER: These tips are provided in the hopes that they will be useful, but directly modifying the database can be disastrous. You run these commands at your own risk. Be sure to have a rollback plan.
 
 h3.  Bricolage 1.10.5
 
