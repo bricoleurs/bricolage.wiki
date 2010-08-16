@@ -1,12 +1,12 @@
 This is a simple exercise for those interested in contributing to Bricolage. Say that you find a bug in Bricolage, or decide to fix an existing bug reported in our "ticket tracker":Bugs. I'm assuming that the bug is in the main branch of the project, "master":master. Assuming that you have read [[Working with Git]] and are ready to start hacking on your forked repository, let's get started:
 
-[Bugs]http://bugs.bricolage.cc/
+[Bugs]http://bugs.bricolagecms.org/
 [master]http://github.com/bricoleurs/bricolage/tree/master
 
 <pre>
 cd bricolage
 git checkout master
-git pull origin
+git pull
 git pull upstream master
 </pre>
 
@@ -16,7 +16,7 @@ What you've done here is to check out the master branch and to make sure that yo
 git checkout -b 1449
 </pre>
 
-This command creates a new local branch named “#1449” and checks it out. I've named it as such for the bug number. And I say “local branch” because it only exists in the local repository; think of it as a working branch to be used just for the duration of fixing the bug. So now, go ahead and fix it! As you work, commit early and commit often. You can use @git add@ to add one or more files to commit and then commit them:
+This command creates a new local branch named “1449” and checks it out. I've named it as such for the bug number. And I say “local branch” because it only exists in the local repository; think of it as a working branch to be used just for the duration of fixing the bug. So now, go ahead and fix it! As you work, commit early and commit often. You can use @git add@ to add one or more files to commit and then commit them:
 
 <pre>
 git add lib/Bric.pm
@@ -29,7 +29,7 @@ Or, to commit all your current changes at once, just use @git commit -a@:
 git commit -am 'Removed the `$Id` variable from all files.'
 </pre>
 
-Note that you can use "GitHub-Flavored Markdown":markdown in your commit messages and they'll be nicely formatted on the site. Also, we strongly recommend that you write "Git-preferred commit messages":messages, as they will really help you to review older commits in the future.
+We strongly recommend that you write "Git-preferred commit messages":messages, as they will really help you to review older commits in the future.
 
 [messages]http://www.tpope.net/node/106
 
@@ -50,34 +50,34 @@ git add lib/Bric/Changes.pm
 git commit -m 'Give credit where credit is you.'
 </pre>
 
-When you're done, the bug is fixed, and all tests pass, make sure everything is committed and then merge your changes back into master:
+When you're done, the bug is fixed, and all tests pass, make sure everything is committed and then push the branch to your forked repository on GitHub:
 
 <pre>
-git checkout master
-git merge 1449
-git branch -d 1449
+git push --all
 </pre>
 
-Great! You've merged all the changes from your branch, and dropped the branch since it's no longer needed (all of the commits from the branch were played back into master, just as if you'd committed them there). Sure, for a simple bug fix you probably could have stayed in master. But with Git it's just as easy to create a working branch for a single bug and work on it there, and only merge it back into master when you're done, so that you keep things well compartmentalized.
-
-So far, all of your changes have been made to your local clone of your repository. Now it's time to push them upstream to your fork on GitHub. Doing so is easy:
-
-<pre>
-git push origin master
-</pre>
-
-Now your own fork has the changes on GitHub, free to be pulled in by anyone else who has cloned your fork. But your aim, of course, is to get the bug fix into the project repository. Chances are good that a project administrator will see your bug fix merges sooner or later and simply pull them in.
+Great! Now your own fork has the changes on GitHub, free to be pulled in by anyone else who has cloned your fork. But your aim, of course, is to get the bug fix into the project repository. Chances are good that a project administrator will see your bug fix sooner or later and simply pull them in.
 
 But if you'd like to alert them to the fix so that they pull it in sooner rather than later, hit the home page for your fork of the project and click the !http://github.com/images/modules/repos/pull_request_button.png! button. This will open up a lightbox window in which you can type up a message to the project administrators, perhaps something like:
 
 <blockquote>
 Fellow Bricoluers,
 
-I've fixed Bug #1449 in my fork. As you know, this is a particularly insidious bug that has effected a lot of our user base. I think it'd be worthwhile to pull it into the project repository in order to get it into the next release of Bricolage.
+I've fixed Bug #1449 in the branch named "1449" in my fork. As you know, this is a particularly insidious bug that has effected a lot of our user base. I think it'd be worthwhile to pull it into the project repository in order to get it into the next release of Bricolage.
 
 Thanks!
 </blockquote>
 
 Be sure that the checkbox next to “bricoleurs” is checked and then hit the “Send Pull Request” button. There, you're done.
+
+Once we've pulled your bug fix into the main repository, your next @git pull upstream master@ will fetch it into your local copy. You can then drop the "1449" branch and push to your GitHub fork to have things all synced with the upstream repository:
+
+<pre>
+git checkout master
+git pull upstream master
+git push
+git branch -D 1449
+git push origin :heads/1449
+</pre>
 
 Thank you for your contribution, we greatly appreciate it. And we hope you enjoy hacking on Bricolage on GitHub.
