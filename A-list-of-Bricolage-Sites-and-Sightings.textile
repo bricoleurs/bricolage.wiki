@@ -21,11 +21,13 @@ active users producing static and dynamic content.
             <dt><a href="http://www.denison.edu" title="Visit Denison University">Denison University</a></dt>
             <dd>Denison University in Ohio added its name to the list of organizations running Bricolage in August 2007.  They migrated 20,000 assets of official campus content into the new system.</dd>
             <dt><a href="http://dfafunds.com/" title="Visit Dimensional Fund Advisors">Dimensional Fund Advisors</a></dt>
-            <dt><a href="http://dn.sapo.pt/" title="Visit Di&aacute;rio de Not&iacute;cias">Diário de Notícias</a></dt>
+            <dt><a href="http://dn.sapo.pt/" title="Visit Diário de Notícias">Diário de Notícias</a></dt>
             <dd><cite>Diário de Notícias,</cite> Portugal's oldest newspaper, is managed by Bricolage.</dd>
             <dt><a href="http://www.domeproductions.com/" title="Visit DOME Productions">DOME Productions</a></dt>
             <dd>One of North America's leading production facilities providers, Dome offers mobile broadcast trucks and fly-packs (high definition,  digital and analog), and a range of telecommunications services. The site contains detailed spec sheets for all its broadcast trucks, with each sheet available in English and French, in both web and PDF formats. With Bricolage output channels, updating all four documents is a one-click process.</dd>
             <dt><a href="http://et.yahoo.com/" title="Visit Entertainment Tonight Online">Entertainment Tonight Online</a></dt>
+            <dt><a href="http://soccer.fakesigi.com/" title="Fake Sigi Soccer Website">Fake Sigi Soccer</a></dt>
+            <dd>Commentary and other literary exercises as they pertain to professional, college, national team and youth soccer in the United States and Canada.</dd>
             <dt><a href="http://www.ifex.org/" title="Visit IFEX.org">IFEX</a></dt>
             <dd>The International Freedom of Expression eXchange (IFEX) is a global network of 88 organisations working to defend and promote the right to free expression. IFEX.org uses Bricolage to power both its website (with content in English, French, Spanish and Arabic) and its large network of email alerts and publications.</dd>
             <dt><a href="http://www.insightonconflict.org/" title="Visit Insight on Conflict">Insight on Conflict</a></dt>
@@ -34,7 +36,7 @@ active users producing static and dynamic content.
             <dd>ITadmin GmbH provides consulting and expertise in systems and network administration.</dd>
             <dt><a href="http://www.itn.co.uk/about_itn/" title="Visit ITN">ITN</a></dt>
             <dd>ITN is the world's largest independent news organisation, producing news and factual programming for television, radio, new media and more. ITN is also a diverse and dynamic commercial media organisation providing a range of broadcast services to customers around the world. Bricolage is used by the ITN New Media Development.</dd>
-            <dt><a href="http://jn.sapo.pt/" title="Visit Jornal de Not&iacute;cias">Jornal de Notícias</a></dt>
+            <dt><a href="http://jn.sapo.pt/" title="Visit Jornal de Notícias">Jornal de Notícias</a></dt>
             <dd><cite>Jornal de Notícias,</cite> Porgugal's oldest newspaper, is published in full each morning by Bricolage.</dd>
             <dt><a href="http://www.kineticode.com" title="Visit Kineticode">Kineticode</a></dt>
             <dd>Kineticode, the leading provider of Bricolage-related consulting and support services, uses Bricolage to manage its Web site.</dd>
@@ -70,7 +72,7 @@ State taxation for and on behalf of the people of New South Wales Government.
 Peace Direct benefited from Bricolage's low cost of implementation and
 easy deployment to enable contributors from across the world to add
 content to the site.</dd>
-            <dt><a href="http://www.plsweb.com/" title="Visit Performance Learning Systems&lt;sup&gt;&amp;reg;&lt;/sup&gt;">Performance Learning Systems<sup>&reg;</sup></a></dt>
+            <dt><a href="http://www.plsweb.com/" title="Visit Performance Learning Systems<sup>&reg;</sup>">Performance Learning Systems<sup>®</sup></a></dt>
             <dd>Performanc Learning Systems manages its entire site in Bricolage.</dd>
             <dt><a href="http://playlistmag.com/" title="Visit PlaylistMag.com">PlaylistMag.com</a></dt>
             <dd>A site dedicated to capturing the excitement of the digital music marketplace. Managed by Mac Publishing's Bricolage server.</dd>
@@ -108,7 +110,7 @@ title="Visit the Que Pasa WAP site">wap.que-pasa.co.uk</a>.</dd>
             <dd>Vergabe24 is Germany's largest portal around several tender solutions and its common information site. Four existing tender platforms joined their forces to create this new portal.</dd>
             <dt><a href="http://www.who.int" title="Visit World Health Organization">World Health Organization</a></dt>
             <dd>The WHO maintains its site in Bricolage, and provides the UI for site updates to over 500 users throughout the organization.</dd>
-            <dt><a href="http://www.zahnaerzte-in-sachsen.de" title="Visit Zahn&auml;rzte in Sachsen (&quot;dentists in saxony&quot;)">Zahnärzte in Sachsen ("dentists in saxony")</a></dt>
+            <dt><a href="http://www.zahnaerzte-in-sachsen.de" title="Visit Zahnärzte in Sachsen ("dentists in saxony")">Zahnärzte in Sachsen ("dentists in saxony")</a></dt>
             <dd>Zahnärzte in Sachsen provides information and services around dentists everyday life. Besides masses of information there is a job exchange, education events, online accounting, download area and news. Also practice employees, patients and press can find important information and tools
 here, e.g. schooling events, a dentists search and the current emergency plan.</dd>
             <dt><a href="http://www.zws.de/" title="Visit ZWS">ZWS</a></dt>
