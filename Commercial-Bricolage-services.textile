@@ -24,4 +24,4 @@ Founded by Bricolage maintainer and lead developer David Wheeler, "Kineticode":h
 "Pectopah":http://pectopah.com/ specializes in building large, complex web sites and services using open-source applications and custom web software. Our content management system (CMS) of choice is Bricolage, an open-source enterprise-class application.
 
 **Matt Rolf**
-"Matt":http://www.mattrolf.com/ has worked extensively with web content management in higher education since 2006. He is available for Bricolage-related consulting opportunities in the areas of implementation, user and administrator training, and business process analysis.
+"Matt":http://www.mattrolf.com/ is available for Bricolage-related consulting opportunities in the areas of implementation, administration, training, template development, and business process analysis. He believes developers should routinely use the tool they work with, and uses his "soccer website":http://soccer.fakesigi.com as a Bricolage proving ground. 
