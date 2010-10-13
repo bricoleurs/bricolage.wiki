@@ -25,7 +25,7 @@ active users producing static and dynamic content.
             <dd><cite>Diário de Notícias,</cite> Portugal's oldest newspaper, is managed by Bricolage.</dd>
             <dt><a href="http://www.domeproductions.com/" title="Visit DOME Productions">DOME Productions</a></dt>
             <dd>One of North America's leading production facilities providers, Dome offers mobile broadcast trucks and fly-packs (high definition,  digital and analog), and a range of telecommunications services. The site contains detailed spec sheets for all its broadcast trucks, with each sheet available in English and French, in both web and PDF formats. With Bricolage output channels, updating all four documents is a one-click process.</dd>
-            <dt><a href="http://et.yahoo.com/" title="Visit Entertainment Tonight Online">Entertainment Tonight Online</a></dt>
+            <dt><a href="http://et.yahoo.com/" title="Visit Entertainment Tonight Online">Entertainment Tonight Online</a></dt><dd></dd>
             <dt><a href="http://soccer.fakesigi.com/" title="Fake Sigi Soccer Website">Fake Sigi Soccer</a></dt>
             <dd>Commentary and other literary exercises as they pertain to professional, college, national team and youth soccer in the United States and Canada.</dd>
             <dt><a href="http://www.ifex.org/" title="Visit IFEX.org">IFEX</a></dt>
@@ -72,7 +72,7 @@ State taxation for and on behalf of the people of New South Wales Government.
 Peace Direct benefited from Bricolage's low cost of implementation and
 easy deployment to enable contributors from across the world to add
 content to the site.</dd>
-            <dt><a href="http://www.plsweb.com/" title="Visit Performance Learning Systems<sup>&reg;</sup>">Performance Learning Systems<sup>®</sup></a></dt>
+            <dt><a href="http://www.plsweb.com/" title="Visit Performance Learning Systems<sup>®</sup>">Performance Learning Systems<sup>®</sup></a></dt>
             <dd>Performanc Learning Systems manages its entire site in Bricolage.</dd>
             <dt><a href="http://playlistmag.com/" title="Visit PlaylistMag.com">PlaylistMag.com</a></dt>
             <dd>A site dedicated to capturing the excitement of the digital music marketplace. Managed by Mac Publishing's Bricolage server.</dd>
