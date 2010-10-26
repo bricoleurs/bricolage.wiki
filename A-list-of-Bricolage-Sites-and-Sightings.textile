@@ -6,7 +6,7 @@
 designated Regional Education Provider for southern Colorado. Bricolage manages the primary web presence for the college with over 70
 active users producing static and dynamic content.
 <br />
-<br />For a look at the Adams State College Bricolage installation in action, visit <a target="_blank" href="http://www2.adams.edu/about/site/about_tutorials/about_tutorials.php">this series of online tutorials</a>. (Links to individual tutorial sections are in the right-hand column.)</dd>
+<br />For a look at the Adams State College Bricolage installation in action, visit <a target="_blank" href="http://www.adams.edu/about/site/about_tutorials/about_tutorials.php">this series of online tutorials</a>. (Links to individual tutorial sections are in the right-hand column.)</dd>
             <dt><a href="http://www.ambusi.com/" title="Visit American Business Institute">American Business Institute</a></dt>
             <dd>AmBusi is a Membership Organization dedicated to helping small businesses save time and money. All membership content, and public content preview is managed through Bricolage.</dd>
             <dt><a href="http://www.archenergy.com/" title="Visit Architectural Energy Corporation">Architectural Energy Corporation</a></dt>
@@ -110,7 +110,7 @@ title="Visit the Que Pasa WAP site">wap.que-pasa.co.uk</a>.</dd>
             <dd>Vergabe24 is Germany's largest portal around several tender solutions and its common information site. Four existing tender platforms joined their forces to create this new portal.</dd>
             <dt><a href="http://www.who.int" title="Visit World Health Organization">World Health Organization</a></dt>
             <dd>The WHO maintains its site in Bricolage, and provides the UI for site updates to over 500 users throughout the organization.</dd>
-            <dt><a href="http://www.zahnaerzte-in-sachsen.de" title="Visit Zahnärzte in Sachsen ("dentists in saxony")">Zahnärzte in Sachsen ("dentists in saxony")</a></dt>
+            <dt><a href="http://www.zahnaerzte-in-sachsen.de" title="Visit Zahnärzte in Sachsen ('dentists in saxony')">Zahnärzte in Sachsen ("dentists in saxony")</a></dt>
             <dd>Zahnärzte in Sachsen provides information and services around dentists everyday life. Besides masses of information there is a job exchange, education events, online accounting, download area and news. Also practice employees, patients and press can find important information and tools
 here, e.g. schooling events, a dentists search and the current emergency plan.</dd>
             <dt><a href="http://www.zws.de/" title="Visit ZWS">ZWS</a></dt>
