@@ -28,19 +28,19 @@ request](https://github.com/bricoleurs/bricolage/pull/5) into Bricolage. If you 
 
 * `cd` into a local clone of your fork of the Bricolage repository and make sure it's up-to-date, from both your fork on github and the canonical upstream repository:
 
-    git checkout master
-    git pull origin master
-    git pull upstream master
+      git checkout master
+      git pull origin master
+      git pull upstream master
 
 * Pull from the requestor's branch. In this case, the requestor had pushed one commit to the "master" branch of his fork. Oftentimes the commit will come from some other branch (usually a working branch used by the requestor *only* for the pull request). Either way, the pull request will tell you which branch to merge from, and which branch the requestor wants you to merge into. So here, we're going to merge from brewt's master branch into our own master branch. Start by pulling brewt's master branch:
 
-    git checkout -b brewt-master master
-    git pull https://github.com/brewt/bricolage.git master
+      git checkout -b brewt-master master
+      git pull https://github.com/brewt/bricolage.git master
 
 * Then merge the change into your local master branch
 
-    git checkout master
-    git merge brewt-master
+      git checkout master
+      git merge brewt-master
 
 * Now you have pulled in the changes. At this point, git will tell you if you've done a fast-forward commit. If you've somehow missed that, run `git log`. If the most recent commit is a merge commit, you don't want it. In such a case, you'll want to throw out the merge commit. You can do so like this:
 
@@ -51,25 +51,25 @@ request](https://github.com/bricoleurs/bricolage/pull/5) into Bricolage. If you 
 
 * Run the test suite:
 
-    perl Makefile.PL
-    sudo make dev
-    sudo make devtest
+      perl Makefile.PL
+      sudo make dev
+      sudo make devtest
 
 * If the tests have passed, great! Make sure that Bric::Changes has the
   necessary note(s), and if the contributor is not listed in Bric::License or
   `comp/widgets/help/patchers.html`, add them! Commit those changes, and push
   it to GitHub:
 
-    git push origin master
+      git push origin master
 
 * If you have permission to push to the canonical Bricoleurs repository, push
   it there, too:
 
-    git push upstream master
+      git push upstream master
 
 * And finally, drop the copy of the requestor's working branch:
 
-     git branch -d brewt-master
+      git branch -d brewt-master
 
 * Back patch if necessary. See below for more information.
 
