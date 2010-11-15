@@ -5,3 +5,9 @@ Toronto Bricoleurs will be meeting on November 22nd for a six-hour hack day. Oth
 * Release procedure and schedule?
 * Tickets:
   * [Bricolage fails to set the default diff version to 'last' vs 'current' on the story profile page](http://bricolage.lighthouseapp.com/projects/29601/tickets/197-bricolage-fails-to-set-the-default-diff-version-to-last-vs-current-on-the-story-profile-page#ticket-197-13)
+  * [Xinha WYSIWYG fields broken when collapsed on load. ](http://bricolage.lighthouseapp.com/projects/29601/tickets/217-xinha-wysiwyg-fields-broken-when-collapsed-on-load#ticket-217-1)
+  * [Publish status, date, version, etc.. not properly updated after story expired](http://bricolage.lighthouseapp.com/projects/29601/tickets/216)
+  * [Deactivated assets still have "Republish" checkbox in UI when using "Find Stories"](http://bricolage.lighthouseapp.com/projects/29601/tickets/201)
+  * [Asset's published_version, publish_status set even if publish job fails ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/200)
+  * [Setting an expire date and canceling checkout does not revert the expire date](http://bricolage.lighthouseapp.com/projects/29601/tickets/185)
+  * [Installed Apache modules missed during installation due to relative paths](http://bricolage.lighthouseapp.com/projects/29601/tickets/174) 
