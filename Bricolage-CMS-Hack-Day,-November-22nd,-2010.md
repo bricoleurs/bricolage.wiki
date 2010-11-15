@@ -10,4 +10,4 @@ Toronto Bricoleurs will be meeting on November 22nd for a six-hour hack day. Oth
   * [Deactivated assets still have "Republish" checkbox in UI when using "Find Stories"](http://bricolage.lighthouseapp.com/projects/29601/tickets/201)
   * [Asset's published_version, publish_status set even if publish job fails ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/200)
   * [Setting an expire date and canceling checkout does not revert the expire date](http://bricolage.lighthouseapp.com/projects/29601/tickets/185)
-  * [Installed Apache modules missed during installation due to relative paths](http://bricolage.lighthouseapp.com/projects/29601/tickets/174) 
+  * [Installed Apache modules missed during installation due to relative paths](http://bricolage.lighthouseapp.com/projects/29601/tickets/174) (patch attached)
