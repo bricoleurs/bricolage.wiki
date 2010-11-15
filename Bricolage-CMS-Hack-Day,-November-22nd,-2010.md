@@ -14,4 +14,5 @@ Toronto Bricoleurs will be meeting on November 22nd for a six-hour hack day. Oth
   * [Add Timestamp column to story_instance table ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/65)
   * [bric_queued should provide a date with each log entry ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/205)
   * [Enhancement: Search for asset by ID](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/186)
-  * [Add Constraint on published_version ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/167)
+  * [Add Constraint on published_version ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/151)
+  * [Add "required" option for related stories/media in element properties ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/167)
