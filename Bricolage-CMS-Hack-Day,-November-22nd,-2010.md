@@ -19,3 +19,6 @@ Toronto Bricoleurs will be meeting on November 22nd for a six-hour hack day. Oth
   * [Enhancement: Search for asset by ID](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/186)
   * [Add Constraint on published_version ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/151)
   * [Add "required" option for related stories/media in element properties ](http://bricolage.lighthouseapp.com/projects/29601-bricolage/tickets/167)
+* Long-term projects
+ * A template set (or several) for the Bricolage demo
+ * A better _default_ template set with the default Bricolage installation
