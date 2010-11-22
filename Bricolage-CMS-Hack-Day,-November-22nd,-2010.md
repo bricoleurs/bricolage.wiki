@@ -1,5 +1,8 @@
 Toronto Bricoleurs will be meeting on November 22nd for a six-hour hack day. Other Bricoleurs will be joining by IRC (we hope!). Here are some ideas of what we'll be working on:
 
+* Get demo.bricolagecms.org up-and-running
+* Draft the next Output Channel newsletter
+* Brainstorm a series of How-To videos, or Articles. 
 * Bric::Biz::Asset::Business::Media::Audio improvements
 * How-to on writing tests
 * Release procedure and schedule?
