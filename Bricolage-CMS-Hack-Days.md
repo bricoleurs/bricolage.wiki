@@ -1,2 +1,2 @@
 * [[Bricolage CMS Hack Day, November 22nd, 2010]]
-* Tentative: January 17, 2011
+* [[Bricolage CMS Hack Day, January 17th, 2011]]
