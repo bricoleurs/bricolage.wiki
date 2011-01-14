@@ -1,2 +1,6 @@
-* [[Bricolage CMS Hack Day, November 22nd, 2010]]
+
+## Upcoming
 * [[Bricolage CMS Hack Day, January 17th, 2011]]
+
+## Past
+* [[Bricolage CMS Hack Day, November 22nd, 2010]]
