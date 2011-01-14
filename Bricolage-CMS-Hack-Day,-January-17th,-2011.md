@@ -6,3 +6,5 @@ Ideas:
 
 * Get out the Output Channel
 * Plan some blog posts for the Web site
+
+(Bret) -- continue that media-metadata thing.
