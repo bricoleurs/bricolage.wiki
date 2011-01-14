@@ -4,6 +4,8 @@ bq. Bricolage, an open-source enterprise-class content management and publishing
 
 If you're new to Bricolage be sure to visit the "official Bricolage site":http://bricolagecms.org/ to learn of the various "support options":http://bricolagecms.org/support/ available.
 
+If you'd like to help out with the Bricolage project, join us on one of our upcoming [[Bricolage CMS Hack Days]].
+
 h2. Getting Started
 
 Some entry points to get you started with Bricolage.
