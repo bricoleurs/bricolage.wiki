@@ -36,9 +36,10 @@ make dist
 
 This will create a distribution tarball named @bricolage-2.x.x.tar.gz@ in the @rev_2_0@ directory. Copy this tarball somewhere, and do a full test with it, to make sure that Bricolage does indeed build and properly install itself.
 
-Note: If you already have a Bricolage installation on the machine you are using to build the release, you will need to be aware of your local environment variables. The default location for a Bricolage installation is /usr/local/bricolage. If you already have a Bricolage there, the test process will read its configuration files, not the new ones, and some tests may fail simply because your installation is not using the expected defaults.
+Note: If you already have a Bricolage installation on the machine you are using to build the release, you will need to be aware of your local environment variables. The default location for a Bricolage installation is @/usr/local/bricolage@. If you already have a Bricolage there, the test process will read its configuration files, not the new ones, and some tests may fail simply because your installation is not using the expected defaults.
 
 So:
+
 <pre>
 export BRICOLAGE_ROOT='/usr/local/temp_home_of_bricolage'
 </pre>
