@@ -4,4 +4,5 @@ Put your ideas / ticket here:
 
 * 2.0.1 release party
 * Mason 2 port
+* Output Channel + Demo site launch
 * other things
