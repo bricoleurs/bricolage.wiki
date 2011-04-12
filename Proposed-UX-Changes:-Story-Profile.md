@@ -5,6 +5,10 @@ Note: we call our WYSIWYG containers 'Enhanced Paragraphs', which you can see in
 
 [[http://personal.denison.edu/~fulekia/images/bric/mockup_all-closed.png]]
 
+Alternate, with text previews for related media/story
+[[http://personal.denison.edu/~fulekia/images/bric/mockup_all-closed-alt1.png]]
+
+
 **Other minor changes:**
 
 * 'Add Element' icon now has the triangle seen on other drop-down icons.
