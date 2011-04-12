@@ -6,6 +6,7 @@ Note: we call our WYSIWYG containers 'Enhanced Paragraphs', which you can see in
 [[http://personal.denison.edu/~fulekia/images/bric/mockup_all-closed.png]]
 
 **Other minor changes:**
+
 * 'Add Element' icon now has the triangle seen on other drop-down icons.
 * Related stories/media now hidden when the parent element is collapsed.
 
