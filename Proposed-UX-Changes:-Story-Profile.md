@@ -3,15 +3,13 @@ Currently, the copy & delete icons float outside of their respective elements, i
 
 Note: we call our WYSIWYG containers 'Enhanced Paragraphs', which you can see in the mockups. A bit silly, I know, but we already used 'Paragraph' for another element.  Legacy support: bah!
 
-[[http://personal.denison.edu/~fulekia/images/bric/mockup_all-closed.png]]
+[[http://personal.denison.edu/~fulekia/images/bric/mockup_all-closed-alt1.png]]
 
 **Other minor changes:**
 
 * 'Add Element' icon now has the triangle seen on other drop-down icons.
-* Related stories/media now hidden when the parent element is collapsed.
-
-Alternate, with text previews for related media/story
-[[http://personal.denison.edu/~fulekia/images/bric/mockup_all-closed-alt1.png]]
+* <strike>Related stories/media now hidden when the parent element is collapsed.</strike>
+* Alternate, with text previews for related media/story
 
 ##Container Element Editing: clean, simple, & consistent
 
