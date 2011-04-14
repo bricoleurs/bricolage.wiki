@@ -9,7 +9,7 @@ Done in [ccaafae](https://github.com/bricoleurs/bricolage/commit/ccaafaeb5e6455f
 
 **Other minor changes:**
 
-* 'Add Element' icon now has the triangle seen on other drop-down icons.
+* 'Add Element' icon now has the triangle seen on other drop-down icons. (Done in [39c570b](https://github.com/bricoleurs/bricolage/commit/39c570b70f86d7d1d774f96fd8c62cbccb09f894)
 * <strike>Related stories/media now hidden when the parent element is collapsed.</strike>
 * Alternate, with text previews for related media/story
 
