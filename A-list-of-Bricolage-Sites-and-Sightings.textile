@@ -25,6 +25,8 @@ active users producing static and dynamic content.
             <dd><cite>Diário de Notícias,</cite> Portugal's oldest newspaper, is managed by Bricolage.</dd>
             <dt><a href="http://www.domeproductions.com/" title="Visit DOME Productions">DOME Productions</a></dt>
             <dd>One of North America's leading production facilities providers, Dome offers mobile broadcast trucks and fly-packs (high definition,  digital and analog), and a range of telecommunications services. The site contains detailed spec sheets for all its broadcast trucks, with each sheet available in English and French, in both web and PDF formats. With Bricolage output channels, updating all four documents is a one-click process.</dd>
+            <dt>"Earley Acupuncture":http://www.earleyacupuncture.com/</dt>
+            <dd>Site is for an acupuncture practice.  The pages are fairly standard bricolage template fare, with the navigation being managed by a navigation story element to allow for fine-grained control over the presentation.  Unique page elements consists of the picture/quote rotation on the right is managed by a custom subelement in every page with multiple related media subelements and the Google Map integration bya  custom map subelement that allows the user to select Google or Bing API for display on the page.</dd>
             <dt><a href="http://et.yahoo.com/" title="Visit Entertainment Tonight Online">Entertainment Tonight Online</a></dt><dd></dd>
             <dt><a href="http://soccer.fakesigi.com/" title="Fake Sigi Soccer Website">Fake Sigi Soccer</a></dt>
             <dd>Commentary and other literary exercises as they pertain to professional, college, national team and youth soccer in the United States and Canada.</dd>
