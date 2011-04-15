@@ -9,7 +9,7 @@ Done in [ccaafae](https://github.com/bricoleurs/bricolage/commit/ccaafaeb5e6455f
 
 **Other minor changes:**
 
-* 'Add Element' icon now has the triangle seen on other drop-down icons. (Done in [39c570b](https://github.com/bricoleurs/bricolage/commit/39c570b70f86d7d1d774f96fd8c62cbccb09f894)
+* 'Add Element' icon now has the triangle seen on other drop-down icons. (Done in [39c570b](https://github.com/bricoleurs/bricolage/commit/39c570b70f86d7d1d774f96fd8c62cbccb09f894))
 * <strike>Related stories/media now hidden when the parent element is collapsed.</strike>
 * Alternate, with text previews for related media/story
 
@@ -24,9 +24,9 @@ Also, container elements with related media and/or stories can take up tons of s
 **Suggested Changes:**
 
 * Child fields/elements replace preview, at top of fieldset (no longer
- inverts their position on open, which is disorienting and weird).
+ inverts their position on open, which is disorienting and weird). (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
 * Related stories/media now get twisties, just like elements
-(no, they aren't elements, but this is way more consistent).
+(no, they aren't elements, but this is way more consistent). (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
 * Closed relations show preview of title and object type
 (thumbnail might work, depending on space).
 * Edit icon (upper right) opens twisty, pops up relation dialog.
@@ -39,10 +39,10 @@ Note: In the mockup above, the edit icon for related stories and media is slight
 
 **Suggested Changes:**
 
-* Only show the full table of related object info once expanded.
+* Only show the full table of related object info once expanded. (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
 * UUID could probably move down, be removed, become a tooltip, etc.
 * Edit icon pops up relation dialog (maintain right corner convention).
 * Child elements would work the same as they do now (but icons inside),
- appearing in order above any related story/media blocks.
-* Related story/media blocks probably shouldn't be draggable.
+ appearing in order above any related story/media blocks. (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
+* Related story/media blocks probably shouldn't be draggable. (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
 
