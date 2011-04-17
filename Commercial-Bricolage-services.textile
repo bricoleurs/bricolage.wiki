@@ -25,3 +25,6 @@ Founded by Bricolage maintainer and lead developer David Wheeler, "Kineticode":h
 
 **Matt Rolf**
 "Matt":http://www.mattrolf.com/ is available for Bricolage-related consulting opportunities in the areas of implementation, administration, training, template development, and business process analysis. He believes developers should routinely use the tool they work with, and uses his "soccer website":http://soccer.fakesigi.com as a Bricolage proving ground. 
+
+**Aumenta**
+"Aumenta":http://aumenta.com.mx provides Bricolage services and consulting from art galleries to online newspapers in Mexico and Latin America. 
