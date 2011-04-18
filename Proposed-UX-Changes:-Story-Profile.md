@@ -24,7 +24,7 @@ Also, container elements with related media and/or stories can take up tons of s
 **Suggested Changes:**
 
 * Child fields/elements replace preview, at top of fieldset (no longer
- inverts their position on open, which is disorienting and weird). (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
+ inverts their position on open, which is disorienting and weird). (Done in (286e01)[https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c])
 * Related stories/media now get twisties, just like elements
 (no, they aren't elements, but this is way more consistent). (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
 * Closed relations show preview of title and object type
