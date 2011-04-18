@@ -28,7 +28,7 @@ Also, container elements with related media and/or stories can take up tons of s
 * Related stories/media now get twisties, just like elements
 (no, they aren't elements, but this is way more consistent). (Done in [286e01](https://github.com/bricoleurs/bricolage/commit/286e01ab467c4b41921a58f1b8209cf78490db9c))
 * Closed relations show preview of title and object type
-(thumbnail might work, depending on space).
+(thumbnail might work, depending on space). (Done in [dbc033](https://github.com/bricoleurs/bricolage/commit/dbc033807b1635bce6f68c538df1f9770bc9a4b2))
 * Edit icon (upper right) opens twisty, pops up relation dialog. (Done in [289e7b](https://github.com/bricoleurs/bricolage/commit/289e7bab553e88285bd45acbe9b8b11911199b94))
 
 Note: In the mockup above, the edit icon for related stories and media is slightly overloaded: if the "twisty" is already open, then the edit icon triggers the edit relation popup; otherwise, it should force the twisty open AND trigger the popup, so that the UI state stays sane.  This could save time and support different user's mental models.  If folks think it's weird, we could hide the edit button in the closed state, but that forces an extra click.
