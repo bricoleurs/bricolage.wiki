@@ -14,8 +14,7 @@
            <li><a href="http://wiki.github.com/bricoleurs/bricolage/howto-how-to-use-bricolage-workflows">How to Use Bricolage Workflows</a>
           </ul>
         </div>
-          <h2>Wiki</h2>
-          <p>The <a href="http://wiki.bricolage.cc/">wiki</a> is a repository of user-contributed documentation.  This will hopefully become a good place to find useful scripts and HOWTOs; if you struggle to figure something out, add a note to the wiki once you do!</p>
+    
           <h2>Online Documentation Browsers</h2>
           <p>The complete Bricolage API &amp; command-line documentation is available for browsing online. Documentation browsers are available for all major releases of Bricolage, as well as the current development branch from the source code repository.</p>
         <div class="list">
