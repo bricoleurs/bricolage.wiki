@@ -1,44 +1,65 @@
-<h2>Example</h2>
-          <p>In Bricolage 1.6 or later, using a structure like the following:</p>
-        <div class="list">
-          <ul>
-          </ul>
-        </div>
-          <p>Use the following code to include images in your stories:</p>
-          <h3><em>column.mc</em></h3>
-          <pre>% # Only show this if we are on the first page
-% unless ($burner&#x002d;&gt;get_page) {
-&lt;h1&gt;&lt;% $story&#x002d;&gt;get_title %&gt;&lt;/h1&gt;
-&lt;% $element&#x002d;&gt;get_data(&quot;deck&quot;) %&gt;
-&lt;hr size=&quot;1&quot; noshade /&gt;
+h2. Example
+
+
+In Bricolage 1.6 or later, using a structure like the following:
+
+<pre><code><div class="list">
+    <ul>
+    </ul>
+</div>
+</code></pre>
+
+Use the following code to include images in your stories:
+
+h3. <em>column.mc</em>
+
+<pre><code>% # Only show this if we are on the first page
+% unless ($burner->get_page) {
+    <h1><% $story->get_title %></h1>
+    <% $element->get_data("deck") %>
+    <hr size="1" noshade />
 % }
 
 %# Display all the pages of this story
-% $burner&#x002d;&gt;display_pages(&quot;page&quot;);
+% $burner->display_pages("page");
 
-&lt;hr size=&quot;1&quot; noshade /&gt;
-% if (my $prev = $burner&#x002d;&gt;prev_page_file) {
-&lt;a href=&quot;&lt;% $prev %&gt;&quot;&gt;Previous Page&lt;/a&gt;
+<hr size="1" noshade />
+% if (my $prev = $burner->prev_page_file) {
+    <a href="<% $prev %>">Previous Page</a>
 % }
-% if (my $next = $burner&#x002d;&gt;next_page_file) {
-&lt;a href=&quot;&lt;% $next %&gt;&quot;&gt;Next Page&lt;/a&gt;
-% }</pre>
-          <h3><em>page.mc</em></h3>
-          <pre>&lt;%perl&gt;
-foreach my $e ($element&#x002d;&gt;get_elements) {
-   if ($e&#x002d;&gt;has_name(&quot;related_media&quot;)) {
-       $burner&#x002d;&gt;display_element($e);
-    } elsif ($e&#x002d;&gt;has_name(&quot;paragraph&quot;)) {
-        $m&#x002d;&gt;out(&quot;&lt;p&gt;&quot; . $e&#x002d;&gt;get_data .&quot;&lt;/p&gt;\n&quot;);
+
+% if (my $next = $burner->next_page_file) {
+    <a href="<% $next %>">Next Page</a>
+% }
+</pre></code>
+
+h3. <em>page.mc</em>
+
+<pre><code><%perl>
+foreach my $e ($element->get_elements) {
+    if ($e->has_name("related_media")) {
+        $burner->display_element($e);
+    } elsif ($e->has_name("paragraph")) {
+        $m->out("<p>" . $e->get_data ."</p>\n");
     }
 }
-&lt;/%perl&gt;</pre>
-          <h3><em>related_media.mc</em></h3>
-          <pre>%  my $rel_media = $element&#x002d;&gt;get_related_media;
-&lt;img src=&quot;&lt;% $rel_media&#x002d;&gt;get_uri %&gt;&quot; align=&quot;right&quot; /&gt;
-</pre>
-          <h2>Discussion</h2>
-          <p>You can add as many Related Media subelements as you like, then order their position on the page using the ordering tools in the UI. I wanted to use an image that is right-aligned on the page, then, on certain occasions, another image, in the same story, that is left aligned. I did it like this:</p>
-          <p><strong>Disclaimer:</strong> I don&#x2019;t know if the following is the best way to do this, but it works.</p>
-          <p>I created an element called <q>Left Image</q> of type Related Media. Then I added it as a sub-element of F<page.mc>. The template for Left Image, called <em>left_image.mc</em>, looks exactly like the <em>related_media.mc</em> template, except the align in the image tag is <code>align=&quot;left&quot;</code>. This allows you to use multiple images in your stories, and have the layout be a bit more aesthetically pleasing.</p>
-          <p>That&#x2019;s it, this allows you to handle images in your stories.</p>
+</%perl>
+</pre></code>
+
+h3. <em>related_media.mc</em>
+
+<pre><code>%  my $rel_media = $element->get_related_media;
+<img src="<% $rel_media->get_uri %>" align="right" />
+</pre></code>
+
+h2. Discussion
+
+You can add as many Related Media subelements as you like, then order their position on the page using the ordering tools in the UI. I wanted to use an image that is right-aligned on the page, then, on certain occasions, another image, in the same story, that is left aligned.
+
+<strong>Disclaimer:</strong> I don't know if the following is the best way to do this, but it works.
+
+I created an element called <q>Left Image</q> of type Related Media. Then I added it as a sub-element of <code>page.mc</code>. The template for Left Image, called <em>left_image.mc</em>, looks exactly like the <em>related_media.mc</em> template, except the align in the image tag is <code>align="left"</code>. 
+
+This allows you to use multiple images in your stories, and have the layout be a bit more aesthetically pleasing.
+
+That's it, this allows you to handle images in your stories.
