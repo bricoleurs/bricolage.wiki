@@ -12,7 +12,7 @@ Add a custom field:
 |_. Widget Type |_. Key Name   |_. Label      |_. Min. Occur. |
 | Text Box      | bullet_point | Bullet point | 1             |
 
-Save the bullet_list element, then add the bullet_list element as a subelement of itself.
+Save the bullet_list element, then add the bullet_list element as a subelement of itself.  See "this example":http://i.imgur.com/nK61g.png.
 
 h3. An HTML Unordered List using Template Toolkit
 
