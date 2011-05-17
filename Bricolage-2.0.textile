@@ -1,0 +1,61 @@
+h2. __"The only web publishing system that doesn't think it's smarter than you are."__
+
+Bricolage 2.0 was released in April 2010.  It's faster, smarter, and easier to use than ever.  See the following pages for more information about the release:
+
+"Bricolage 2.0 Press Kit":http://www.bricolagecms.org/news/pr/2010/04/12/2.0-presskit/
+"Bricolage 2.0 Changes":http://www.bricolagecms.org/news/announce/changes/bricolage-2.0.0/
+
+h2. About Bricolage
+
+You can download Bricolage, try a demo, read about the latest updates, see a showcase of Bricolage based websites at the official Bricolage CMS website:
+
+"Bricolage CMS -- Official Website":http://www.bricolagecms.org/
+
+Although quite old by web standards, the following articles are still relevant, and they provide some good background information about Bricolage.  Discover the power of Bricolage, and determine if it is right for you:
+
+"Content Management with Bricolage":http://www.perl.com/pub/a/2004/08/27/bricolage.html
+
+bq. Done right, you get the Holy Grail of one canonical document and unlimited representations of that document.
+
+__~by David Wheeler August 27, 2004~__
+
+"Document Modeling with Bricolage":http://www.perl.com/pub/a/2005/11/23/bricolage_analysis.html
+
+bq. Bricolage encourages a highly structured model for your documents
+
+__~by David Wheeler November 23, 2005~__
+
+"Ten things to love (or hate) about Bricolage":http://www.newint.org/blog/tech/2009/07/06/ten-things-to-love-or-hate-about-bricolage/
+
+bq. a tireless workhorse -- a system that just keeps giving and giving
+
+__~by Phillip A. Smith on July 6, 2009~__
+
+"Ten things to love (or hate) about Bricolage. Part II.":http://www.newint.org/blog/tech/2009/07/15/ten-things-to-love-or-hate-about-bricolage-part-2/
+
+bq. The core of Bricolage's ewwy-chewy-goodness &hellip; is its flexible approach to describing assets and creating interfaces
+
+__~by Phillip A. Smith on July 15, 2009~__
+
+h2. Installing Bricolage
+
+"How to get Bricolage":http://www.bricolagecms.org/downloads/
+
+"Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html
+__~by David Wheeler on October 28, 2004~__
+
+"Bricolage 2.0 On Ubuntu Lucid Server Installation Notes":http://staff.adams.edu/~cdmiller/posts/Bricolage2.0-Lucid-install-notes/
+__~by Cameron Miller, July 7, 2010~__
+
+"Installing Bricolage 2 on Mac OS X 10.6 &#8220;Snow Leopard&#8221;":http://blogs.perl.org/users/phillip_smith/2010/07/not-for-the-faint-of-heart-installing-bricolage-2-on-os-x-106-snow-leopard.html
+__~by Phillip Smith on July 2, 2010~__
+
+[[HOWTO: How to run Bricolage on a Virtual Host and on Non Standard Ports]]
+
+[[HOWTO: Running Bricolage on the Same Machine as the Front End Server]]
+
+h2. How To
+
+"HOWTO: How to Use Bricolage Workflows":https://github.com/bricoleurs/bricolage/wiki/HOWTO:-How-to-Use-Bricolage-Workflows-/
+
+[[HOWTO: How to Include Images in Your Stories]]
