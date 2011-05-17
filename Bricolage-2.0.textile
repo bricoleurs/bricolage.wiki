@@ -58,6 +58,17 @@ h2. Reference
 
 "Bricolage API Browser":http://bricolagecms.org/docs/current/api/
 
+h2. Recommended Reading
+
+"Bric::ElementAdmin":http://bricolagecms.org/docs/current/api/?Bric::ElementAdmin
+Bricolage Element Administration Guide
+
+"Bric::Templates":http://bricolagecms.org/docs/current/api/?Bric::Templates
+Producing Templates on the Bricolage System
+
+"Bric::AdvTemplates":http://bricolagecms.org/docs/current/api/?Bric::AdvTemplates
+Template Producing: Advanced Topics
+
 h2. How To
 
 "HOWTO: How to Use Bricolage Workflows":https://github.com/bricoleurs/bricolage/wiki/HOWTO:-How-to-Use-Bricolage-Workflows-/
