@@ -8,6 +8,12 @@ If you'd like to help out with the Bricolage project, join us on one of our upco
 
 All pages on the Bricolage CMS wiki are licensed under a <a href="http://creativecommons.org/licenses/by-nc/2.0/">Creative Commons License</a>.
 
+h2. Bricolage 2.0
+
+The Bricolage 2.0 section is currently under construction.  It contains links to useful articles about Bricolage and its history, installation guides and "how to" articles.
+
+[[Bricolage 2.0]]
+
 h2. Getting Started
 
 Some entry points to get you started with Bricolage.
