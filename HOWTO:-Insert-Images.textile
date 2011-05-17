@@ -4,5 +4,7 @@ Images require two element types: one with its content type set to Image, and a 
 
 Define the two new element types (photograph may already exist):
 
-|_. Key Name   |_. Name       |_. Content Type |_. Fixed    |_. Related Media |
-|   photograph |   Photograph |   Image        |   Optional |   No            |
+|_. Key Name        |_. Name            |_. Content Type |_. Fixed    |_. Related Media |
+|   photograph      |   Photograph      |   Image        |   Optional |   No            |
+|   captioned_image |   Captioned Image |   Subelement   |   N/A      |   Yes           |
+
