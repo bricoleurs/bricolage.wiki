@@ -54,6 +54,10 @@ __~by Phillip Smith on July 2, 2010~__
 
 [[HOWTO: Running Bricolage on the Same Machine as the Front End Server]]
 
+h2. Reference
+
+"Bricolage API Browser":http://bricolagecms.org/docs/current/api/
+
 h2. How To
 
 "HOWTO: How to Use Bricolage Workflows":https://github.com/bricoleurs/bricolage/wiki/HOWTO:-How-to-Use-Bricolage-Workflows-/
