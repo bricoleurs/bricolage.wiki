@@ -27,6 +27,7 @@ Some entry points to get you started with Bricolage.
 * [[Glossary]]
 * [[Extending the user interface]]
 * [[Useful SQL]]
+* "Bricolage CMS site Templates & Element Types 1.5":https://github.com/bricoleurs/bricolagecms-templates
 
 
 h2. Getting the Source
