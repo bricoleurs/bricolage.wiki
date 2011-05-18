@@ -10,13 +10,13 @@ __Publishing &rarr; Element Types &rarr; Add a New Element Type__
 |   photograph      |   Photograph      |   Image        |   Optional |   No            |
 |   captioned_photo |   Captioned Photo |   Subelement   |   N/A      |   Yes           |
 
-h3. Photograph
+h3. Photograph Element
 
 Elements of content type __Image__ have five predefined custom fields that are automatically populated with image information.  The <code>width</code> and <code>height</code> properties are useful when creating <code>img</code> tags in HTML.
 
 You may wish to set the <code>fixed</code> property of __Image__ elements where the images are not associated with a particular page or story--static site images such as those found in headers or footers, for example.
 
-h3. Captioned Photo
+h3. Captioned Photo Element
 
 Only elements of type __Subelement__ may be inserted into other elements.  It is not possible to insert an element with an __Image__ content type directly into a story element.  A subelement must therefore be defined to act as a container for the image element.  By doing so, it is possible to create an element that contains more than just an image.  In this example, the __Captioned Photo__ element will contain a __Caption__ text field and an __Alt__ text field (to hold the <code>alt</code> attribute text for the HTML <code>img</code> tag).
 
@@ -28,7 +28,7 @@ __Publishing &rarr; Element Types &rarr; Captioned Photo &rarr; Edit__
 |   Text Box    |   caption  |   Caption          |   1           |   1           |
 |   Text Box    |   alt      |   Alternative Text |   1           |   1           |
 
-h3. Story
+h3. Story Element
 
 The __Captioned Photo__ element must be added to the __Story__ element so that authors can use it.  If you don't already have a __Story__ element, or you want to create a story element with a different name, you need to create one now:
 
@@ -42,4 +42,39 @@ Edit the __Story__ element, and add the __Captioned Photo__ subelement:
 __Publishing &rarr; Element Types &rarr; Story &rarr; Edit__
 
 __Existing Subelement Types &rarr; Add Subelement &rarr;__ select __Captioned Photo &rarr; Add Elements__
+
+h3. Template
+
+In this example, a Template Toolkit template is created for the __Story__ element.  This in turn will call the __Captioned Photo__ element template to display the photo.
+
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |_. Element Type    |
+|   Element       |   /        |   story           |
+|   Element       |   /        |   captioned_photo |
+
+For the purposes of this example, the __story.tt__ template will only handle the __Captioned Photo__ element.  In practise, it would be more complex, with options to handle a variety of element types:
+
+__My Workspace &rarr; Templates &rarr; /story.tt &rarr; Edit__
+
+
+
+h3. Story Page
+
+All the elements are now in place for adding a __Captioned Photo__ to a story.  Use an existing story of type __Story__, or create a new one as shown in the example below:
+
+__Story &rarr; New Story__
+
+|_. Title       |_. Slug        |_. Story Type |_. Primary Category |
+|   Photo Story |   photo-story |   Story      |   /                |
+
+Add a __Captioned Photo__:
+
+__My Workspace &rarr; Stories &rarr; Photo Story &rarr; Edit__
+
+__Content &rarr; Add Element &rarr; Captioned Photo__
+
+A __Captioned Photo__ element will be inserted into the story.  At this point, related media (a photograph) must be associated with the __Captioned Photo__ element.  Use the __Edit__ button to either upload a new __Photograph__ element, or to search for an existing __Photograph__ element.
+
+Enter suitable values in the __Caption__ and __Alternative Text__ fields.
 
