@@ -1,10 +1,45 @@
 This example shows how to create the necessary elements and template for inserting images into web pages.
 
-Images require two element types: one with its content type set to Image, and a Subelement with its Related Media property set:
+Images require a minimum of two element types: one with its content type set to Image, and a Subelement with its Related Media property set.  This example uses the Photograph and Story elements that are predefined in default installations of Briclage 2.0.  If these elements do not already exist in your installation, or if you prefer to use elements with different names, then you can create them using the information provided below.
 
-Define the two new element types (photograph may already exist):
+h2. Create or Edit Elements
+
+__Publishing &rarr; Element Types &rarr; Add a New Element Type__
 
 |_. Key Name        |_. Name            |_. Content Type |_. Fixed    |_. Related Media |
 |   photograph      |   Photograph      |   Image        |   Optional |   No            |
-|   captioned_image |   Captioned Image |   Subelement   |   N/A      |   Yes           |
+|   captioned_photo |   Captioned Photo |   Subelement   |   N/A      |   Yes           |
+
+h3. Photograph
+
+Elements of content type __Image__ have five predefined custom fields that are automatically populated with image information.  The <code>width</code> and <code>height</code> properties are useful when creating <code>img</code> tags in HTML.
+
+You may wish to set the <code>fixed</code> property of __Image__ elements where the images are not associated with a particular page or story--static site images such as those found in headers or footers, for example.
+
+h3. Captioned Photo
+
+Only elements of type __Subelement__ may be inserted into other elements.  It is not possible to insert an element with an __Image__ content type directly into a story element.  A subelement must therefore be defined to act as a container for the image element.  By doing so, it is possible to create an element that contains more than just an image.  In this example, the __Captioned Photo__ element will contain a __Caption__ text field and an __Alt__ text field (to hold the <code>alt</code> attribute text for the HTML <code>img</code> tag).
+
+Add the following custom fields to your new __Captioned Photo__ element:
+
+__Publishing &rarr; Element Types &rarr; Captioned Photo &rarr; Edit__
+
+|_. Widget Type |_. Key Name |_. Label            |_. Min. Occur. |_. Max. Occur. |
+|   Text Box    |   caption  |   Caption          |   1           |   1           |
+|   Text Box    |   alt      |   Alternative Text |   1           |   1           |
+
+h3. Story
+
+The __Captioned Photo__ element must be added to the __Story__ element so that authors can use it.  If you don't already have a __Story__ element, or you want to create a story element with a different name, you need to create one now:
+
+__Publishing &rarr; Element Types &rarr; Add a New Element Type__
+
+|_. Key Name |_. Name  |_. Content Type |_. Fixed    |_. Related Media |
+|   story    |   Story |   Story        |   Optional |   No            |
+
+Edit the __Story__ element, and add the __Captioned Photo__ subelement:
+
+__Publishing &rarr; Element Types &rarr; Story &rarr; Edit__
+
+__Existing Subelement Types &rarr; Add Subelement &rarr;__ select __Captioned Photo &rarr; Add Elements__
 
