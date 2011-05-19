@@ -74,6 +74,11 @@ h2. Templates
 
 One way to create the above code is to create a single <code>story</code> template to handle the entire page, as shown in this <code>/story.tt</code> Template Toolkit example:
 
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |_. Element |
+|   Element       |   /        |   story   |
+
 <code>/story.tt</code>
 
 <pre><code>[% teaser = element.get_elements('teaser')
