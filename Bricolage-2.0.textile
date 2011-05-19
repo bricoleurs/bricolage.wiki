@@ -69,7 +69,9 @@ Producing Templates on the Bricolage System
 "Bric::AdvTemplates":http://bricolagecms.org/docs/current/api/?Bric::AdvTemplates
 Template Producing: Advanced Topics
 
-h2. How To
+h2. How To & Tutorials
+
+[[An Introduction to Bricolage Templates]]
 
 "HOWTO: How to Use Bricolage Workflows":https://github.com/bricoleurs/bricolage/wiki/HOWTO:-How-to-Use-Bricolage-Workflows-/
 
