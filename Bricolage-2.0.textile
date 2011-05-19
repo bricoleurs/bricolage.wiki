@@ -58,6 +58,8 @@ h2. Reference
 
 "Bricolage API Browser":http://bricolagecms.org/docs/current/api/
 
+[[Database ERD (2.0.1)]]
+
 h2. Recommended Reading
 
 "Bric::ElementAdmin":http://bricolagecms.org/docs/current/api/?Bric::ElementAdmin
