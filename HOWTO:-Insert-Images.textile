@@ -1,3 +1,5 @@
+h2. __This page is under construction__
+
 This example shows how to create the necessary elements and template for inserting images into web pages.
 
 Images require a minimum of two element types: one with its content type set to Image, and a Subelement with its Related Media property set.  This example uses the Photograph and Story elements that are predefined in default installations of Briclage 2.0.  If these elements do not already exist in your installation, or if you prefer to use elements with different names, then you can create them using the information provided below.
