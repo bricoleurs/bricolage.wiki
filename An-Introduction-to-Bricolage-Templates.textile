@@ -148,7 +148,7 @@ Even with such a simple page, there are clearly some flaws to this approach:
 
 h3. Creating a Wrapper
 
-Moving the XHTML document structure to a separate template will help keep the story templates cleaner and easier to maintain.  Wrappers (or autohandlers in Mason), are wrapped around the story content.  The story and subelement templates handle all the content &mdash; the stuff that changes from page to page, and then the wrapper is wrapped around this content.
+Moving the XHTML document structure to a separate template will help keep the story templates cleaner and easier to maintain.  Wrappers (or autohandlers in Mason), are wrapped around the story content.  The story and subelement templates handle all the content &mdash; the stuff that changes from page to page, and the wrapper is then wrapped around this content.
 
 To create a wrapper in Bricolage, create a Category Template:
 
