@@ -1,0 +1,417 @@
+This document introduces Bricolage templates, and shows how they can be used to simplify designs and reduce code repetition.  Examples in this document refer to the following single page of XHTML: 
+
+<pre><code><?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" > 
+    <head> 
+        <title>Bricolage 2.0 Elements and Templates</title> 
+    </head> 
+    <body> 
+ 
+        <h1>Bricolage 2.0 Elements and Templates</h1> 
+ 
+        <div id="teaser"> 
+            <h2>The only web publishing system that doesn't think it's smarter than you are.</h2> 
+            <ul> 
+                <li>No boilerplate themes to restrict your creativity</li> 
+                <li>No assumptions about how you want your site to work</li> 
+                <li>No wasted time figuring out "The Right Way" to do it</li> 
+            </ul> 
+            <p>Stop trying to hack your way out of someone else's paper bag, and start enjoying
+               total freedom.</p> 
+        </div> 
+ 
+        <div id="pitch"> 
+            <ul> 
+                <li><strong>Built for serious hackers.</strong> Get the job done &hellip;</li> 
+                <li><strong>A perfectionist's dream.</strong> Let your creativity flow &hellip;</li> 
+                <li><strong>Makes teamwork a snap.</strong> Collaborate easily &hellip;</li> 
+            </ul> 
+            <blockquote> 
+                <p>Bricolage is like a box of magic crayons.</p> 
+                <p class="attribution">&mdash; Bret Dawson, Pectopah</p> 
+            </blockquote> 
+        </div> 
+ 
+  </body> 
+</html>
+</code></pre>
+
+h2. Story Elements
+
+The above code was generated from a top-level "Story":http://bricolagecms.org/docs/current/api/Bric::Biz::Asset::Business::Story element (called Story) in which are two "Container":http://bricolagecms.org/docs/current/api/Bric::Biz::Element::Container subelements (Teaser and Pitch), together with a minimal XHTML document template.  The subelement definitions are as follows:
+
+h3. Teaser
+
+The __Teaser__ subelement comprises:
+
+* a single <code>strapline</code> text box
+* a single <code>bullet_list</code> subelement
+* one or more <code>paragraph</code> text areas
+
+h3. Pitch
+
+The __Pitch__ subelement comprises:
+
+* a single <code>bullet_list</code> subelement
+* a single <code>block_quote</code> subelement
+
+h3. Bullet List
+
+The __Bullet List__ subelement comprises:
+
+* one or more <code>bullet_point</code> text boxes
+
+h3. Block Quote
+
+The __Block Quote__ subelement comprises:
+
+* one or more <code>paragraph</code> text areas
+* a single <code>attribution</code> text box
+
+h2. Templates
+
+One way to create the above code is to create a single <code>story</code> template to handle the entire page, as shown in this <code>/story.tt</code> Template Toolkit example:
+
+<code>/story.tt</code>
+
+<pre><code>[% teaser = element.get_elements('teaser')
+   pitch  = element.get_elements('pitch')
+~%]
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+    <head>
+        <title>[% story.get_title() %]</title>
+    </head>
+    <body>
+
+        <h1>[% story.get_title() %]</h1>
+
+        <div id="teaser">
+      [%~ FOREACH e IN teaser.get_elements() %]
+        [%~ SWITCH e.get_key_name() %]
+
+          [%~ CASE 'strapline' %]
+            <h2>[% e.get_value() %]</h2>
+
+          [%~ CASE 'bullet_list' %]
+            <ul>
+            [%~ FOREACH bp IN e.get_elements('bullet_point') %]
+                <li>[% bp.get_value() %]</li>
+            [%~ END %]
+            </ul>
+
+          [%~ CASE 'paragraph' %]
+            <p>[% e.get_value() %]</p>
+
+        [%~ END %]
+      [%~ END %]
+        </div>
+
+        <div id="pitch">
+      [%~ FOREACH e IN pitch.get_elements() %]
+        [%~ SWITCH e.get_key_name() %]
+
+          [%~ CASE 'bullet_list' %]
+            <ul>
+            [%~ FOREACH bp IN e.get_elements('bullet_point') %]
+                <li>[% bp.get_value() %]</li>
+            [%~ END %]
+            </ul>
+
+          [%~ CASE 'blockquote' %]
+            <blockquote>
+            [%~ FOREACH p IN e.get_elements('paragraph') %]
+                <p>[% p.get_value() %]</p>
+            [%~ END %]
+                <p class="attribution">&mdash; [% e.get_value('attribution') %]</p>
+            </blockquote>
+
+        [%~ END %]
+      [%~ END %]
+        </div>
+
+  </body>
+</html>
+</code></pre>
+
+Even with such a simple page, there are clearly some flaws to this approach:
+
+* The XHTML document structure (the doctype, head and body sections) are not relevant to the story &mdash; it would be cleaner if they were located in a separate template
+* The __Teaser__ and __Pitch__ elements might be used on other pages, so they too could be located in separate templates
+* Code for the __Bullet List__ element is repeated twice &mdash; once for the __Teaser__ and once for the __Pitch__
+* If different pages require different layouts, the XHTML document structure and any other common parts have to be re-coded
+
+h3. Creating a Wrapper
+
+Moving the XHTML document structure to a separate template will help keep the story templates cleaner and easier to maintain.  Wrappers (or autohandlers in Mason), are wrapped around the story content.  The story and subelement templates handle all the content &mdash; the stuff that changes from page to page, and then the wrapper is wrapped around this content.
+
+To create a wrapper in Bricolage, create a Category Template:
+
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |
+|   Category      |   /        |
+
+Bricolage will automatically name the template based on its category and the output channel burner.  If, as in this example, you are using Template Toolkit, it will be called <code>wrapper.tt</code>.
+
+Our Template Toolkit wrapper for the above code looks like this:
+
+<code>/wrapper.tt</code>
+
+<pre><code><?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+    <head>
+        <title>[% story.get_title() %]</title>
+    </head>
+    <body>
+
+        <h1>[% story.get_title() %]</h1>
+
+        [% content %]
+
+  </body>
+</html>
+</code></pre>
+
+The <code>content</code> variable is created automatically by Template Toolkit.  It includes all the content that has been created by the story template.
+
+h3. Story Template &mdash; Revision 1
+
+Now that the XHTML document structure has been moved to a category template, it can be removed from the __Story__ template.  Here's the revised version of <code>/story.tt</code>:
+
+<code>/story.tt</code>
+
+<pre><code>[% teaser = element.get_elements('teaser')
+   pitch  = element.get_elements('pitch')
+~%]
+
+  <div id="teaser">
+[%~ FOREACH e IN teaser.get_elements() %]
+  [%~ SWITCH e.get_key_name() %]
+
+    [%~ CASE 'strapline' %]
+      <h2>[% e.get_value() %]</h2>
+
+    [%~ CASE 'bullet_list' %]
+      <ul>
+      [%~ FOREACH bp IN e.get_elements('bullet_point') %]
+          <li>[% bp.get_value() %]</li>
+      [%~ END %]
+      </ul>
+
+    [%~ CASE 'paragraph' %]
+      <p>[% e.get_value() %]</p>
+
+  [%~ END %]
+[%~ END %]
+  </div>
+
+  <div id="pitch">
+[%~ FOREACH e IN pitch.get_elements() %]
+  [%~ SWITCH e.get_key_name() %]
+
+    [%~ CASE 'bullet_list' %]
+      <ul>
+      [%~ FOREACH bp IN e.get_elements('bullet_point') %]
+          <li>[% bp.get_value() %]</li>
+      [%~ END %]
+      </ul>
+
+    [%~ CASE 'blockquote' %]
+      <blockquote>
+      [%~ FOREACH p IN e.get_elements('paragraph') %]
+          <p>[% p.get_value() %]</p>
+      [%~ END %]
+          <p class="attribution">&mdash; [% e.get_value('attribution') %]</p>
+      </blockquote>
+
+  [%~ END %]
+[%~ END %]
+  </div>
+</code></pre>
+
+That's an improvement, but the code can still be split into more specific and re-usable chunks.
+
+h3. Bullet List
+
+Let's start by creating a simple template for the <code>bullet_list</code> element:
+
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |_. Element     |
+|   Element       |   /        |   bullet_list |
+
+Bricolage will automatically name the template based on its category and the output channel burner.  If, as in this example, you are using Template Toolkit, it will be called <code>bullet_list.tt</code>.
+
+We'll put the __Bullet List__ code into the new <code>bullet_list.tt</code> template:
+
+<pre><code><ul>
+[%~ FOREACH bp IN element.get_elements('bullet_point') %]
+    <li>[% bp.get_value() %]</li>
+[%~ END %]
+</ul>
+</code></pre>
+
+Notice how the <code>FOREACH</code> line has been changed slightly.  When the code was in <code>/story.tt</code>, the outer <code>FOREACH</code> loop set up a variable called <code>e</code> which contained the element to be processed.  <code>/story.tt</code> now passes <code>e</code> to <code>bullet_list.tt</code> via the burner's <code>display_element</code> method, as shown below.  <code>bullet_list.tt</code> receives this in the <code>element</code> variable.
+
+h3. Story Template &mdash; Revision 2
+
+<code>/story.tt</code>
+
+<pre><code>[% teaser = element.get_elements('teaser')
+   pitch  = element.get_elements('pitch')
+~%]
+
+  <div id="teaser">
+[%~ FOREACH e IN teaser.get_elements() %]
+  [%~ SWITCH e.get_key_name() %]
+
+    [%~ CASE 'strapline' %]
+      <h2>[% e.get_value() %]</h2>
+
+    [%~ CASE 'bullet_list' %]
+      [% burner.display_element(e) %]
+
+    [%~ CASE 'paragraph' %]
+      <p>[% e.get_value() %]</p>
+
+  [%~ END %]
+[%~ END %]
+  </div>
+
+  <div id="pitch">
+[%~ FOREACH e IN pitch.get_elements() %]
+  [%~ SWITCH e.get_key_name() %]
+
+    [%~ CASE 'bullet_list' %]
+      [% burner.display_element(e) %]
+
+    [%~ CASE 'blockquote' %]
+      <blockquote>
+      [%~ FOREACH p IN e.get_elements('paragraph') %]
+          <p>[% p.get_value() %]</p>
+      [%~ END %]
+          <p class="attribution">&mdash; [% e.get_value('attribution') %]</p>
+      </blockquote>
+
+  [%~ END %]
+[%~ END %]
+  </div>
+</code></pre>
+
+The duplicate code to create bullet lists has now been factored out into its own template.  <code>/story.tt</code> uses the <code>burner.display_element($element)</code> method to pass <code>e</code> to the relevant template.  Bricolage will search the template hierarchy for a template that matches the key name of the element passed to <code>burner.display_element($element)</code> &mdash; in this case, it searches for <code>bullet_list.tt</code> (the template <code>.tt</code> extension is derived from the output channel burner).
+
+Let's do the same thing for <code>blockquote</code>, <code>teaser</code> and <code>pitch</code>:
+
+h3. Blockquote
+
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |_. Element    |
+|   Element       |   /        |   blockquote |
+
+<code>/blockquote.tt</code>
+
+<pre><code><blockquote>
+[%~ FOREACH p IN element.get_elements('paragraph') %]
+    <p>[% p.get_value() %]</p>
+[%~ END %]
+    <p class="attribution">&mdash; [% element.get_value('attribution') %]</p>
+</blockquote>
+</code></pre>
+
+h3. Teaser
+
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |_. Element |
+|   Element       |   /        |   teaser  |
+
+<code>/teaser.tt</code>
+
+<pre><code><div id="teaser">
+[%~ FOREACH e IN element.get_elements() %]
+  [%~ SWITCH e.get_key_name() %]
+
+    [%~ CASE 'strapline' %]
+      <h2>[% e.get_value() %]</h2>
+
+    [%~ CASE 'bullet_list' %]
+      [% burner.display_element(e) %]
+
+    [%~ CASE 'paragraph' %]
+      <p>[% e.get_value() %]</p>
+
+  [%~ END %]
+[%~ END %]
+</div>
+</code></pre>
+
+h3. Pitch
+
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |_. Element |
+|   Element       |   /        |   pitch   |
+
+<code>/pitch.tt</code>
+
+<pre><code><div id="pitch">
+[%~ FOREACH e IN element.get_elements() %]
+  [%~ SWITCH e.get_key_name() %]
+
+    [%~ CASE 'bullet_list' %]
+      [% burner.display_element(e) %]
+
+    [%~ CASE 'blockquote' %]
+      [% burner.display_element(e) %]
+
+  [%~ END %]
+[%~ END %]
+</div>
+</code></pre>
+
+Bricolage will automatically find the correct template based on the element type (the type of object in <code>e</code>), so the <code>SWITCH</code> statement in the above code is now redundant.  As the template simply delegates to other templates, we can remove the <code>SWITCH</code> statement altogether:
+
+<code>/pitch.tt</code>
+
+<pre><code><div id="pitch">
+[%~ FOREACH e IN element.get_elements() %]
+  [% burner.display_element(e) %]
+[%~ END %]
+</div>
+</code></pre>
+
+h3. Story Template &mdash; Revision 3
+
+<code>/story.tt</code>
+
+<pre><code>[% teaser = element.get_elements('teaser')
+   pitch  = element.get_elements('pitch')
+~%]
+
+[% burner.display_element(teaser) %]
+[% burner.display_element(pitch) %]
+</code></pre>
+
+<code>/story.tt</code> has now been whittled right down, but we can make it smaller and more generic by removing references to <code>teaser</code> and <code>pitch</code> altogether:
+
+h3. Story Template &mdash; Revision 4
+
+<code>/story.tt</code>
+
+<pre><code>[%~ FOREACH e IN element.get_elements() %]
+  [% burner.display_element(e) %]
+[%~ END %]
+</code></pre>
+
+h2. Summary
+
+Breaking down pages into their logical components makes it simpler to maintain and re-use code.  As the above example shows, even a simple page can benefit from this approach.  These simple approaches can be combined with nested category templates and element template overrides to great effect.
