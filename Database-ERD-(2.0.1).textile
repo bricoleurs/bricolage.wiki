@@ -1,0 +1,6017 @@
+"Bricolage 2.0.1 Database Entity Relation Diagram":http://i.imgur.com/4ajze.png
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='action'>Table action</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='ord'>ord</a></td>
+<td> int2    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='server_type__id'>server_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='action_type__id'>action_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_action__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_action_type__action </td>
+<td> ( action_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_server_type__action </td>
+<td> ( server_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_action_type__action</td><td > (  action_type__id  ) ref <a href='#action_type'>action_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_server_type__action</td><td > (  server_type__id  ) ref <a href='#server_type'>server_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='action_type'>Table action_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_action_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='action_type__media_type'>Table action_type__media_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='action_type__id'>action_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media_type__id'>media_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_action__media_type primary key</td>
+<td> ( action_type__id, media_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_action_type__at_mt </td>
+<td> ( action_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_type__at_mt </td>
+<td> ( media_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_action_type__at_mt</td><td > (  action_type__id  ) ref <a href='#action_type'>action_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media_type__at_mt</td><td > (  media_type__id  ) ref <a href='#media_type'>media_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='addr'>Table addr</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='org__id'>org__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='type'>type</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_addr__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_org__addr </td>
+<td> ( org__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_org__addr</td><td > (  org__id  ) ref <a href='#org'>org</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='addr_part'>Table addr_part</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='addr__id'>addr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='addr_part_type__id'>addr_part_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_addr_part__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_addr__addr_part </td>
+<td> ( addr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_addr_part_type__addr_part </td>
+<td> ( addr_part_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_addr__addr_part</td><td > (  addr__id  ) ref <a href='#addr'>addr</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_addr_part_type__addr_part</td><td > (  addr_part_type__id  ) ref <a href='#addr_part_type'>addr_part_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='addr_part_type'>Table addr_part_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_addr_part_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alert'>Table alert</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='alert_type__id'>alert_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='event__id'>event__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subject'>subject</a></td>
+<td> varchar( 128 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='message'>message</a></td>
+<td> varchar( 512 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='timestamp'>timestamp</a></td>
+<td> timestamp    NOT NULL    DEFO 'now()' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alert__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alert_type__alert </td>
+<td> ( alert_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_event__alert </td>
+<td> ( event__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_alert__timestamp </td>
+<td> ( timestamp) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_alert_type__alert</td><td > (  alert_type__id  ) ref <a href='#alert_type'>alert_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_event__alert</td><td > (  event__id  ) ref <a href='#event'>event</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alert_type'>Table alert_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='event_type__id'>event_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subject'>subject</a></td>
+<td> varchar( 128 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='message'>message</a></td>
+<td> varchar( 512 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='del'>del</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alert_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_event_type__alert_type </td>
+<td> ( event_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__alert_type </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_event_type__alert_type</td><td > (  event_type__id  ) ref <a href='#event_type'>event_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__alert_type</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alert_type__grp__contact'>Table alert_type__grp__contact</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='alert_type__id'>alert_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='contact__id'>contact__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='grp__id'>grp__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alert_type__grp__contact primary key</td>
+<td> ( alert_type__id, contact__id, grp__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alert_type__grp__contact </td>
+<td> ( alert_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_contact__grp__contact </td>
+<td> ( contact__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__grp__contact </td>
+<td> ( grp__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_alert_type__grp__contact</td><td > (  alert_type__id  ) ref <a href='#alert_type'>alert_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_contact__grp__contact</td><td > (  contact__id  ) ref <a href='#contact'>contact</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_grp__grp__contact</td><td > (  grp__id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alert_type__usr__contact'>Table alert_type__usr__contact</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='alert_type__id'>alert_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='contact__id'>contact__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alert_type__usr__contact primary key</td>
+<td> ( alert_type__id, usr__id, contact__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alert_type__at_user__cont </td>
+<td> ( alert_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_contact__at_usr__contact </td>
+<td> ( contact__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__at_usr__contact </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_alert_type__at_user__cont</td><td > (  alert_type__id  ) ref <a href='#alert_type'>alert_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_contact__at_usr__contact</td><td > (  contact__id  ) ref <a href='#contact'>contact</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__at_usr__contact</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alert_type_member'>Table alert_type_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alert_type_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alert_type__alert_type_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__alert_type_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_alert_type__alert_type_member</td><td > (  object_id  ) ref <a href='#alert_type'>alert_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__alert_type_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alert_type_rule'>Table alert_type_rule</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='alert_type__id'>alert_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr'>attr</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='operator'>operator</a></td>
+<td> bpchar    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alert_type_rule__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alert_type__at_rule </td>
+<td> ( alert_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_alert_type__at_rule</td><td > (  alert_type__id  ) ref <a href='#alert_type'>alert_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alerted'>Table alerted</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='alert__id'>alert__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='ack_time'>ack_time</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alerted__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alert__alerted </td>
+<td> ( alert__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__alerted </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_alerted__ack_time </td>
+<td> ( ack_time) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_alert__alerted</td><td > (  alert__id  ) ref <a href='#alert'>alert</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__alerted</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='alerted__contact_value'>Table alerted__contact_value</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='alerted__id'>alerted__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='contact__id'>contact__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='contact_value__value'>contact_value__value</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sent_time'>sent_time</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_alerted__contact_value primary key</td>
+<td> ( alerted__id, contact__id, contact_value__value) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alerted__alerted__contact </td>
+<td> ( alerted__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_contact__alerted__cont </td>
+<td> ( contact__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_ac_value__cv__value </td>
+<td> ( contact_value__value) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_ac_value__sent_time </td>
+<td> ( sent_time) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_alerted__alerted__contact</td><td > (  alerted__id  ) ref <a href='#alerted'>alerted</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_contact__alerted__cont</td><td > (  contact__id  ) ref <a href='#contact'>contact</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='at_type'>Table at_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='top_level'>top_level</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='paginated'>paginated</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='fixed_url'>fixed_url</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_story'>related_story</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_media'>related_media</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media'>media</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='biz_class__id'>biz_class__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_at_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_class__at_type </td>
+<td> ( biz_class__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_class__at_type</td><td > (  biz_class__id  ) ref <a href='#class'>class</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='at_type_member'>Table at_type_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_at_type_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_at_type__at_type_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__at_type_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_at_type__at_type_member</td><td > (  object_id  ) ref <a href='#at_type'>at_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__at_type_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_action'>Table attr_action</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subsys'>subsys</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sql_type'>sql_type</a></td>
+<td> varchar( 30 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_action__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_action__subsys__name unique</td>
+<td> ( subsys, name) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_action_meta'>Table attr_action_meta</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 2048 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_action_meta__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_action_meta__attr_name unique</td>
+<td> ( attr__id, name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_action__attr_action_meta </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_action__attr_action_meta</td><td > (  attr__id  ) ref <a href='#attr_action'>attr_action</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_action_val'>Table attr_action_val</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object__id'>object__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='serial'>serial</a></td>
+<td> bool      DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_action_val__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_action_val__obj_attr unique</td>
+<td> ( object__id, attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_action__attr_action_val </td>
+<td> ( object__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_action__attr_action_val </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_action__attr_action_val</td><td > (  object__id  ) ref <a href='#action'>action</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_attr_action__attr_action_val</td><td > (  attr__id  ) ref <a href='#attr_action'>attr_action</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_category'>Table attr_category</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subsys'>subsys</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sql_type'>sql_type</a></td>
+<td> varchar( 30 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_category__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_cat__subsys__name unique</td>
+<td> ( subsys, name) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_category_meta'>Table attr_category_meta</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 2048 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_category_meta__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_cat_meta__attr_name unique</td>
+<td> ( attr__id, name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_cat__attr_cat_meta </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_cat__attr_cat_meta</td><td > (  attr__id  ) ref <a href='#attr_category'>attr_category</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_category_val'>Table attr_category_val</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object__id'>object__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='serial'>serial</a></td>
+<td> bool      DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_category_val__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_cat_val__obj_attr unique</td>
+<td> ( object__id, attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_cat__attr_cat_val </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_cat__attr_cat_val </td>
+<td> ( object__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_cat__attr_cat_val</td><td > (  attr__id  ) ref <a href='#attr_category'>attr_category</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_cat__attr_cat_val</td><td > (  object__id  ) ref <a href='#category'>category</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_element_type'>Table attr_element_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subsys'>subsys</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sql_type'>sql_type</a></td>
+<td> varchar( 30 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_element_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_et__subsys__name unique</td>
+<td> ( subsys, name) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_element_type_meta'>Table attr_element_type_meta</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 2048 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_element_type_meta__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_et_meta__attr_name unique</td>
+<td> ( attr__id, name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_et__attr_et_meta </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_et__attr_et_meta</td><td > (  attr__id  ) ref <a href='#attr_element_type'>attr_element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_element_type_val'>Table attr_element_type_val</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object__id'>object__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='serial'>serial</a></td>
+<td> bool      DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_element_type_val__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_et_val__obj_attr unique</td>
+<td> ( object__id, attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_et__attr_et_val </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_et__attr_et_val </td>
+<td> ( object__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_et__attr_et_val</td><td > (  attr__id  ) ref <a href='#attr_element_type'>attr_element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_et__attr_et_val</td><td > (  object__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_field_type'>Table attr_field_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subsys'>subsys</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sql_type'>sql_type</a></td>
+<td> varchar( 30 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_field_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_field_type__subsys__name unique</td>
+<td> ( subsys, name) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_field_type_meta'>Table attr_field_type_meta</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_field_type_meta__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_field_type_meta__attr_name unique</td>
+<td> ( attr__id, name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_field_type__attr_field_type_meta </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_field_type__attr_field_type_meta</td><td > (  attr__id  ) ref <a href='#attr_field_type'>attr_field_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_field_type_val'>Table attr_field_type_val</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object__id'>object__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='serial'>serial</a></td>
+<td> bool      DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_field_type_val__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_field_type_val__obj_attr unique</td>
+<td> ( object__id, attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_field_type__attr_field_type_val </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_field_type__attr_field_type_val </td>
+<td> ( object__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_field_type__attr_field_type_val</td><td > (  attr__id  ) ref <a href='#attr_field_type'>attr_field_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_field_type__attr_field_type_val</td><td > (  object__id  ) ref <a href='#field_type'>field_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_grp'>Table attr_grp</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subsys'>subsys</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sql_type'>sql_type</a></td>
+<td> varchar( 30 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_grp__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_grp__subsys__name unique</td>
+<td> ( subsys, name) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_grp_meta'>Table attr_grp_meta</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 2048 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_grp_meta__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_grp_meta__attr_name unique</td>
+<td> ( attr__id, name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_grp__attr_grp_meta </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_grp__attr_grp_meta</td><td > (  attr__id  ) ref <a href='#attr_grp'>attr_grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_grp_val'>Table attr_grp_val</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object__id'>object__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='serial'>serial</a></td>
+<td> bool      DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_grp_val__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_grp_val__obj_attr unique</td>
+<td> ( object__id, attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_grp__attr_grp_val </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__attr_grp_val </td>
+<td> ( object__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_grp__attr_grp_val</td><td > (  attr__id  ) ref <a href='#attr_grp'>attr_grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_grp__attr_grp_val</td><td > (  object__id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_member'>Table attr_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='subsys'>subsys</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sql_type'>sql_type</a></td>
+<td> varchar( 30 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_member__subsys__name unique</td>
+<td> ( subsys, name) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_member_meta'>Table attr_member_meta</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 2048 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_member_meta__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_member_meta__attr_name unique</td>
+<td> ( attr__id, name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_member__attr_member_meta </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_member__attr_member_meta</td><td > (  attr__id  ) ref <a href='#attr_member'>attr_member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='attr_member_val'>Table attr_member_val</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object__id'>object__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='attr__id'>attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='serial'>serial</a></td>
+<td> bool      DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_attr_member_val__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_attr_member_val__obj_attr unique</td>
+<td> ( object__id, attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_attr_member__attr_member_val </td>
+<td> ( attr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__attr_member_val </td>
+<td> ( object__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_attr_member__attr_member_val</td><td > (  attr__id  ) ref <a href='#attr_member'>attr_member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__attr_member_val</td><td > (  object__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='category'>Table category</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='directory'>directory</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uri'>uri</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 128 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='asset_grp_id'>asset_grp_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_category__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_category__site_uri unique</td>
+<td> ( site__id, uri) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_asset_grp__category </td>
+<td> ( asset_grp_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_category__site </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_category__parent_id </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_category__uri </td>
+<td> ( uri) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_asset_grp__category</td><td > (  asset_grp_id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_category__site</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='category_keyword'>Table category_keyword</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='category_id'>category_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='keyword_id'>keyword_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_category_keyword primary key</td>
+<td> ( category_id, keyword_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_category__category_keyword </td>
+<td> ( category_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_keyword__category_keyword </td>
+<td> ( keyword_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_category__category_keyword</td><td > (  category_id  ) ref <a href='#category'>category</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_keyword__category_keyword</td><td > (  keyword_id  ) ref <a href='#keyword'>keyword</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='category_member'>Table category_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_category_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_category__category_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__category_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_category__category_member</td><td > (  object_id  ) ref <a href='#category'>category</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__category_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='class'>Table class</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='key_name'>key_name</a></td>
+<td> varchar( 32 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='pkg_name'>pkg_name</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='disp_name'>disp_name</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='plural_name'>plural_name</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='distributor'>distributor</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_class__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='contact'>Table contact</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='type'>type</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='alertable'>alertable</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_contact__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='contact_value'>Table contact_value</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='contact__id'>contact__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_contact_value__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_contact__contact_value </td>
+<td> ( contact__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_contact__contact_value</td><td > (  contact__id  ) ref <a href='#contact'>contact</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='contrib_type_member'>Table contrib_type_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_contrib_type_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_contrib_type__ctype_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__ctype_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_contrib_type__ctype_member</td><td > (  object_id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__ctype_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='desk'>Table desk</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='pre_chk_rules'>pre_chk_rules</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='post_chk_rules'>post_chk_rules</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='asset_grp'>asset_grp</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='publish'>publish</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_desk__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_asset_grp__desk </td>
+<td> ( asset_grp) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_post_grp__desk </td>
+<td> ( post_chk_rules) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_pre_grp__desk </td>
+<td> ( pre_chk_rules) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_pre_grp__desk</td><td > (  pre_chk_rules  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_post_grp__desk</td><td > (  post_chk_rules  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_asset_grp__desk</td><td > (  asset_grp  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='desk_member'>Table desk_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_desk_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_desk__desk_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__desk_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_desk__desk_member</td><td > (  object_id  ) ref <a href='#desk'>desk</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__desk_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='dest_member'>Table dest_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_dest_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_dest__dest_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__dest_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__dest_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_dest__dest_member</td><td > (  object_id  ) ref <a href='#server_type'>server_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='element_type'>Table element_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='key_name'>key_name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='top_level'>top_level</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='paginated'>paginated</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='fixed_uri'>fixed_uri</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_story'>related_story</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_media'>related_media</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='displayed'>displayed</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media'>media</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='biz_class__id'>biz_class__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='type__id'>type__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_element_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_class__element_type </td>
+<td> ( biz_class__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_et_type__element_type </td>
+<td> ( type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_at_type__element</td><td > (  type__id  ) ref <a href='#at_type'>at_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_class__element_type</td><td > (  biz_class__id  ) ref <a href='#class'>class</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='element_type__output_channel'>Table element_type__output_channel</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='output_channel__id'>output_channel__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='enabled'>enabled</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_element_type__output_channel__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_et_oc_id__et__oc_id unique</td>
+<td> ( element_type__id, output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element__et_oc </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_output_channel__et_oc </td>
+<td> ( output_channel__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_element_type__et_oc</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_output_channel__et_oc</td><td > (  output_channel__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='element_type__site'>Table element_type__site</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='primary_oc__id'>primary_oc__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_element_type__site__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_element_type__site unique</td>
+<td> ( element_type__id, site__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_et__et__site__element_type__id </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_output_channel__et__site </td>
+<td> ( primary_oc__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site__et__site__site__id </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_element_type__et__site__et__id</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_output_channel__et__site</td><td > (  primary_oc__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_site__et__site__site__id</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='element_type_member'>Table element_type_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_element_type_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element_type__et_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__et_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_element__et_member</td><td > (  object_id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__et_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='event'>Table event</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='event_type__id'>event_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='obj_id'>obj_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='timestamp'>timestamp</a></td>
+<td> timestamp    NOT NULL    DEFO (timeofday())::timestamp with time zone </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_event__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_event_type__event </td>
+<td> ( event_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__event </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_event__obj_id </td>
+<td> ( obj_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_event__timestamp </td>
+<td> ( timestamp) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_event_type__event</td><td > (  event_type__id  ) ref <a href='#event_type'>event_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__event</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='event_attr'>Table event_attr</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='event__id'>event__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='event_type_attr__id'>event_type_attr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 128 )     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_event_attr__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_event__event_attr </td>
+<td> ( event__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_event_type_attr__event_attr </td>
+<td> ( event_type_attr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_event__event_attr</td><td > (  event__id  ) ref <a href='#event'>event</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_event_type_attr__event_attr</td><td > (  event_type_attr__id  ) ref <a href='#event_type_attr'>event_type_attr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='event_type'>Table event_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='key_name'>key_name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='class__id'>class__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_event_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_event_type__class_id__name unique</td>
+<td> ( class__id, name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_class__event_type </td>
+<td> ( class__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_class__event_type</td><td > (  class__id  ) ref <a href='#class'>class</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='event_type_attr'>Table event_type_attr</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='event_type__id'>event_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_event_type_attr__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_event_type__event_type_attr </td>
+<td> ( event_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_event_type__event_type_attr</td><td > (  event_type__id  ) ref <a href='#event_type'>event_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='field_type'>Table field_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> text    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='key_name'>key_name</a></td>
+<td> text    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='min_occurrence'>min_occurrence</a></td>
+<td> int4    NOT NULL    DEFO 0 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='max_occurrence'>max_occurrence</a></td>
+<td> int4    NOT NULL    DEFO 0 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='autopopulated'>autopopulated</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='max_length'>max_length</a></td>
+<td> int4    NOT NULL    DEFO 0 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sql_type'>sql_type</a></td>
+<td> varchar( 30 )    NOT NULL    DEFO 'short'::character varying </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='widget_type'>widget_type</a></td>
+<td> varchar( 30 )    NOT NULL    DEFO ''text'::character varying' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='precision'>precision</a></td>
+<td> int2     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='cols'>cols</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='rows'>rows</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='length'>length</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='vals'>vals</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='multiple'>multiple</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='default_val'>default_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_field_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element_type__field_type </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_element_type__field_type</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='grp'>Table grp</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='class__id'>class__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='secret'>secret</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='permanent'>permanent</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_grp__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_class__grp </td>
+<td> ( class__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__grp </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_class__grp</td><td > (  class__id  ) ref <a href='#class'>class</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_grp__grp</td><td > (  parent_id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='grp_member'>Table grp_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_grp_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__grp_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__grp_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_grp__grp_member</td><td > (  object_id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__grp_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='grp_priv'>Table grp_priv</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='grp__id'>grp__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> int2    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='mtime'>mtime</a></td>
+<td> timestamp    NOT NULL    DEFO now() </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_grp_priv__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__grp_priv </td>
+<td> ( grp__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_grp__grp_priv</td><td > (  grp__id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='grp_priv__grp_member'>Table grp_priv__grp_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='grp_priv__id'>grp_priv__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='grp__id'>grp__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_grp_priv__grp_member primary key</td>
+<td> ( grp_priv__id, grp__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__grp_priv__grp_member </td>
+<td> ( grp__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp_priv__grp_priv__grp_member </td>
+<td> ( grp_priv__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_grp__grp_priv__grp_member</td><td > (  grp__id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_grp_priv__grp_priv__grp_mem</td><td > (  grp_priv__id  ) ref <a href='#grp_priv'>grp_priv</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='job'>Table job</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> text    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sched_time'>sched_time</a></td>
+<td> timestamp    NOT NULL    DEFO now() </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='priority'>priority</a></td>
+<td> int2    NOT NULL    DEFO 3 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='comp_time'>comp_time</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='expire'>expire</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='failed'>failed</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='tries'>tries</a></td>
+<td> int2    NOT NULL    DEFO 0 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='executing'>executing</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='class__id'>class__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='story_instance__id'>story_instance__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media_instance__id'>media_instance__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='error_message'>error_message</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_job__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_instance__job </td>
+<td> ( media_instance__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story_instance__job </td>
+<td> ( story_instance__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__job </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_job__executing </td>
+<td> ( executing) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_job__sched_time </td>
+<td> ( sched_time) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_job__class</td><td > (  class__id  ) ref <a href='#class'>class</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_job__media_instance</td><td > (  media_instance__id  ) ref <a href='#media_instance'>media_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_job__story_instance</td><td > (  story_instance__id  ) ref <a href='#story_instance'>story_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_job__usr</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='job__resource'>Table job__resource</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='job__id'>job__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='resource__id'>resource__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_job__resource primary key</td>
+<td> ( job__id, resource__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_job__job__resource </td>
+<td> ( job__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_resource__job__resource </td>
+<td> ( resource__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_job__job__resource</td><td > (  job__id  ) ref <a href='#job'>job</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_resource__job__resource</td><td > (  resource__id  ) ref <a href='#resource'>resource</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='job__server_type'>Table job__server_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='job__id'>job__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='server_type__id'>server_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_job__server_type primary key</td>
+<td> ( job__id, server_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_job__job__server_type </td>
+<td> ( job__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_srvr_type__job__srvr_type </td>
+<td> ( server_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_job__job__server_type</td><td > (  job__id  ) ref <a href='#job'>job</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_srvr_type__job__srvr_type</td><td > (  server_type__id  ) ref <a href='#server_type'>server_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='job_member'>Table job_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_job_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_job__job_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__job_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_job__job_member</td><td > (  object_id  ) ref <a href='#job'>job</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__job_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='keyword'>Table keyword</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='screen_name'>screen_name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='sort_name'>sort_name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_keyword__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='keyword_member'>Table keyword_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_keyword_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_keyword__keyword_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__keyword_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_keyword__keyword_member</td><td > (  object_id  ) ref <a href='#keyword'>keyword</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__keyword_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media'>Table media</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uuid'>uuid</a></td>
+<td> text    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='priority'>priority</a></td>
+<td> int2    NOT NULL    DEFO 3 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='source__id'>source__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='current_version'>current_version</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='published_version'>published_version</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='first_publish_date'>first_publish_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='publish_date'>publish_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='expire_date'>expire_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='workflow__id'>workflow__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='desk__id'>desk__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='publish_status'>publish_status</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='alias_id'>alias_id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alias_id__media </td>
+<td> ( alias_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element_type__media </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__desk__id </td>
+<td> ( desk__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__workflow__id </td>
+<td> ( workflow__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site_id__media </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_source__media </td>
+<td> ( source__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__media </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_media__first_publish_date </td>
+<td> ( first_publish_date) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_media__publish_date </td>
+<td> ( publish_date) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_media__uuid </td>
+<td> ( uuid) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_desk__media</td><td > (  desk__id  ) ref <a href='#desk'>desk</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_element_type__media</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media__media_id</td><td > (  alias_id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_site__media</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_source__media</td><td > (  source__id  ) ref <a href='#source'>source</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__media</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_workflow__media</td><td > (  workflow__id  ) ref <a href='#workflow'>workflow</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media__contributor'>Table media__contributor</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media_instance__id'>media_instance__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int2    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='role'>role</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_category_id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__media__contributor </td>
+<td> ( media_instance__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__media__contributor </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media__media__contributor</td><td > (  media_instance__id  ) ref <a href='#media_instance'>media_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__media__contributor</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media__output_channel'>Table media__output_channel</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='media_instance__id'>media_instance__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='output_channel__id'>output_channel__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_output_channel primary key</td>
+<td> ( media_instance__id, output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__oc__media </td>
+<td> ( media_instance__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__oc__oc </td>
+<td> ( output_channel__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media__oc__media</td><td > (  media_instance__id  ) ref <a href='#media_instance'>media_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media__oc__oc</td><td > (  output_channel__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media__resource'>Table media__resource</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='media__id'>media__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='resource__id'>resource__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media__resource primary key</td>
+<td> ( media__id, resource__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__media__resource </td>
+<td> ( media__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_resource__media__resource </td>
+<td> ( resource__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media__media__resource</td><td > (  media__id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_resource__media__resource</td><td > (  resource__id  ) ref <a href='#resource'>resource</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_element'>Table media_element</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_instance_id'>object_instance_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_order'>object_order</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='displayed'>displayed</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_story__id'>related_story__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_media__id'>related_media__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_element__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__media_element </td>
+<td> ( object_instance_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_element__element_type </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_element__media_element </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_element__related_media </td>
+<td> ( related_media__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_element__related_story </td>
+<td> ( related_story__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media_element__element_type</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media_element__related_media</td><td > (  related_media__id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media_element__media_element</td><td > (  parent_id  ) ref <a href='#media_element'>media_element</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media__media_element</td><td > (  object_instance_id  ) ref <a href='#media_instance'>media_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media_element__related_story</td><td > (  related_story__id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_field'>Table media_field</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='field_type__id'>field_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_instance_id'>object_instance_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='hold_val'>hold_val</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_order'>object_order</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_field__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_field_type__media_field </td>
+<td> ( field_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_field__media_field </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_instance__media_field </td>
+<td> ( object_instance_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_field_type__media_field</td><td > (  field_type__id  ) ref <a href='#field_type'>field_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media_element__media_field</td><td > (  parent_id  ) ref <a href='#media_element'>media_element</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media_instance__media_field</td><td > (  object_instance_id  ) ref <a href='#media_instance'>media_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_fields'>Table media_fields</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='biz_pkg'>biz_pkg</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 32 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='function_name'>function_name</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_fields__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_instance'>Table media_instance</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media__id'>media__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='version'>version</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='category__id'>category__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media_type__id'>media_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='primary_oc__id'>primary_oc__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='file_size'>file_size</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='file_name'>file_name</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='location'>location</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uri'>uri</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='cover_date'>cover_date</a></td>
+<td> timestamp    NOT NULL    DEFO 'now()' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='note'>note</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='checked_out'>checked_out</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_instance__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_media__media_instance unique</td>
+<td> ( media__id, version, checked_out) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_category__media_instance </td>
+<td> ( category__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_type__media_instance </td>
+<td> ( media_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_primary_oc__media_instance </td>
+<td> ( primary_oc__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__media_instance </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_media_instance__cover_date </td>
+<td> ( cover_date) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_media_instance__note </td>
+<td> ( note) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_category__media_instance</td><td > (  category__id  ) ref <a href='#category'>category</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media__media_instance</td><td > (  media__id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media_type__media_instance</td><td > (  media_type__id  ) ref <a href='#media_type'>media_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_primary_oc__media_instance</td><td > (  primary_oc__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__media_instance</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_keyword'>Table media_keyword</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='media_id'>media_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='keyword_id'>keyword_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_keyword primary key</td>
+<td> ( media_id, keyword_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_keyword__media_keyword </td>
+<td> ( keyword_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__media_keyword </td>
+<td> ( media_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_keyword__media_keyword</td><td > (  keyword_id  ) ref <a href='#keyword'>keyword</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media__media_keyword</td><td > (  media_id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_member'>Table media_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__media_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__media_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media__media_member</td><td > (  object_id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__media_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_type'>Table media_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_type_ext'>Table media_type_ext</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media_type__id'>media_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='extension'>extension</a></td>
+<td> varchar( 10 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_type_ext__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_type__media_type_ext </td>
+<td> ( media_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media_type__media_type_ext</td><td > (  media_type__id  ) ref <a href='#media_type'>media_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_type_member'>Table media_type_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_type_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_type__media_type_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__media_type_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media_type__media_type_member</td><td > (  object_id  ) ref <a href='#media_type'>media_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_member__media_type_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='media_uri'>Table media_uri</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media__id'>media__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uri'>uri</a></td>
+<td> text    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_media_uri__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media__media_uri </td>
+<td> ( media__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media__media_uri</td><td > (  media__id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_media__site__id</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='member'>Table member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='grp__id'>grp__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='class__id'>class__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__class </td>
+<td> ( class__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__member </td>
+<td> ( grp__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_class__member</td><td > (  class__id  ) ref <a href='#class'>class</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_grp__member</td><td > (  grp__id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='org'>Table org</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='long_name'>long_name</a></td>
+<td> varchar( 128 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='personal'>personal</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_org__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='org_member'>Table org_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_org_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__org_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_org__org_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__org_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_org__org_member</td><td > (  object_id  ) ref <a href='#org'>org</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='output_channel'>Table output_channel</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='protocol'>protocol</a></td>
+<td> varchar( 16 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='filename'>filename</a></td>
+<td> varchar( 32 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='file_ext'>file_ext</a></td>
+<td> varchar( 32 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='primary_ce'>primary_ce</a></td>
+<td> bool     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uri_format'>uri_format</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='fixed_uri_format'>fixed_uri_format</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uri_case'>uri_case</a></td>
+<td> int2    NOT NULL    DEFO '1' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='use_slug'>use_slug</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='burner'>burner</a></td>
+<td> int2    NOT NULL    DEFO 1 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_output_channel__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site__output_channel </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_site__output_channel</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='output_channel_include'>Table output_channel_include</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='output_channel__id'>output_channel__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='include_oc_id'>include_oc_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_output_channel_include__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_output_channel_include unique</td>
+<td> ( output_channel__id, include_oc_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_oc__oc_include_inc </td>
+<td> ( include_oc_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_output_channel__oc_include </td>
+<td> ( output_channel__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_output_channel__oc_include</td><td > (  output_channel__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_oc__oc_include_inc</td><td > (  include_oc_id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='output_channel_member'>Table output_channel_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_output_channel_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__oc_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_output_channel__oc_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__oc_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_output_channel__oc_member</td><td > (  object_id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='person'>Table person</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='prefix'>prefix</a></td>
+<td> varchar( 32 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='lname'>lname</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='fname'>fname</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='mname'>mname</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='suffix'>suffix</a></td>
+<td> varchar( 32 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_person__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='person__contact_value'>Table person__contact_value</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='person__id'>person__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='contact_value__id'>contact_value__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_person__contact_value primary key</td>
+<td> ( person__id, contact_value__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_contact_value__p_c_val </td>
+<td> ( contact_value__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_person__p_c_val </td>
+<td> ( person__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_contact_value__p_c_val</td><td > (  contact_value__id  ) ref <a href='#contact_value'>contact_value</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_person__p_c_val</td><td > (  person__id  ) ref <a href='#person'>person</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='person_member'>Table person_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_person_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__person_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_person__person_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__person_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_person__person_member</td><td > (  object_id  ) ref <a href='#person'>person</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='person_org'>Table person_org</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='person__id'>person__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='org__id'>org__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='role'>role</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='department'>department</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='title'>title</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_person_org__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_person_org__person__org unique</td>
+<td> ( person__id, org__id, role) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_org__person_org </td>
+<td> ( org__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_person__person_org </td>
+<td> ( person__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_org__person_org</td><td > (  org__id  ) ref <a href='#org'>org</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_person__person_org</td><td > (  person__id  ) ref <a href='#person'>person</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='person_org__addr'>Table person_org__addr</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='addr__id'>addr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='person_org__id'>person_org__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_person_org__addr__all primary key</td>
+<td> ( addr__id, person_org__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fk_person_org__pers_org_addr </td>
+<td> ( person_org__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_addr__person_org_addr </td>
+<td> ( addr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_addr__person_org_addr</td><td > (  addr__id  ) ref <a href='#addr'>addr</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_person_org__pers_org_addr</td><td > (  person_org__id  ) ref <a href='#person_org'>person_org</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='pref'>Table pref</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='def'>def</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='manual'>manual</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='opt_type'>opt_type</a></td>
+<td> varchar( 16 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='can_be_overridden'>can_be_overridden</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_pref__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='pref_member'>Table pref_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_pref_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__pref_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_pref__pref_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__pref_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_pref__pref_member</td><td > (  object_id  ) ref <a href='#pref'>pref</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='pref_opt'>Table pref_opt</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='pref__id'>pref__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_pref_opt__pref__id__value primary key</td>
+<td> ( pref__id, value) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_pref__pref__opt </td>
+<td> ( pref__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_pref__pref_opt</td><td > (  pref__id  ) ref <a href='#pref'>pref</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='resource'>Table resource</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='media_type__id'>media_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='path'>path</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uri'>uri</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='size'>size</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='mod_time'>mod_time</a></td>
+<td> timestamp    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='is_dir'>is_dir</a></td>
+<td> bool    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_resource__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_resource__path__uri unique</td>
+<td> ( path, uri) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_media_type__resource </td>
+<td> ( media_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_resource__resource </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_resource__mod_time </td>
+<td> ( mod_time) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_resource__path </td>
+<td> ( path) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_resource__uri </td>
+<td> ( uri) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_media_type__resource</td><td > (  media_type__id  ) ref <a href='#media_type'>media_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_resource__resource</td><td > (  parent_id  ) ref <a href='#resource'>resource</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='server'>Table server</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='server_type__id'>server_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='host_name'>host_name</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='os'>os</a></td>
+<td> bpchar    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='doc_root'>doc_root</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='login'>login</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='password'>password</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='cookie'>cookie</a></td>
+<td> varchar( 512 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_server__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_server__name__st_id unique</td>
+<td> ( host_name, server_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_server_type__server </td>
+<td> ( server_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_server__os </td>
+<td> ( os) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_server_type__server</td><td > (  server_type__id  ) ref <a href='#server_type'>server_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='server_type'>Table server_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='class__id'>class__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='copyable'>copyable</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='publish'>publish</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='preview'>preview</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_server_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_class__server_type </td>
+<td> ( class__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site__server_type </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_class__server_type</td><td > (  class__id  ) ref <a href='#class'>class</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_site__server_type</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='server_type__output_channel'>Table server_type__output_channel</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='server_type__id'>server_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='output_channel__id'>output_channel__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_server_type__output_channel primary key</td>
+<td> ( server_type__id, output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fk_output_channel__st_oc </td>
+<td> ( output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_server_type__st_oc </td>
+<td> ( server_type__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_output_channel__st_oc</td><td > (  output_channel__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_server_type__st_oc</td><td > (  server_type__id  ) ref <a href='#server_type'>server_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='site'>Table site</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='domain_name'>domain_name</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_site__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_grp__site</td><td > (  id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='site_member'>Table site_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_site_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__site_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site__site_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__site_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_site__site_member</td><td > (  object_id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='source'>Table source</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='org__id'>org__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='expire'>expire</a></td>
+<td> int2    NOT NULL    DEFO '0' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool      DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_source__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_source_name unique</td>
+<td> ( name) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_source__org </td>
+<td> ( org__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_org__source</td><td > (  org__id  ) ref <a href='#org'>org</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='source_member'>Table source_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_source_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__source_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_source__source_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__source_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_source__source_member</td><td > (  object_id  ) ref <a href='#source'>source</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story'>Table story</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uuid'>uuid</a></td>
+<td> text    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='priority'>priority</a></td>
+<td> int2    NOT NULL    DEFO '3' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='source__id'>source__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='primary_uri'>primary_uri</a></td>
+<td> varchar( 128 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='first_publish_date'>first_publish_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='publish_date'>publish_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='expire_date'>expire_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='current_version'>current_version</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='published_version'>published_version</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='workflow__id'>workflow__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='desk__id'>desk__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='publish_status'>publish_status</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='alias_id'>alias_id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_alias_id__story </td>
+<td> ( alias_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element_type__story </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site_id__story </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_source__story </td>
+<td> ( source__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__desk__id </td>
+<td> ( desk__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__workflow__id </td>
+<td> ( workflow__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__story </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_story__first_publish_date </td>
+<td> ( first_publish_date) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_story__publish_date </td>
+<td> ( publish_date) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_story__uuid </td>
+<td> ( uuid) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_desk__story</td><td > (  desk__id  ) ref <a href='#desk'>desk</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_element_type__story</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_site__story</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_source__story</td><td > (  source__id  ) ref <a href='#source'>source</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story_id</td><td > (  alias_id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__story</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_workflow__story</td><td > (  workflow__id  ) ref <a href='#workflow'>workflow</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story__category'>Table story__category</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='story_instance__id'>story_instance__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='category__id'>category__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='main'>main</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_category__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_story_category__story__cat unique</td>
+<td> ( story_instance__id, category__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_category__story__category </td>
+<td> ( category__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__story__category </td>
+<td> ( story_instance__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_category__story__category</td><td > (  category__id  ) ref <a href='#category'>category</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story__category</td><td > (  story_instance__id  ) ref <a href='#story_instance'>story_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story__contributor'>Table story__contributor</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='story_instance__id'>story_instance__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int2    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='role'>role</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_category_id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__story__contributor </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__story__contributor </td>
+<td> ( story_instance__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__story__contributor</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story__contributor</td><td > (  story_instance__id  ) ref <a href='#story_instance'>story_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story__output_channel'>Table story__output_channel</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='story_instance__id'>story_instance__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='output_channel__id'>output_channel__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_output_channel primary key</td>
+<td> ( story_instance__id, output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__oc__oc </td>
+<td> ( output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__oc__story </td>
+<td> ( story_instance__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_story__oc__oc</td><td > (  output_channel__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__oc__story</td><td > (  story_instance__id  ) ref <a href='#story_instance'>story_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story__resource'>Table story__resource</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='story__id'>story__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='resource__id'>resource__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story__resource primary key</td>
+<td> ( story__id, resource__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_resource__story__resource </td>
+<td> ( resource__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__story__resource </td>
+<td> ( story__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_resource__story__resource</td><td > (  resource__id  ) ref <a href='#resource'>resource</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story__resource</td><td > (  story__id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story_element'>Table story_element</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_instance_id'>object_instance_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_order'>object_order</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='displayed'>displayed</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_story__id'>related_story__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='related_media__id'>related_media__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_element__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__story_element </td>
+<td> ( object_instance_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story_element__element_type </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story_element__related_media </td>
+<td> ( related_media__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story_element__related_story </td>
+<td> ( related_story__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story_element__story_element </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_story_element__element_type</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story_element__related_media</td><td > (  related_media__id  ) ref <a href='#media'>media</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story_element__related_story</td><td > (  related_story__id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story_element__story_element</td><td > (  parent_id  ) ref <a href='#story_element'>story_element</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story_element</td><td > (  object_instance_id  ) ref <a href='#story_instance'>story_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story_field'>Table story_field</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='field_type__id'>field_type__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_instance_id'>object_instance_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='hold_val'>hold_val</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_order'>object_order</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='date_val'>date_val</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='short_val'>short_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='blob_val'>blob_val</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_field__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_field_type__story_field </td>
+<td> ( field_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story_field__story_field </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story_instance__story_field </td>
+<td> ( object_instance_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_field_type__story_field</td><td > (  field_type__id  ) ref <a href='#field_type'>field_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story_element__story_field</td><td > (  parent_id  ) ref <a href='#story_element'>story_element</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story_instance__story_field</td><td > (  object_instance_id  ) ref <a href='#story_instance'>story_instance</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story_instance'>Table story_instance</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='story__id'>story__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='version'>version</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='slug'>slug</a></td>
+<td> varchar( 64 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='primary_oc__id'>primary_oc__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='cover_date'>cover_date</a></td>
+<td> timestamp    NOT NULL    DEFO now() </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='note'>note</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='checked_out'>checked_out</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_instance__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_story__story_instance unique</td>
+<td> ( story__id, version, checked_out) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_primary_oc__story_instance </td>
+<td> ( primary_oc__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__story_instance </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_story_instance__cover_date </td>
+<td> ( cover_date) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_story_instance__note </td>
+<td> ( note) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_primary_oc__story_instance</td><td > (  primary_oc__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story_instance</td><td > (  story__id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__story_instance</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story_keyword'>Table story_keyword</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='story_id'>story_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='keyword_id'>keyword_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_keyword primary key</td>
+<td> ( story_id, keyword_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_keyword__story_keyword </td>
+<td> ( keyword_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__story_keyword </td>
+<td> ( story_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_keyword__story_keyword</td><td > (  keyword_id  ) ref <a href='#keyword'>keyword</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story_keyword</td><td > (  story_id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story_member'>Table story_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__story_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__story_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__story_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story_member</td><td > (  object_id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='story_uri'>Table story_uri</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='story__id'>story__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='uri'>uri</a></td>
+<td> text    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_story_uri__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_story__story_uri </td>
+<td> ( story__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_story__site__id</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_story__story_uri</td><td > (  story__id  ) ref <a href='#story'>story</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='subelement_type'>Table subelement_type</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='parent_id'>parent_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='child_id'>child_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='place'>place</a></td>
+<td> int4    NOT NULL    DEFO 1 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='min_occurrence'>min_occurrence</a></td>
+<td> int4    NOT NULL    DEFO 0 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='max_occurrence'>max_occurrence</a></td>
+<td> int4    NOT NULL    DEFO 0 </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_subelement_type__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_subelement_type__parent__child unique</td>
+<td> ( parent_id, child_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element_type__subelement__child_id </td>
+<td> ( child_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element_type__subelement__parent_id </td>
+<td> ( parent_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fkx_element_type__subelement__parent_id</td><td > (  parent_id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fkx_element_type__subelement__child_id</td><td > (  child_id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='template'>Table template</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 256 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 1024 )     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='priority'>priority</a></td>
+<td> int2    NOT NULL    DEFO '3' </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='output_channel__id'>output_channel__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='tplate_type'>tplate_type</a></td>
+<td> int2    NOT NULL    DEFO 1 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='element_type__id'>element_type__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='category__id'>category__id</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='file_name'>file_name</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='current_version'>current_version</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='workflow__id'>workflow__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='desk__id'>desk__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='published_version'>published_version</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='deploy_status'>deploy_status</a></td>
+<td> bool    NOT NULL    DEFO false </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='deploy_date'>deploy_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='expire_date'>expire_date</a></td>
+<td> timestamp     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_template__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_template__file_name__oc unique</td>
+<td> ( file_name, output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_category__template </td>
+<td> ( category__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_element_type__template </td>
+<td> ( element_type__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_output_channel__template </td>
+<td> ( output_channel__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site__template </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_template__desk__id </td>
+<td> ( desk__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_template__workflow__id </td>
+<td> ( workflow__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__template </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_category__template</td><td > (  category__id  ) ref <a href='#category'>category</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_desk__template</td><td > (  desk__id  ) ref <a href='#desk'>desk</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_element_type__template</td><td > (  element_type__id  ) ref <a href='#element_type'>element_type</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_output_channel__template</td><td > (  output_channel__id  ) ref <a href='#output_channel'>output_channel</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_site__template</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__template</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_workflow__template</td><td > (  workflow__id  ) ref <a href='#workflow'>workflow</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='template_instance'>Table template_instance</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='template__id'>template__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='version'>version</a></td>
+<td> int4     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='file_name'>file_name</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='data'>data</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='note'>note</a></td>
+<td> text     </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='checked_out'>checked_out</a></td>
+<td> bool    NOT NULL    DEFO 'false' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_template_instance__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_template__tmpl_instance </td>
+<td> ( template__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_usr__template_instance </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_template_instance__note </td>
+<td> ( note) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_template__template_instance</td><td > (  template__id  ) ref <a href='#template'>template</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__template_instance</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='template_member'>Table template_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_template_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__template_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_template__template_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__template_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_template__template_member</td><td > (  object_id  ) ref <a href='#template'>template</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='user_member'>Table user_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_user_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__user_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_user__user_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__user_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_user__user_member</td><td > (  object_id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='usr'>Table usr</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='login'>login</a></td>
+<td> varchar( 128 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='password'>password</a></td>
+<td> bpchar    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO 'true' </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_usr__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_person__usr</td><td > (  id  ) ref <a href='#person'>person</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='usr_pref'>Table usr_pref</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='pref__id'>pref__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='usr__id'>usr__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='value'>value</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_usr_pref__pref__id__value primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>udx_usr_pref__pref__id__usr__id unique</td>
+<td> ( pref__id, usr__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>idx_usr_pref__usr__id </td>
+<td> ( usr__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_pref__usr_pref</td><td > (  pref__id  ) ref <a href='#pref'>pref</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_usr__usr_pref</td><td > (  usr__id  ) ref <a href='#usr'>usr</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='workflow'>Table workflow</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='name'>name</a></td>
+<td> varchar( 64 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='description'>description</a></td>
+<td> varchar( 256 )    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='all_desk_grp_id'>all_desk_grp_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='req_desk_grp_id'>req_desk_grp_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='asset_grp_id'>asset_grp_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='head_desk_id'>head_desk_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='type'>type</a></td>
+<td> int2    NOT NULL    DEFO 1 </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='active'>active</a></td>
+<td> bool    NOT NULL    DEFO true </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='site__id'>site__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_workflow__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__workflow__all_desk_grp_id </td>
+<td> ( all_desk_grp_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__workflow__asset_grp_id </td>
+<td> ( asset_grp_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_grp__workflow__req_desk_grp_id </td>
+<td> ( req_desk_grp_id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_site__workflow__site__id </td>
+<td> ( site__id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_grp__workflow__all_desk_grp_id</td><td > (  all_desk_grp_id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_grp__workflow__req_desk_grp_id</td><td > (  req_desk_grp_id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_grp__workflow__asset_grp_id</td><td > (  asset_grp_id  ) ref <a href='#grp'>grp</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_site__workflow__site__id</td><td > (  site__id  ) ref <a href='#site'>site</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
+
+<br/><br/>
+<table id='dbs' >
+<thead>
+<tr><th colspan='3'><a name='workflow_member'>Table workflow_member</a> <br/> </th></tr>
+</thead>
+<tbody>
+<tr><td class='name'><a name='id'>id</a></td>
+<td> serial    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='object_id'>object_id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td class='name'><a name='member__id'>member__id</a></td>
+<td> int4    NOT NULL   </td>
+<td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Indexes</b></td></tr>
+<tr><td class='name'>pk_workflow_member__id primary key</td>
+<td> ( id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_member__workflow_member </td>
+<td> ( member__id) </td><td>  </td>
+</tr>
+<tr><td class='name'>fkx_workflow__workflow_member </td>
+<td> ( object_id) </td><td>  </td>
+</tr>
+<tr><td colspan='3' class='subpart'><b>Foreign Keys</b></td></tr>
+<tr>
+<td class='name'>fk_member__workflow_member</td><td > (  member__id  ) ref <a href='#member'>member</a> ( id ) </td>
+<td>  </td>
+</tr>
+<tr>
+<td class='name'>fk_workflow__workflow_member</td><td > (  object_id  ) ref <a href='#workflow'>workflow</a> ( id ) </td>
+<td>  </td>
+</tr>
+</tbody>
+</table>
