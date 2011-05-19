@@ -1,7 +1,0 @@
-<pre><code>
-               wrapper.tt
-                   │
-                 story
-        ┌──────────┴──────────┐
-      deck            captioned_photo
-</code></pre>
