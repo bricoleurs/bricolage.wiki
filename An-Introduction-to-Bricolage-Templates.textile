@@ -414,6 +414,6 @@ h3. Story Template &mdash; Revision 4
 
 h2. Summary
 
-Breaking down pages into their logical components makes it simpler to maintain and re-use code.  As the above example shows, even a simple page can benefit from this approach.  At each stage in this process, the XHTML output has been exactly the same, but the code that creates it has become cleaner, easier to maintain and reusable.
+Breaking down pages into their logical components makes it simpler to maintain and re-use code.  As the above example shows, even a simple page can benefit from this approach.  At each stage in this process, the XHTML output has remained the same, but the code that creates it has become cleaner, easier to maintain and more reusable.
 
 These simple approaches can be combined with nested category templates and element template overrides to great effect.
