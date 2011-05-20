@@ -1,6 +1,6 @@
 h2. Introduction
 
-[[HOWTO: Create a Simple Nested List]] explained how to create a self-referencing list in Bricolage, and showed how this could be output as XHTML.
+[[HOWTO: How to Create a Simple Nested List]] explained how to create a self-referencing list in Bricolage, and showed how this could be output as XHTML.
 
 This HOWTO takes the nested list a step further by allowing the author to determine the type of nested list (ordered or unordered), and it also allows multiple paragraphs per list item.
 
