@@ -83,3 +83,4 @@ __Template &rarr; New Template__
 
 The value from <code>list_type</code> in the __List__ element is used to create the appropriate HTML <code>tag</code> (<code>ul</code> or <code>ol</code>).  A "Template Toolkit BLOCK":http://template-toolkit.org/docs/manual/Directives.html#section_BLOCK is created so that the list can be called recursively, thus allowing for the creation of nested lists.
 
+Adding the __List__ element to a story allows the author to add lists with an arbitrary number of levels.
