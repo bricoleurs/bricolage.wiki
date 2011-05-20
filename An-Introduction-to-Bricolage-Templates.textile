@@ -1,5 +1,7 @@
 This document introduces Bricolage templates, and shows how they can be used to simplify designs and reduce code repetition.  It assumes that the reader understands the concepts behind a "web template engine":http://en.wikipedia.org/wiki/Template_engine_(web).  "Template Toolkit":http://template-toolkit.org/ code is used, but if you are familiar other template engines, such as "Mason":http://www.masonhq.com/ or "HTML::Template":http://search.cpan.org/dist/HTML-Template/Template.pm, then this document should be simple enough to follow.
 
+A rudimentary understanding of "Bricolage elements":http://bricolagecms.org/docs/current/api/Bric::Biz::Element is also required.  If you've read "Bric::Templates":http://bricolagecms.org/docs/current/api/Bric::Templates or "Bric::AdvTemplates":http://bricolagecms.org/docs/current/api/Bric::AdvTemplates and not quite grasped it, then this document may help.
+
 Examples in this document refer to the following single page of XHTML: 
 
 <pre><code><?xml version="1.0" encoding="UTF-8"?> 
