@@ -74,6 +74,7 @@ Template Producing: Advanced Topics
 h2. How To & Tutorials
 
 [[An Introduction to Bricolage Templates]]
+This document introduces Bricolage templates, and shows how they can be used to simplify designs and reduce code repetition.  If you've read "Bric::Templates":http://bricolagecms.org/docs/current/api/Bric::Templates or "Bric::AdvTemplates":http://bricolagecms.org/docs/current/api/Bric::AdvTemplates and not quite grasped it, then this document may help.
 
 "HOWTO: How to Use Bricolage Workflows":https://github.com/bricoleurs/bricolage/wiki/HOWTO:-How-to-Use-Bricolage-Workflows-/
 
