@@ -1,0 +1,47 @@
+h2. Introduction
+
+[[HOWTO: Create a Simple Nested List]] explained how to create a self-referencing list in Bricolage, and showed how this could be output as XHTML.
+
+This HOWTO takes the nested list a step further by allowing the author to determine the type of nested list (ordered or unordered), and it also allows multiple paragraphs per list item.
+
+h2. Elements
+
+Three elements are required:
+
+h3. List Item
+
+__Publishing &rarr; Element Types &rarr; Add a New Element Type__
+
+|_. Key Name  |_. Name      |_. Content Type |
+|   list_item |   List Item |   Subelement   |
+
+Add a custom field:
+
+|_. Widget Type |_. Key Name  |_. Label     |_. Min. Occur. |
+|   Text Area   |   paragraph |   Paragraph |   1           |
+
+h3. List Nested
+
+__Publishing &rarr; Element Types &rarr; Add a New Element Type__
+
+|_. Key Name    |_. Name        |_. Content Type |
+|   list_nested |   List Nested |   Subelement   |
+
+Save __List Nested__ and add it as a subelement of itself.
+Add __List Item__ as a subelement.
+
+h3. List
+
+__Publishing &rarr; Element Types &rarr; Add a New Element Type__
+
+|_. Key Name  |_. Name |_. Content Type |
+|   list      |   List |   Subelement   |
+
+Add a custom field:
+
+|_. Widget Type   |_. Key Name  |_. Label     |_. Min. Occur. |_. Max. Occur. |_. Default Value |_. Options, Label               |
+|   Radio Buttons |   list_type |   List Type |   1           |   1           |   ul            |   ul,Unordered<br />ol,Ordered |
+
+Add __List Nested__ as a subelement.
+
+__List__ is the top-level element, and its sole purpose is to provide a container for the __List Type__ selection.  __List Item__ is a repeatable 
