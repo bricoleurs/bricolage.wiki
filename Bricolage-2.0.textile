@@ -79,7 +79,10 @@ This document introduces Bricolage templates, and shows how they can be used to 
 "HOWTO: How to Use Bricolage Workflows":https://github.com/bricoleurs/bricolage/wiki/HOWTO:-How-to-Use-Bricolage-Workflows-/
 
 [[HOWTO: How to Include Images in Your Stories]]
+Use related media to insert images into your stories.
 
 [[HOWTO: How to Create a Simple Nested List]]
+Create multi-level list elements suitable for things such as unordered HTML lists.
 
 [[HOWTO: How to Create a Complex Nested List]]
+Create multi-level list elements, with the choice of ordered or unordered types, and the ability to add multiple paragraphs per item.
