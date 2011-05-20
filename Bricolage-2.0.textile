@@ -81,3 +81,5 @@ This document introduces Bricolage templates, and shows how they can be used to 
 [[HOWTO: How to Include Images in Your Stories]]
 
 [[HOWTO: How to Create a Simple Nested List]]
+
+[[HOWTO: How to Create a Complex Nested List]]
