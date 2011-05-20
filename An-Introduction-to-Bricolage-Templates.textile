@@ -40,7 +40,7 @@ This document introduces Bricolage templates, and shows how they can be used to 
 
 h2. Story Elements
 
-The above code was generated from a top-level "Story":http://bricolagecms.org/docs/current/api/Bric::Biz::Asset::Business::Story element (called Story) in which there are two "Container":http://bricolagecms.org/docs/current/api/Bric::Biz::Element::Container subelements (Teaser and Pitch), together with a minimal XHTML document template.  The subelement definitions are as follows:
+The above code was generated from a top-level "Story":http://bricolagecms.org/docs/current/api/Bric::Biz::Asset::Business::Story element (called Story) in which there are two "Container":http://bricolagecms.org/docs/current/api/Bric::Biz::Element::Container subelements (Teaser and Pitch), together with a minimal XHTML document structure.  The subelement definitions are as follows:
 
 h3. Teaser
 
