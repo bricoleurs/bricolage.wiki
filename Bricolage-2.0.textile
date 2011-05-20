@@ -60,6 +60,9 @@ h2. Reference
 
 [[Database ERD (2.0.1)]]
 
+"Bricolage Mailing List Archive":http://www.gossamer-threads.com/lists/bricolage/
+A good place to look if you have a problem for which you cannot find documentation.
+
 h2. Recommended Reading
 
 "Bric::ElementAdmin":http://bricolagecms.org/docs/current/api/?Bric::ElementAdmin
