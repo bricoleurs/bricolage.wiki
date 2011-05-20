@@ -44,4 +44,42 @@ Add a custom field:
 
 Add __List Nested__ as a subelement.
 
-__List__ is the top-level element, and its sole purpose is to provide a container for the __List Type__ selection.  __List Item__ is a repeatable 
+h3. Element Summary
+
+__List__ is the top-level element, and its sole purpose is to provide a container for the __List Type__ selection.  __List Item__ is a repeatable text field which is used to create paragraphs within list items.  __Nested List__ contains __List Item__, and it can be nested within itself.
+
+h2. Template
+
+__Template &rarr; New Template__
+
+|_. Template Type |_. Category |_. Element Type |
+|   Element       |   /        |   list         |
+
+<code>/list.tt</code>
+
+<pre><code>[% BLOCK list_nested %]
+    <[% tag %]>
+    [%~ FOREACH e IN list.get_elements() %]
+      [%~ IF e.has_key_name('list_item') %]
+        <li>
+          [%~ FOREACH p IN e.get_elements('paragraph') %]
+            <p>[% p.get_value() %]</p>
+          [%~ END %]
+          [%~ PROCESS list_nested
+              list = loop.next()
+              IF loop.next.has_key_name('list_nested')
+          %]
+        </li>
+      [%~ END %]
+    [%~ END %]
+    </[% tag %]>
+[%~ END %]
+
+[%~ PROCESS list_nested
+    tag  = element.get_value('list_type')
+    list = element
+%]
+</code></pre>
+
+The value from <code>list_type</code> in the __List__ element is used to create the appropriate HTML <code>tag</code> (<code>ul</code> or <code>ol</code>).  A "Template Toolkit BLOCK":http://template-toolkit.org/docs/manual/Directives.html#section_BLOCK is created so that the list can be called recursively, thus allowing for the creation of nested lists.
+
