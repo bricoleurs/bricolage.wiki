@@ -40,8 +40,9 @@ If you're familiar with Subversion, I highly recommend that you check out the "G
 
 [Crash]http://git.or.cz/course/svn.html
 
-Okay, now you're ready to grab the Bricolage repository. Hit the "Bricolage repository":repo page and click the !http://github.com/images/modules/repos/fork_button.png! button. This will create a complete copy of the Bricolage repository within your GitHub account. Yeah, it's kind of like the old "scary idea" of forking, but GitHub has made it an okay thing. __Really!__ Just trust me, okay? Okay, great.
+Okay, now you're ready to grab the Bricolage repository. Hit the "Bricolage repository":repo page and click the "Fork":fork button. This will create a complete copy of the Bricolage repository within your GitHub account. Yeah, it's kind of like the old "scary idea" of forking, but GitHub has made it an okay thing. __Really!__ Just trust me, okay? Okay, great.
 
+[fork]http://help.github.com/fork-a-repo/
 [repo]http://github.com/bricoleurs/bricolage/tree
 [scaryfork]http://en.wikipedia.org/wiki/Fork_(software_development)
 
