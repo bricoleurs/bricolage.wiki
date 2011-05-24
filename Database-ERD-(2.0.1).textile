@@ -1,4 +1,4 @@
-"Bricolage 2.0.1 Database Entity Relation Diagram":http://i.imgur.com/4ajze.png
+"Bricolage 2.0.1 Database Entity Relation Diagram":http://i.imgur.com/Gfyww.png (3576x2318 PNG)
 
 <br/><br/>
 <table id='dbs' >
