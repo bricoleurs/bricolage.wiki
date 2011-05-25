@@ -9,7 +9,7 @@ apt-get install libunix-syslog-perl libdbi-perl liberror-perl libcache-cache-per
 	</code>
 </pre>
 
-The above includes the libimager package and its dependents that will allow you to use the thumbnail preview code in your search results, see bricolage.conf for more details. It also installs some basic SSL stuff in preparation for installing Net::SFTP via CPAN if you want to later.
+The above includes the libimager package and its dependents that will allow you to use the thumbnail preview code in your search results, see bricolage.conf for more details. It also installs some basic SSL stuff in preparation for installing Net::SFTP via CPAN if you want to later (see __Net::SFTP__ note below).
 
 Then either use postgres:
 <pre>
