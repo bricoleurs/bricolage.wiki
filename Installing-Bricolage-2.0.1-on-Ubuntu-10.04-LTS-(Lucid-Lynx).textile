@@ -1,0 +1,80 @@
+h1. Introduction
+
+This page contains a step-by-step guide to installing Bricolage 2.0.1 on a clean Ubuntu 10.04 LTS (Lucid Lynx) installation.  It uses Apache 2 and PostgreSQL 8.4.  A selection of optional CPAN modules are installed, including "Template::Toolkit":http://search.cpan.org/~abw/Template-Toolkit-2.22/lib/Template/Toolkit.pod.
+
+It differs slightly from other installation guides in that it uses "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.pm to contain all the CPAN modules within the Bricolage installation directory.  This allows the entire Bricolage installation to be self contained -- installed CPAN modules will not conflict with other Perl modules on the system.  This method can also ease the installation of multiple Bricolage systems, as the entire Bricolage directory can be copied to another machine of the same architecture.
+
+The excellent "App::cpanminus":http://search.cpan.org/~miyagawa/App-cpanminus-1.4007/lib/App/cpanminus.pm is used to install all required and optional CPAN modules prior to the installation of Bricolage.
+
+h2. Update system
+
+<pre><code>sudo apt-get update
+sudo apt-get upgrade
+</code></pre>
+
+h2. Install dependencies
+
+<pre><code>sudo apt-get install \
+  apache2 \
+  apache2-mpm-prefork \
+  apache2-prefork-dev \
+  build-essential \
+  libapache2-mod-apreq2 \
+  libapache2-mod-perl2 \
+  libapache2-request-perl \
+  libexpat1-dev \
+  libgif-dev \
+  libgmp3-dev \
+  libjpeg62-dev \
+  libpng12-dev \
+  libpq-dev \
+  libtiff4-dev \
+  postgresql \
+  postgresql-server-dev-8.4
+</pre></code>
+
+h2. Configure Apache
+
+Do not restart Apache after enabling the "Apache request library":http://packages.ubuntu.com/lucid/libapache2-mod-apreq2:
+
+<pre><code>sudo a2enmod apreq
+</pre></code>
+
+h2. Configure CPAN
+
+If you haven't done so already, you may wish to configure CPAN:
+
+<pre><code>cpan
+Would you like me to configure as much as possible automatically? [yes] yes
+o conf prerequisites_policy follow
+o conf build_requires_install_policy yes
+o conf commit
+exit
+</pre></code>
+
+h2. Prepare Bricolage extlib directory
+
+Create the <code>extlib</code> directory that will hold all the CPAN modules:
+
+<pre><code>sudo mkdir -p /usr/local/bricolage/extlib
+</pre></code>
+
+*Important:* Configure "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.pm to use the <code>extlib</code> directory:
+
+<pre><code>eval $(perl -Mlocal::lib=/usr/local/bricolage/extlib/)
+</pre></code>
+
+h2. Install libssh2 from source
+
+The Ubuntu 10.04 "libssh2-1-dev":https://launchpad.net/ubuntu/lucid/+package/libssh2-1-dev package doesn't work well with "Net::SSH2":http://search.cpan.org/~rkitover/Net-SSH2-0.36/lib/Net/SSH2.pm.  Instead, a later version of libssh2 will be installed from source:
+
+<pre><code>sudo mkdir -p /usr/local/src/libssh2
+sudo chown user:user /usr/local/src/libssh2/
+cd /usr/local/src/libssh2/
+wget http://www.libssh2.org/download/libssh2-1.2.8.tar.gz
+tar xvfz libssh2-1.2.8.tar.gz
+cd libssh2-1.2.8
+./configure --prefix=/usr
+make
+sudo make install
+</pre></code>
