@@ -123,6 +123,11 @@ o conf commit
 exit
 </pre></code>
 
+h2. Install local::lib and cpanminus
+
+<pre><code>sudo cpan local::lib App::cpanminus
+</pre></code>
+
 h2. Prepare Bricolage extlib directory
 
 Create the <code>extlib</code> directory that will hold all the CPAN modules:
