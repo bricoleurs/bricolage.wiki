@@ -289,7 +289,7 @@ use local::lib "$RealBin/../extlib";
 h2. Configure the Bricolage Apache script to run at startup
 
 <pre><code>cd /etc/init.d/
-ln -s /usr/local/bricolage/bin/bric_apachectl bric_apachectl
+sudo ln -s /usr/local/bricolage/bin/bric_apachectl bric_apachectl
 sudo update-rc.d bric_apachectl defaults 92
 </pre></code>
 
