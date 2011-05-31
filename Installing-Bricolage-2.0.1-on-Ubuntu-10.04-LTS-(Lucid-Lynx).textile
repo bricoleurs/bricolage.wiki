@@ -197,7 +197,7 @@ h2. Install optional CPAN modules
 
 You may choose to install additional optional modules, or remove some of those shown.  See _Optional Perl Modules_ in "Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html.
 
-The <code>Crypt::*</code> modules -- especially <code>"Crypt::DH":http://search.cpan.org/dist/Crypt-DH/lib/Crypt/DH.pm</code> -- can take a very long time to install and test.  Installing <code>Math::BigInt::GMP</code> first will dramatically decrease the time it takes to run the <code>Crypt::DH</code> tests.
+The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://search.cpan.org/dist/Crypt-DH/lib/Crypt/DH.pm -- can take a very long time to install and test.  Installing "<code>Math::BigInt::GMP</code>":http://search.cpan.org/dist/Math-BigInt-GMP/lib/Math/BigInt/GMP.pm first will dramatically decrease the time it takes to run the <code>Crypt::DH</code> tests.
 
 <pre><code>sudo cpanm --prompt -L /usr/local/bricolage/extlib/ \
   Math::BigInt::GMP
