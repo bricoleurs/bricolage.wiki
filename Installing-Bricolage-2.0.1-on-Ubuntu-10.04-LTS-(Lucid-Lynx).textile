@@ -115,7 +115,7 @@ h2. Configure CPAN
 If you haven't done so already, you may wish to configure CPAN:
 
 <pre><code>cpan
-Would you like me to configure as much as possible automatically? [yes] yes
+Would you like me to configure as much as possible automatically? [yes]
 o conf prerequisites_policy follow
 o conf build_requires_install_policy yes
 o conf commit
@@ -224,9 +224,11 @@ h2. Install Bricolage 2.0.1 from source
 
 See the "Installation Variables":http://bricolagecms.org/docs/current/api/Bric::Admin#Installation-Variables section of "Bric::Admin":http://bricolagecms.org/docs/current/api/Bric::Admin for more information about variables that can be passed to <code>make</code>.
 
+All default options can be accepted, but be aware of the following:
+
 *SSL:* Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted.
 
-Apart from the Postgres system user option shown below, all default options can be accepted.  If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
+*Postgres:* If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
 
 <pre><code>sudo mkdir -p /usr/local/src/bricolage
 sudo chown user:user /usr/local/src/bricolage/
@@ -235,7 +237,9 @@ wget http://bricolagecms.org/downloads/bricolage-2.0.1.tar.gz
 tar xvfz bricolage-2.0.1.tar.gz
 cd /usr/local/src/bricolage/bricolage-2.0.1/
 perl Makefile.PL
-make BRICOLAGE_HTTPD_VERSION=apache2
+make \
+  BRICOLAGE_HTTPD_VERSION=apache2 \
+  BRICOLAGE_PG_BECOME_USER=1
 </pre></code>
 
 You'll need to enter the relevant password details when prompted:
