@@ -189,8 +189,7 @@ These take a while to install:
 
 h2. Install optional CPAN modules
 
-You may choose to install additional optional modules, or remove some of those shown.  See Optional Perl Modules:
-http://www.perl.com/pub/2004/10/28/bricolage_installation.html
+You may choose to install additional optional modules, or remove some of those shown.  See "Optional Perl Modules":http://www.perl.com/pub/2004/10/28/bricolage_installation.html.
 
 The <code>Crypt::*</code> modules can take a very long time to install and test:
 
