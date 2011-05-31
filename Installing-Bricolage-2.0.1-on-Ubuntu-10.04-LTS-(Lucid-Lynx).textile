@@ -93,8 +93,9 @@ Press Control + D to exit.
 Change authentication mode:
 
 <pre><code>sudo vim /etc/postgresql/8.4/main/pg_hba.conf
+</pre></code>
 
-# Database administrative login by UNIX sockets
+<pre><code># Database administrative login by UNIX sockets
 #local   all         postgres                          ident
 local   all         postgres                          md5
 
