@@ -287,8 +287,8 @@ Set the following as appropriate:
 
 <pre><code>ALWAYS_USE_SSL          = Yes
 TT_OPTIONS              = PRE_CHOMP => 3, POST_CHOMP => 0, TRIM => 1
-AUTO_PREVIEW_MEDIA        = Yes
-MEDIA_UNIQUE_FILENAME     = Yes
+AUTO_PREVIEW_MEDIA      = Yes
+MEDIA_UNIQUE_FILENAME   = Yes
 </pre></code>
 
 h2. Start Bricolage and login
