@@ -235,7 +235,7 @@ See the "Installation Variables":http://bricolagecms.org/docs/current/api/Bric::
 
 All default options can be accepted, but be aware of the following:
 
-*SSL:* Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted.
+*SSL:* Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted with <code>Do you want to use SSL?</code>.
 
 *Postgres:* If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
 
