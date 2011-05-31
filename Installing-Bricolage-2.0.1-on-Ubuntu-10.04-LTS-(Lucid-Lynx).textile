@@ -41,9 +41,35 @@ Remove system startup links for Apache (Bricolage has its own Apache startup scr
 <pre><code>sudo update-rc.d -f apache2 remove
 </pre></code>
 
-_Do not_ restart Apache after enabling the "Apache request library":http://packages.ubuntu.com/lucid/libapache2-mod-apreq2:
+*SSL:* Apache SSL support is optional.
 
-<pre><code>sudo a2enmod apreq
+Enable the "Apache request library":http://packages.ubuntu.com/lucid/libapache2-mod-apreq2 and "mod_ssl":http://httpd.apache.org/docs/2.2/mod/mod_ssl.html.  _Do not_ restart Apache after enabling these modules:
+
+<pre><code>sudo a2enmod apreq ssl
+</pre></code>
+
+h2. Create a self-signed certificate for Apache
+
+This step is only necessary if you have chosen to use Apache SSL, and if you are not using a certificate from a trusted certificate authority.
+
+<pre><code>sudo mkdir -p /etc/apache2/conf/ssl.crt/
+sudo mkdir -p /etc/apache2/conf/ssl.key/
+sudo make-ssl-cert /usr/share/ssl-cert/ssleay.cnf /etc/apache2/conf/ssl.crt/server.crt
+</pre></code>
+
+The resulting file needs to be split into a key file and a certificate file:
+
+<pre><code>sudo cp /etc/apache2/conf/ssl.crt/server.crt /etc/apache2/conf/ssl.key/server.key
+</pre></code>
+
+Edit <code>server.crt</code> and remove the entire <code>-----BEGIN RSA PRIVATE KEY-----</code> to <code>-----END RSA PRIVATE KEY-----</code> section:
+
+<pre><code>sudo vim /etc/apache2/conf/ssl.crt/server.crt
+</pre></code>
+
+Edit <code>server.key</code> and remove the entire <code>-----BEGIN CERTIFICATE-----</code> to <code>-----END CERTIFICATE-----</code> section:
+
+<pre><code>sudo vim /etc/apache2/conf/ssl.key/server.key
 </pre></code>
 
 h2. Configure Postgres authentication
@@ -69,6 +95,12 @@ Change authentication mode:
 # Database administrative login by UNIX sockets
 #local   all         postgres                          ident
 local   all         postgres                          md5
+
+# TYPE  DATABASE    USER        CIDR-ADDRESS          METHOD
+
+# "local" is for Unix domain socket connections only
+#local   all         all                               ident
+local   all         all                               md5
 </pre></code>
 
 Restart Postgres:
@@ -190,6 +222,8 @@ h2. Install Bricolage 2.0.1 from source
 
 See the "Installation Variables":http://bricolagecms.org/docs/current/api/Bric::Admin#Installation-Variables section of "Bric::Admin":http://bricolagecms.org/docs/current/api/Bric::Admin for more information about variables that can be passed to <code>make</code>.
 
+*SSL:* Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted.
+
 Apart from the Postgres system user option shown below, all default options can be accepted.  If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
 
 <pre><code>sudo mkdir -p /usr/local/src/bricolage
@@ -226,8 +260,45 @@ Test and install:
 sudo make install
 </pre></code>
 
+h2. Include local::lib in the Bricolage Apache script
+
+<pre><code>sudo vim /usr/local/bricolage/bin/bric_apachectl
+</pre></code>
+
+Insert the following two lines immediately after the <code>#!/usr/bin/perl -w</code> line:
+
+<pre><code>use FindBin qw($RealBin);
+use local::lib "$RealBin/../extlib";
+</pre></code>
+
 h2. Configure the Bricolage Apache script to run at startup
 
-cd /etc/init.d/
+<pre><code>cd /etc/init.d/
 ln -s /usr/local/bricolage/bin/bric_apachectl bric_apachectl
 sudo update-rc.d bric_apachectl defaults 92
+</pre></code>
+
+h2. Configure Bricolage
+
+<pre><code>sudo vim /usr/local/bricolage/conf/bricolage.conf
+</pre></code>
+
+Set the following as appropriate:
+
+<pre><code>ALWAYS_USE_SSL          = Yes
+TT_OPTIONS              = PRE_CHOMP => 3, POST_CHOMP => 0, TRIM => 1
+AUTO_PREVIEW_MEDIA        = Yes
+MEDIA_UNIQUE_FILENAME     = Yes
+</pre></code>
+
+h2. Start Bricolage and login
+
+<pre><code>sudo /etc/init.d/bric_apachectl start
+</pre></code>
+
+From a suitable browser, go to:
+
+<pre><code>http://bricolage_server_hostname
+</pre></code>
+
+S
