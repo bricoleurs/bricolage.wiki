@@ -1,12 +1,10 @@
-h1. Introduction
-
 This page contains a step-by-step guide to installing Bricolage 2.0.1 on a clean Ubuntu 10.04 LTS (Lucid Lynx) installation.  It uses Apache 2 and PostgreSQL 8.4.  A selection of optional CPAN modules are installed, including "Template::Toolkit":http://search.cpan.org/~abw/Template-Toolkit-2.22/lib/Template/Toolkit.pod.
 
 It differs slightly from other installation guides in that it uses "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.pm to contain all the CPAN modules within the Bricolage installation directory.  This allows the entire Bricolage installation to be self contained -- installed CPAN modules will not conflict with other Perl modules on the system.  This method can also ease the installation of multiple Bricolage systems, as the entire Bricolage directory can be copied to another machine of the same architecture.
 
 The excellent "App::cpanminus":http://search.cpan.org/~miyagawa/App-cpanminus-1.4007/lib/App/cpanminus.pm is used to install all required and optional CPAN modules prior to the installation of Bricolage.
 
-h2. Update system
+h2. Update the system
 
 <pre><code>sudo apt-get update
 sudo apt-get upgrade
@@ -35,9 +33,47 @@ h2. Install dependencies
 
 h2. Configure Apache
 
-Do not restart Apache after enabling the "Apache request library":http://packages.ubuntu.com/lucid/libapache2-mod-apreq2:
+<pre><code>/etc/init.d/apache2 stop
+</pre></code>
+
+Remove system startup links for Apache (Bricolage has its own Apache startup script):
+
+<pre><code>sudo update-rc.d -f apache2 remove
+</pre></code>
+
+_Do not_ restart Apache after enabling the "Apache request library":http://packages.ubuntu.com/lucid/libapache2-mod-apreq2:
 
 <pre><code>sudo a2enmod apreq
+</pre></code>
+
+h2. Configure Postgres authentication
+
+The default installation of PostgreSQL 8.4 on Unbuntu sets _ident_ authentication for the _postgres_ super user.  Here, we change that to _MD5_ password authentication, and then set a password.  This may not be suitable for your needs.  Please see the relevant documentation for more information.
+
+See the "Ubuntu PostrgreSQL guide":https://help.ubuntu.com/10.04/serverguide/C/postgresql.html for a very quick introduction to PostgreSQL.
+
+See the official PostgreSQL 8.4 "Client Authentication":http://www.postgresql.org/docs/8.4/interactive/client-authentication.html documentation for a more thorough explanation of authentication methods.
+
+Set a password:
+
+<pre><code>sudo -u postgres psql postgres
+\password postgres
+</pre></code>
+
+Press Control + D to exit.
+
+Change authentication mode:
+
+<pre><code>sudo vim /etc/postgresql/8.4/main/pg_hba.conf
+
+# Database administrative login by UNIX sockets
+#local   all         postgres                          ident
+local   all         postgres                          md5
+</pre></code>
+
+Restart Postgres:
+
+<pre><code>sudo /etc/init.d/postgresql-8.4 restart
 </pre></code>
 
 h2. Configure CPAN
@@ -66,6 +102,8 @@ Create the <code>extlib</code> directory that will hold all the CPAN modules:
 
 h2. Install libssh2 from source
 
+*Optional:* This is required by "Net::SFTP":http://search.cpan.org/~dbrobins/Net-SFTP-0.10/lib/Net/SFTP.pm, so may be omitted if you don't plan on using SFTP.
+
 The Ubuntu 10.04 "libssh2-1-dev":https://launchpad.net/ubuntu/lucid/+package/libssh2-1-dev package doesn't work well with "Net::SSH2":http://search.cpan.org/~rkitover/Net-SSH2-0.36/lib/Net/SSH2.pm.  Instead, a later version of libssh2 will be installed from source:
 
 <pre><code>sudo mkdir -p /usr/local/src/libssh2
@@ -78,3 +116,118 @@ cd libssh2-1.2.8
 make
 sudo make install
 </pre></code>
+
+h2. Install required CPAN modules
+
+These take a while to install:
+
+<pre><code>sudo cpanm --prompt -L /usr/local/bricolage/extlib/ \
+  Apache::Session \
+  Cache::Cache \
+  Cache::Mmap \
+  Class::Container \
+  Clone \
+  DBD::Pg \
+  DBI \
+  Data::UUID \
+  DateTime \
+  DateTime::TimeZone \
+  Error \
+  Exception::Class \
+  HTML::Mason \
+  Image::Info \
+  List::MoreUtils \
+  MIME::Tools \
+  MLDBM \
+  MasonX::Interp::WithCallbacks \
+  Params::CallbackRequest \
+  Params::Validate \
+  SOAP::Lite \
+  Term::ReadPassword \
+  Test::Class \
+  Test::File \
+  Test::MockModule \
+  Text::WordDiff \
+  Unix::Syslog \
+  XML::Simple \
+  XML::Writer
+</pre></code>
+
+h2. Install optional CPAN modules
+
+You may choose to install additional optional modules, or remove some of those shown.  See Optional Perl Modules:
+http://www.perl.com/pub/2004/10/28/bricolage_installation.html
+
+The <code>Crypt::*</code> modules can take a very long time to install and test:
+
+<pre><code>sudo cpanm --prompt -L /usr/local/bricolage/extlib/ \
+  Crypt::SSLeay \
+  Imager \
+  Net::SFTP \
+  Net::SSH2 \
+  Template::Toolkit \
+  Test::File::Contents \
+  Text::Diff::HTML \
+  Text::LevenshteinXS
+</pre></code>
+
+"Net::FTPServer":http://search.cpan.org/~rwmj/Net-FTPServer-1.122/lib/Net/FTPServer.pm may need force installing if it fails test <code>t/240</code>.  See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public/Bug/Display.html?id=21261.
+
+Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  "BSD::Resource":http://search.cpan.org/~jhi/BSD-Resource-1.2904/Resource.pm and "File::Sync":http://search.cpan.org/~cevans/File-Sync-0.09/Sync.pm are optional, but recommended.
+
+<pre><code>sudo cpanm -L /usr/local/bricolage/extlib/ \
+  BSD::Resource \
+  File::Sync \
+  IO::Scalar
+
+sudo cpanm --force -L /usr/local/bricolage/extlib/ \
+  Net::FTPServer
+</pre></code>
+
+h2. Install Bricolage 2.0.1 from source
+
+*Note:* <code>perl Makefile.PL</code> does not produce any output on success.
+
+See the "Installation Variables":http://bricolagecms.org/docs/current/api/Bric::Admin#Installation-Variables section of "Bric::Admin":http://bricolagecms.org/docs/current/api/Bric::Admin for more information about variables that can be passed to <code>make</code>.
+
+Apart from the Postgres system user option shown below, all default options can be accepted.  If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
+
+<pre><code>sudo mkdir -p /usr/local/src/bricolage
+sudo chown user:user /usr/local/src/bricolage/
+cd /usr/local/src/bricolage/
+wget http://bricolagecms.org/downloads/bricolage-2.0.1.tar.gz
+tar xvfz bricolage-2.0.1.tar.gz
+cd /usr/local/src/bricolage/bricolage-2.0.1/
+perl Makefile.PL
+make BRICOLAGE_HTTPD_VERSION=apache2
+</pre></code>
+
+You'll need to enter the relevant password details when prompted:
+
+<pre><code>Should the installer connect to the database as a super user? [yes] 
+
+Postgres Super Username [postgres] 
+Password for super user "postgres": 
+Confirm password: 
+Are you sure you want to use this password? [yes] 
+
+Should the installer become the Postgres system user?
+This requires that the installer be run as root. [yes] 
+Postgres System Username [postgres] 
+Bricolage Postgres Username [bric] 
+Password for Postgres user "bric": 
+Confirm password: 
+Are you sure you want to use this password? [yes] 
+</pre></code>
+
+Test and install:
+
+<pre><code>make test
+sudo make install
+</pre></code>
+
+h2. Configure the Bricolage Apache script to run at startup
+
+cd /etc/init.d/
+ln -s /usr/local/bricolage/bin/bric_apachectl bric_apachectl
+sudo update-rc.d bric_apachectl defaults 92
