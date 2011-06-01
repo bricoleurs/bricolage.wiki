@@ -219,6 +219,7 @@ The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://
 Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  "BSD::Resource":http://search.cpan.org/~jhi/BSD-Resource-1.2904/Resource.pm and "File::Sync":http://search.cpan.org/~cevans/File-Sync-0.09/Sync.pm are optional, but recommended.
 
 <pre><code>cpanm --sudo -L /usr/local/bricolage/extlib/ \
+  Archive::Zip \
   BSD::Resource \
   File::Sync \
   IO::Scalar
