@@ -161,7 +161,7 @@ h2. Install required CPAN modules
 
 These take a while to install:
 
-<pre><code>sudo cpanm --prompt -L /usr/local/bricolage/extlib/ \
+<pre><code>cpanm --sudo --prompt -L /usr/local/bricolage/extlib/ \
   Apache::Session \
   Cache::Cache \
   Cache::Mmap \
@@ -199,11 +199,11 @@ You may choose to install additional optional modules, or remove some of those s
 
 The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://search.cpan.org/dist/Crypt-DH/lib/Crypt/DH.pm -- can take a very long time to install and test.  Installing "<code>Math::BigInt::GMP</code>":http://search.cpan.org/dist/Math-BigInt-GMP/lib/Math/BigInt/GMP.pm first will dramatically decrease the time it takes to run the <code>Crypt::DH</code> tests.
 
-<pre><code>sudo cpanm --prompt -L /usr/local/bricolage/extlib/ \
+<pre><code>cpanm --sudo --prompt -L /usr/local/bricolage/extlib/ \
   Math::BigInt::GMP
 </pre></code>
 
-<pre><code>sudo cpanm --prompt -L /usr/local/bricolage/extlib/ \
+<pre><code>cpanm --sudo --prompt -L /usr/local/bricolage/extlib/ \
   Crypt::SSLeay \
   Imager \
   Net::SFTP \
@@ -218,12 +218,12 @@ The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://
 
 Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  "BSD::Resource":http://search.cpan.org/~jhi/BSD-Resource-1.2904/Resource.pm and "File::Sync":http://search.cpan.org/~cevans/File-Sync-0.09/Sync.pm are optional, but recommended.
 
-<pre><code>sudo cpanm -L /usr/local/bricolage/extlib/ \
+<pre><code>cpanm --sudo -L /usr/local/bricolage/extlib/ \
   BSD::Resource \
   File::Sync \
   IO::Scalar
 
-sudo cpanm --force -L /usr/local/bricolage/extlib/ \
+cpanm --sudo --force -L /usr/local/bricolage/extlib/ \
   Net::FTPServer
 </pre></code>
 
