@@ -222,7 +222,7 @@ The optional "Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.p
 <pre><code>sudo apt-get install libpam0g-dev
 </pre></code>
 
-It also requires user input as part of one of the tests, so you'll need to set verbose mode when installing via cpanm -- otherwise the installation will just appear to hang forever:
+"Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.pm also requires user input as part of one of the tests, so you'll need to set verbose mode when installing via cpanm -- otherwise the installation will just appear to hang forever.  With verbose mode enabled, you will be asked for a user password part way through the tests:
 
 <pre><code>cpanm --sudo -v -L /usr/local/bricolage/extlib/ Authen::PAM
 </pre></code>
