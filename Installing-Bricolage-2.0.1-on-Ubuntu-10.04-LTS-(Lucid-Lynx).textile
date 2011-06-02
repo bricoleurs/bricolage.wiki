@@ -168,7 +168,6 @@ These take a while to install:
   Class::Container \
   Clone \
   DBD::Pg \
-  DBI \
   Data::UUID \
   DateTime \
   DateTime::TimeZone \
