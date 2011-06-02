@@ -1,0 +1,64 @@
+This page follows on from "[[Installing Bricolage 2.0.1 on Ubuntu 10.04 LTS (Lucid Lynx)]]".  It assumes that you want to run the FTP daemon as the <code>www-data</code> user -- the same user that runs the <code>apache2</code> process for Bricolage.
+
+h2. Permissions
+
+You'll probably need to change some permissions to allow <code>www-data</code> to read the Bricolage configuration and write to the FTP log files:
+
+<pre><code>sudo chown root:www-data /usr/local/bricolage/conf/*
+sudo chown www-data:www-data /usr/local/bricolage/log/ftp.log
+</code></pre>
+
+h2. Start and stop the daemon:
+
+Start:
+<pre><code>sudo -u www-data /usr/local/bricolage/bin/bric_ftpd -S
+</code></pre>
+
+Stop:
+<pre><code>sudo -u www-data /usr/local/bricolage/bin/bric_ftpd -k
+</code></pre>
+
+h2. Using Vim with the FTP server
+
+h3. Accessing files
+
+It should be possible to browse for and open files using the standard Vim edit and open commands:
+
+<pre><code>:e ftp://admin@bricolage\#2121/</code></pre>
+
+*Note:* I have been able to connect to the virtual FTP server in Ubuntu desktop (11.04) through _Places &rarr; Connect to server..._.  From there, I can browse files in the Nautilus file browser, and open them in GVim via Nautilus.  However, attempting to open the files directly from Vim or GVim using the open command (as shown above) has not been quite so successful.
+
+The top level site directory is shown, but I am unable to descend into it.  Instead, I receive the following errors:
+
+<pre><code>ftp: connect: Connection refused
+Not connected.
+Not connected.
+</code></pre>
+
+Any updates to this section would therefore be appreciated :)
+
+h3. Swap files
+
+You can open and edit files directly on an FTP server using Vim.
+
+If Vim attempts to create <code>.swp</code> files in the same directory as the template, this causes errors to appear in the <code>log/ftp.log</code> file.  A simple solution is to tell Vim to store the swap files somewhere else:
+
+Append to the end of <pre><code>~/.vimrc</code></pre>:
+
+<pre><code>" Change the .swp file location
+set directory=/tmp</code></pre>
+
+h3. Auto username and password with .netrc
+
+If there's a suitable <code>.netrc</code> file in your home directory, Vim will use it to supply your username and password to the FTP server:
+
+Create <code>~/.netrc</code>:
+
+<pre><code>machine bric.mikeraynham.co.uk
+        login admin
+        password "change me now!"
+</code></pre>
+
+Lock down the permissions:
+
+<pre><code>chmod 0600 ~/.netrc</code></pre>
