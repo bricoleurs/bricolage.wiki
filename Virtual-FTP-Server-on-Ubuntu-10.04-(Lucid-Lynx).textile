@@ -18,6 +18,17 @@ Alternatively, run the following command prior to starting the daemon:
 <pre><code>eval $(perl -Mlocal::lib=/usr/local/bricolage/extlib/)
 </pre></code>
 
+h2. Enable the Virtual FTP Server
+
+Edit <code>bricolage.conf</code>:
+
+<pre><code>sudo vim conf/bricolage.conf
+</pre></code>
+
+<pre><code># ENABLE_FTP_SERVER       = No 
+ENABLE_FTP_SERVER       = Yes
+</pre></code>
+
 h2. Permissions
 
 You'll probably need to change some permissions to allow <code>www-data</code> to read the Bricolage configuration and write to the FTP log files:
