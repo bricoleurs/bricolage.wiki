@@ -222,11 +222,15 @@ The optional "Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.p
 <pre><code>sudo apt-get install libpam0g-dev
 </pre></code>
 
+It also requires user input as part of one of the tests, so you'll need to set verbose mode when installing via cpanm -- otherwise the installation will just appear to hang forever:
+
+<pre><code>cpanm --sudo -v -L /usr/local/bricolage/extlib/ Authen::PAM
+</pre></code>
+
 Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  The remaining modules are all optional, 
 
 <pre><code>cpanm --sudo -L /usr/local/bricolage/extlib/ \
   Archive::Zip \
-  Authen::PAM \
   BSD::Resource \
   Digest::MD5 \
   File::Sync \
