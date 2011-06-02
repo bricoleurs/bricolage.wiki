@@ -213,15 +213,26 @@ The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://
   Text::LevenshteinXS
 </pre></code>
 
-"Net::FTPServer":http://search.cpan.org/~rwmj/Net-FTPServer-1.122/lib/Net/FTPServer.pm may need force installing if it fails test <code>t/240</code>.  See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public/Bug/Display.html?id=21261.
+h3. Net::FTPServer
 
-Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  "BSD::Resource":http://search.cpan.org/~jhi/BSD-Resource-1.2904/Resource.pm and "File::Sync":http://search.cpan.org/~cevans/File-Sync-0.09/Sync.pm are optional, but recommended.
+To use the Virtual FTP Server, you will need to install Net::FTPServer.  This has a few optional dependencies that you might also want to install.  See the  "Net::FTPServer":http://search.cpan.org/~rwmj/Net-FTPServer-1.122/ documentation for more details.
+
+The optional "Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.pm module requires <code>libpam0g-dev</code>:
+
+<pre><code>sudo apt-get install libpam0g-dev
+</pre></code>
+
+Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  The remaining modules are all optional, 
 
 <pre><code>cpanm --sudo -L /usr/local/bricolage/extlib/ \
   Archive::Zip \
+  Authen::PAM \
   BSD::Resource \
+  Digest::MD5 \
   File::Sync \
   IO::Scalar
+
+*Note:* "Net::FTPServer":http://search.cpan.org/~rwmj/Net-FTPServer-1.122/lib/Net/FTPServer.pm may need force installing if it fails test <code>t/240</code>.  See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public/Bug/Display.html?id=21261.
 
 cpanm --sudo --force -L /usr/local/bricolage/extlib/ \
   Net::FTPServer
