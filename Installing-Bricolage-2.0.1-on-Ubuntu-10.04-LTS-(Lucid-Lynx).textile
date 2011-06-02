@@ -237,7 +237,14 @@ Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://sea
   IO::Scalar
 </pre></code>
 
-*Note:* "Net::FTPServer":http://search.cpan.org/~rwmj/Net-FTPServer-1.122/lib/Net/FTPServer.pm may need force installing if it fails test <code>t/240</code>.  See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public/Bug/Display.html?id=21261.
+*Note:* "Net::FTPServer":http://search.cpan.org/~rwmj/Net-FTPServer-1.122/lib/Net/FTPServer.pm may need force installing if it fails test <code>t/240</code>:
+
+<pre><code>t/240abort.t ................. 15/16 # Failed test 15 in t/240abort.t at line 116 fail #2
+#  t/240abort.t line 116 is:     ok (/^426/);
+t/240abort.t ................. Failed 1/16 subtests
+</pre></code>
+
+See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public/Bug/Display.html?id=21261.
 
 <pre><code>cpanm --sudo --force -L /usr/local/bricolage/extlib/ \
   Net::FTPServer
