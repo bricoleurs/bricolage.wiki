@@ -29,6 +29,11 @@ Edit <code>bricolage.conf</code>:
 ENABLE_FTP_SERVER       = Yes
 </pre></code>
 
+Restart Bricolage:
+
+<pre><code>sudo /etc/init.d/bric_apachectl start
+</pre></code>
+
 h2. Permissions
 
 You'll probably need to change some permissions to allow <code>www-data</code> to read the Bricolage configuration and write to the FTP log files:
