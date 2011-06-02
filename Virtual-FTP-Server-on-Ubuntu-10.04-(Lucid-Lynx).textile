@@ -81,7 +81,7 @@ Lock down the permissions:
 
 <pre><code>chmod 0600 ~/.netrc</code></pre>
 
-h2. Vim & Template Toolkit
+h3. Vim & Template Toolkit
 
 If you are using "Template::Toolkit":http://search.cpan.org/~abw/Template-Toolkit-2.22/lib/Template/Toolkit.pod, you might want to enable TT syntax highlighting in Vim.  One way to do this is to install the "vim-perl":https://github.com/petdance/vim-perl support files, which includes "syntax highlighting for TT2":http://www.vim.org/scripts/script.php?script_id=830.
 
