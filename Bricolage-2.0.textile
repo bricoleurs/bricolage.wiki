@@ -44,6 +44,9 @@ h2. Installing Bricolage
 [[Installing Bricolage 2.0.1 on Ubuntu 10.04 LTS (Lucid Lynx)]]
 A complete step-by-step guide to installing Bricolage 2.0.1 on a clean Ubuntu 10.04 installation.
 
+[[Virtual FTP Server on Ubuntu 10.04 (Lucid Lynx)]]
+A quick guide on how to get the Bricolage Virtual FTP server up and running on Ubuntu 10.04.
+
 "Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html
 __~by David Wheeler on October 28, 2004~__
 
