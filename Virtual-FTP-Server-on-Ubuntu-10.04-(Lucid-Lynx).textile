@@ -80,3 +80,28 @@ Create <code>~/.netrc</code>:
 Lock down the permissions:
 
 <pre><code>chmod 0600 ~/.netrc</code></pre>
+
+h2. Vim & Template Toolkit
+
+If you are using "Template::Toolkit":http://search.cpan.org/~abw/Template-Toolkit-2.22/lib/Template/Toolkit.pod, you might want to enable TT syntax highlighting in Vim.  One way to do this is to install the "vim-perl":https://github.com/petdance/vim-perl support files, which includes "syntax highlighting for TT2":http://www.vim.org/scripts/script.php?script_id=830.
+
+Download, extract and install the syntax files:
+
+<pre><code>wget -O vim-perl.tar.gz https://github.com/petdance/vim-perl/tarball/master/
+tar xvfz vim-perl.tar.gz
+cd petdance-vim-perl-23483b7/
+make install
+</code></pre>
+
+Edit Vim filetype file (<code>vim73</code> may need changing if you have a different version of Vim):
+
+<pre><code>sudo vim /usr/share/vim/vim73/filetype.vim
+</code></pre>
+
+Add these lines at the end:
+
+<pre><code>" Template Toolkit
+au! Syntax tmpltoolkit source ~/.vim/syntax/tt2.vim
+au! BufNewFile,BufRead *.tt2 setfiletype tmpltoolkit
+au! BufNewFile,BufRead *.tt setfiletype tmpltoolkit
+</code></pre>
