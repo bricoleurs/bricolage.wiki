@@ -132,12 +132,7 @@ h2. Prepare Bricolage extlib directory
 
 Create the <code>extlib</code> directory that will hold all the CPAN modules:
 
-<pre><code>sudo mkdir -p /usr/local/bricolage/extlib
-</pre></code>
-
-*Important:* Configure "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.pm to use the <code>extlib</code> directory:
-
-<pre><code>eval $(perl -Mlocal::lib=/usr/local/bricolage/extlib/)
+<pre><code>sudo mkdir -p /srv/www/bricolage/2.0.1/extlib
 </pre></code>
 
 h2. Install libssh2 from source
@@ -151,7 +146,7 @@ sudo chown user:user /usr/local/src/libssh2/
 cd /usr/local/src/libssh2/
 wget http://www.libssh2.org/download/libssh2-1.2.8.tar.gz
 tar xvfz libssh2-1.2.8.tar.gz
-cd libssh2-1.2.8
+cd /usr/local/src/libssh2/libssh2-1.2.8/
 ./configure --prefix=/usr
 make
 sudo make install
@@ -161,7 +156,7 @@ h2. Install required CPAN modules
 
 These take a while to install:
 
-<pre><code>cpanm --sudo --prompt -L /usr/local/bricolage/extlib/ \
+<pre><code>cpanm --sudo --prompt -L /srv/www/bricolage/2.0.1/extlib \
   Apache::Session \
   Cache::Cache \
   Cache::Mmap \
@@ -196,13 +191,30 @@ h2. Install optional CPAN modules
 
 You may choose to install additional optional modules, or remove some of those shown.  See _Optional Perl Modules_ in "Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html.
 
-The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://search.cpan.org/dist/Crypt-DH/lib/Crypt/DH.pm -- can take a very long time to install and test.  Installing "<code>Math::BigInt::GMP</code>":http://search.cpan.org/dist/Math-BigInt-GMP/lib/Math/BigInt/GMP.pm first will dramatically decrease the time it takes to run the <code>Crypt::DH</code> tests.
+The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://search.cpan.org/dist/Crypt-DH/lib/Crypt/DH.pm -- can take a very long time to install and test.  Installing "Math::Pari":http://search.cpan.org/~ilyaz/Math-Pari-2.01080605/Pari.pm and "<code>Math::BigInt::GMP</code>":http://search.cpan.org/dist/Math-BigInt-GMP/lib/Math/BigInt/GMP.pm first will dramatically decrease the time it takes to run the <code>Crypt::DH</code> tests, and will also speed up subsequent operations that use these modules.
 
-<pre><code>cpanm --sudo --prompt -L /usr/local/bricolage/extlib/ \
+"Crypt::Random":http://search.cpan.org/~vipul/Crypt-Random-1.25/lib/Crypt/Random.pm may be installed as a dependency of one of your chosen optional modules.  "One of its tests":https://rt.cpan.org/Public/Bug/Display.html?id=30423 involves pulling data from <code>/dev/random</code>.  If your system does not generate sufficient entropy, the data in <code>/dev/random</code> will deplete and the test will take a very long time to complete.  I found this to be the case on my build of Ubuntu on VirtualBox - perhaps due to lack of mouse input.  To solve this, you can install "randomsound":http://packages.ubuntu.com/lucid/randomsound, which "using the low order bit of the ADC output of your sound card, randomsound gathers entropy, debiases it and offers it up to your kernel's random pool.".  Doing so on my system reduced the test time from hours to a fraction of a second:
+
+<pre><code>sudo apt-get install randomsound
+</pre></code>
+
+*Warning:* Be aware that some of the Crypt::* modules run tests that are very processor intensive.  This may be important on production servers.
+
+Math::Pari requires and interactive installation.  Choose <code>y</code> if prompted to automatically fetch the GP/PARI build:
+
+<pre><code>cpanm --sudo --interactive -L /srv/www/bricolage/2.0.1/extlib \
+  Math::Pari
+</pre></code>
+
+Make sure that Math::BigInt::GMP is installed before other Crypt::* modules, especially Crypt::DH:
+
+<pre><code>cpanm --sudo --prompt -L /srv/www/bricolage/2.0.1/extlib \
   Math::BigInt::GMP
 </pre></code>
 
-<pre><code>cpanm --sudo --prompt -L /usr/local/bricolage/extlib/ \
+Choose which optional modules you require:
+
+<pre><code>cpanm --sudo --prompt -L /srv/www/bricolage/2.0.1/extlib \
   Crypt::SSLeay \
   Imager \
   Net::SFTP \
@@ -222,14 +234,15 @@ The optional "Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.p
 <pre><code>sudo apt-get install libpam0g-dev
 </pre></code>
 
-"Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.pm also requires user input as part of one of the tests, so you'll need to set verbose mode when installing via cpanm -- otherwise the installation will just appear to hang forever.  With verbose mode enabled, you will be asked for a user password part way through the tests:
+"Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.pm also requires user input as part of one of the tests, so you'll need to set verbose mode when installing via cpanm -- otherwise the installation will just appear to hang forever.  With verbose mode enabled, you will be asked for a password part way through the tests:
 
-<pre><code>cpanm --sudo -v -L /usr/local/bricolage/extlib/ Authen::PAM
+<pre><code>cpanm --sudo -v -L /srv/www/bricolage/2.0.1/extlib \
+  Authen::PAM
 </pre></code>
 
 Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  The remaining modules are all optional, 
 
-<pre><code>cpanm --sudo -L /usr/local/bricolage/extlib/ \
+<pre><code>cpanm --sudo --prompt -L /srv/www/bricolage/2.0.1/extlib \
   Archive::Zip \
   BSD::Resource \
   Digest::MD5 \
@@ -246,7 +259,7 @@ t/240abort.t ................. Failed 1/16 subtests
 
 See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public/Bug/Display.html?id=21261.
 
-<pre><code>cpanm --sudo --force -L /usr/local/bricolage/extlib/ \
+<pre><code>cpanm --sudo --force -L /srv/www/bricolage/2.0.1/extlib \
   Net::FTPServer
 </pre></code>
 
@@ -268,10 +281,32 @@ cd /usr/local/src/bricolage/
 wget http://bricolagecms.org/downloads/bricolage-2.0.1.tar.gz
 tar xvfz bricolage-2.0.1.tar.gz
 cd /usr/local/src/bricolage/bricolage-2.0.1/
-perl Makefile.PL
+</pre></code>
+
+*Important:* The installer needs to know where to find the <code>extlib</code> directory:
+
+<pre><code>eval $(perl -Mlocal::lib=/srv/www/bricolage/2.0.1/extlib/)
+</pre></code>
+
+<pre><code>perl Makefile.PL
 make \
+  BRICOLAGE_ROOT=/srv/www/bricolage/2.0.1 \
   BRICOLAGE_HTTPD_VERSION=apache2 \
-  BRICOLAGE_PG_BECOME_USER=1
+  BRICOLAGE_PG_BECOME_USER=1 \
+  BRICOLAGE_APACHE_USER=bric201 \
+  BRICOLAGE_APACHE_GROUP=bric201
+</pre></code>
+
+You will need to enter the correct Apache2 user and group when prompted:
+
+<pre><code>Your Apache2 configuration suggested the following defaults. Press
+[return] to confirm each item or type an alternative.  In most cases
+the default should be correct.
+
+Apache2 User:			 [www-data] bric201
+Are you sure you want to use 'bric201'? [yes] 
+Apache2 Group:			 [www-data] bric201
+Are you sure you want to use 'bric201'? [yes] 
 </pre></code>
 
 You'll need to enter the relevant password details when prompted:
@@ -298,27 +333,57 @@ Test and install:
 sudo make install
 </pre></code>
 
-h2. Include local::lib in the Bricolage Apache script
+h2. Create a shell wrapper to configure environment variables
 
-<pre><code>sudo vim /usr/local/bricolage/bin/bric_apachectl
+Because Bricolage has not been installed in the default location, the <code>BRICOLAGE_ROOT</code> environment variable must be set with the correct location.  Bricolage also needs to know about the <code>extlib</code> directory.  This is often done adding the necessary environment variables and configuration code to the <code>~/.bashrc</code> file that belongs to the user running the process.  However, in this case the user (bric201) does not have a shell, a login, or a home directory.  Instead, a thin wrapper will be created which first sets the necessary environment variables, and then calls the original Bricolage script.
+
+<pre><code>sudo mkdir -p /usr/local/sbin/bricolage/2.0.1
+cd /usr/local/sbin/bricolage/2.0.1
+sudo vim /usr/local/sbin/bricolage/2.0.1/bric.sh
 </pre></code>
 
-Insert the following two lines immediately after the <code>#!/usr/bin/perl -w</code> line:
+Add the following code to <code>bric.sh</code>:
 
-<pre><code>use FindBin qw($RealBin);
-use local::lib "$RealBin/../extlib";
+<pre><code>#!/bin/bash
+
+# Set the correct path for the Bricolage installation.
+export BRICOLAGE_ROOT="/srv/www/bricolage/2.0.1"
+
+eval $(perl -Mlocal::lib="$BRICOLAGE_ROOT/extlib")
+
+FILENAME=$(basename $0)
+
+if [[ $FILENAME =~ ^[SK][0-9][0-9] ]] ; then
+    # Called by sysvinit or manually from /etc/rc*.d/
+    # Remove first three characters from filename (S|K??)
+    FILENAME=${FILENAME:3}
+fi
+
+exec $BRICOLAGE_ROOT/bin/$FILENAME "$@"
+</pre></code>
+
+Make <code>bric.sh</code> executable:
+
+<pre><code>sudo chmod u+x /usr/local/sbin/bricolage/2.0.1/bric.sh
+</pre></code>
+
+Now create symlinks to the <code>bric.sh</code> file for each of the commands in the Bricolage <code>bin</code> directory:
+
+<pre><code>for file in $(ls /srv/www/bricolage/2.0.1/bin); \
+  do sudo ln -s bric.sh `basename $file`; \
+  done
 </pre></code>
 
 h2. Configure the Bricolage Apache script to run at startup
 
 <pre><code>cd /etc/init.d/
-sudo ln -s /usr/local/bricolage/bin/bric_apachectl bric_apachectl
+sudo ln -s /usr/local/sbin/bricolage/2.0.1/bric.sh bric_apachectl
 sudo update-rc.d bric_apachectl defaults 92
 </pre></code>
 
 h2. Configure Bricolage
 
-<pre><code>sudo vim /usr/local/bricolage/conf/bricolage.conf
+<pre><code>sudo vim /srv/www/bricolage/2.0.1/conf/bricolage.conf
 </pre></code>
 
 Set the following as appropriate:
