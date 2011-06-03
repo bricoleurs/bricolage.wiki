@@ -3,8 +3,8 @@ This page contains a step-by-step guide to installing Bricolage 2.0.1 on a clean
 It differs slightly from other installation guides in that it:
 
 * uses "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.pm to contain all the CPAN modules within the Bricolage installation directory
-* runs Bricolage under its own user
-* installs Bricolage into a non-default directory (<code>/srv/www/bricolage/2.0.1/</code>)
+* runs Bricolage under its own user (optional)
+* installs Bricolage into a non-default directory (<code>/srv/www/bricolage/2.0.1/</code>) (optional)
 * uses "App::cpanminus":http://search.cpan.org/~miyagawa/App-cpanminus-1.4007/lib/App/cpanminus.pm to install all required and optional CPAN modules prior to the installation of Bricolage
 * describes the installation of some of the more awkward CPAN modules, such as the Crypt::* modules and Net::FTPServer
 * creates a simple shell wrapper so that the Bricolage application files receive the correct <code>BRICOLAGE_ROOT</code> and <code>local::lib</code> environment settings
