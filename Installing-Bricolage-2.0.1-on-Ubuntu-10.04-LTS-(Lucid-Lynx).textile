@@ -1,8 +1,12 @@
 This page contains a step-by-step guide to installing Bricolage 2.0.1 on a clean Ubuntu 10.04 LTS (Lucid Lynx) installation.  It uses Apache 2 and PostgreSQL 8.4.  A selection of optional CPAN modules are installed, including "Template::Toolkit":http://search.cpan.org/~abw/Template-Toolkit-2.22/lib/Template/Toolkit.pod.
 
-It differs slightly from other installation guides in that it uses "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.pm to contain all the CPAN modules within the Bricolage installation directory.  This allows the entire Bricolage installation to be self contained -- installed CPAN modules will not conflict with other Perl modules on the system.  This method can also ease the installation of multiple Bricolage systems, as the entire Bricolage directory can be copied to another machine of the same architecture.
+It differs slightly from other installation guides in that it:
 
-The excellent "App::cpanminus":http://search.cpan.org/~miyagawa/App-cpanminus-1.4007/lib/App/cpanminus.pm is used to install all required and optional CPAN modules prior to the installation of Bricolage.
+* uses "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.pm to contain all the CPAN modules within the Bricolage installation directory
+* installs Bricolage into a non-default directory (<code>/srv/www/bricolage/2.0.1/</code>
+* uses "App::cpanminus":http://search.cpan.org/~miyagawa/App-cpanminus-1.4007/lib/App/cpanminus.pm to install all required and optional CPAN modules prior to the installation of Bricolage
+* describes the installation of some of the more awkward CPAN modules, such as the Crypt::* modules and Net::FTPServer
+* creates a simple shell wrapper so that the Bricolage application files receive the correct <code>BRICOLAGE_ROOT</code> and <code>local::lib</code> environment settings
 
 h2. Update the system
 
