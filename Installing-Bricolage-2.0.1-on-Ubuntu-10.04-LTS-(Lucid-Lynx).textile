@@ -389,7 +389,7 @@ Make <code>bric.sh</code> executable:
 <pre><code>sudo chmod u+x /usr/local/sbin/bricolage/2.0.1/bric.sh
 </pre></code>
 
-Now create symlinks to the <code>bric.sh</code> file for each of the commands in the Bricolage <code>bin</code> directory:
+Use the filenames from each of the files in the <code>/srv/www/bricolage/2.0.1/bin/</code> directory to create symlinks to <code>bric.sh</code>:
 
 <pre><code>for file in $(ls /srv/www/bricolage/2.0.1/bin); \
   do sudo ln -s bric.sh `basename $file`; \
