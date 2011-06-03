@@ -196,7 +196,7 @@ h2. Install optional CPAN modules
 
 You may choose to install additional optional modules, or remove some of those shown.  See _Optional Perl Modules_ in "Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html.
 
-The <code>Crypt::*</code> modules -- especially "<code>Crypt::DH</code>":http://search.cpan.org/dist/Crypt-DH/lib/Crypt/DH.pm -- can take a very long time to install and test.  Installing "Math::Pari":http://search.cpan.org/~ilyaz/Math-Pari-2.01080605/Pari.pm and "<code>Math::BigInt::GMP</code>":http://search.cpan.org/dist/Math-BigInt-GMP/lib/Math/BigInt/GMP.pm first will dramatically decrease the time it takes to run the <code>Crypt::DH</code> tests, and will also speed up subsequent operations that use these modules.
+The Crypt::* modules -- especially "Crypt::DH":http://search.cpan.org/dist/Crypt-DH/lib/Crypt/DH.pm -- can take a very long time to install and test.  Installing "Math::Pari":http://search.cpan.org/~ilyaz/Math-Pari-2.01080605/Pari.pm and "Math::BigInt::GMP":http://search.cpan.org/dist/Math-BigInt-GMP/lib/Math/BigInt/GMP.pm first will dramatically decrease the time it takes to run the Crypt::DH tests, and will also speed up subsequent operations that use these modules.
 
 "Crypt::Random":http://search.cpan.org/~vipul/Crypt-Random-1.25/lib/Crypt/Random.pm may be installed as a dependency of one of your chosen optional modules.  "One of its tests":https://rt.cpan.org/Public/Bug/Display.html?id=30423 involves pulling data from <code>/dev/random</code>.  If your system does not generate sufficient entropy, the data in <code>/dev/random</code> will deplete and the test will take a very long time to complete.  I found this to be the case on my build of Ubuntu on VirtualBox - perhaps due to lack of mouse input.  To solve this, you can install "randomsound":http://packages.ubuntu.com/lucid/randomsound, which "using the low order bit of the ADC output of your sound card, randomsound gathers entropy, debiases it and offers it up to your kernel's random pool.".  Doing so on my system reduced the test time from hours to a fraction of a second:
 
@@ -234,7 +234,7 @@ h3. Net::FTPServer
 
 To use the Virtual FTP Server, you will need to install Net::FTPServer.  This has a few optional dependencies that you might also want to install.  See the  "Net::FTPServer":http://search.cpan.org/~rwmj/Net-FTPServer-1.122/ documentation for more details.
 
-The optional "Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.pm module requires <code>libpam0g-dev</code>:
+The optional "Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.pm module requires libpam0g-dev:
 
 <pre><code>sudo apt-get install libpam0g-dev
 </pre></code>
