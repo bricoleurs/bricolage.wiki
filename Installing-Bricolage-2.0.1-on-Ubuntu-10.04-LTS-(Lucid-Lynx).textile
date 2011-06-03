@@ -249,7 +249,7 @@ The optional "Authen::PAM":http://search.cpan.org/~nikip/Authen-PAM-0.16/d/PAM.p
   Authen::PAM
 </pre></code>
 
-Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  The remaining modules are all optional, 
+Net::FTPServer requires IO::stringy which is supplied by "IO::Scalar":http://search.cpan.org/~dskoll/IO-stringy-2.110/lib/IO/Scalar.pm.  The installation fails if it is not installed.  The remaining modules are all optional:
 
 <pre><code>cpanm --sudo --prompt -L /srv/www/bricolage/2.0.1/extlib \
   Archive::Zip \
@@ -272,16 +272,15 @@ See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public
   Net::FTPServer
 </pre></code>
 
-h2. Create a user under which Bricolage will run
+h2. Create a Bricolage user
 
-Instead of using the default <code>www-data</code> user, we will configure Bricolage to run under its own user.  For added security, this user will not have a password, a home directory or a shell:
+Instead of using the default <code>www-data</code> user, we will configure Bricolage to run under its own user (<code>bric201</code>).  For added security, this user will not have a password, a home directory or a shell:
 
 <pre><code>sudo adduser \
     --system \
     --no-create-home \
     --disabled-login \
     --disabled-password \
-    --uid 9001 \
     --group \
     bric201
 </pre></code>
@@ -296,20 +295,20 @@ tar xvfz bricolage-2.0.1.tar.gz
 cd /usr/local/src/bricolage/bricolage-2.0.1/
 </pre></code>
 
-*Important:* The installer needs to know where to find the <code>extlib</code> directory:
+*Important:* The installer needs to know where to find the <code>extlib</code> directory.  This only needs to be run once, prior to the installation:
 
 <pre><code>eval $(perl -Mlocal::lib=/srv/www/bricolage/2.0.1/extlib/)
 </pre></code>
-
-*Note:* <code>perl Makefile.PL</code> does not produce any output on success.
 
 See the "Installation Variables":http://bricolagecms.org/docs/current/api/Bric::Admin#Installation-Variables section of "Bric::Admin":http://bricolagecms.org/docs/current/api/Bric::Admin for more information about variables that can be passed to <code>make</code>.
 
 All default options can be accepted, but be aware of the following:
 
-*SSL:* Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted with <code>Do you want to use SSL?</code>.
+_SSL:_ Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted with <code>Do you want to use SSL?</code>.
 
-*Postgres:* If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
+_Postgres:_ If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
+
+_Note:_ <code>perl Makefile.PL</code> does not produce any output on success.
 
 <pre><code>perl Makefile.PL
 make \
@@ -332,7 +331,7 @@ Apache2 Group:			 [www-data] bric201
 Are you sure you want to use 'bric201'? [yes] 
 </pre></code>
 
-You'll need to enter the relevant password details when prompted:
+You will need to enter the relevant password details when prompted:
 
 <pre><code>Should the installer connect to the database as a super user? [yes] 
 
@@ -358,7 +357,7 @@ sudo make install
 
 h2. Create a shell wrapper to configure environment variables
 
-Because Bricolage has not been installed in the default location, the <code>BRICOLAGE_ROOT</code> environment variable must be set with the correct location.  Bricolage also needs to know about the <code>extlib</code> directory.  This is often done adding the necessary environment variables and configuration code to the <code>~/.bashrc</code> file that belongs to the user running the process.  However, in this case the user (bric201) does not have a shell, a login, or a home directory.  Instead, a thin wrapper will be created which first sets the necessary environment variables, and then calls the original Bricolage script.
+Because Bricolage has not been installed in the default location, the <code>BRICOLAGE_ROOT</code> environment variable must be set with the correct location.  Bricolage also needs to know about the <code>extlib</code> directory.  This sort of configuration is often done by adding the necessary environment variables and configuration code to the <code>~/.bashrc</code> file that belongs to the user under which the process runs.  However, in this case the user (<code>bric201</code>) does not have a shell, a login, or a home directory.  Instead, a bash script will be created which first sets the necessary environment variables, and then calls the original Bricolage script.
 
 <pre><code>sudo mkdir -p /usr/local/sbin/bricolage/2.0.1
 cd /usr/local/sbin/bricolage/2.0.1
@@ -394,8 +393,17 @@ Now create symlinks to the <code>bric.sh</code> file for each of the commands in
 
 <pre><code>for file in $(ls /srv/www/bricolage/2.0.1/bin); \
   do sudo ln -s bric.sh `basename $file`; \
-  done
+done
 </pre></code>
+
+h3. Usage
+
+Instead of calling the <code>/srv/www/bricolage/2.0.1/bin/bric_*</code> files directly, call the symlinked files instead.  For example, to start the FTP daemon:
+
+<pre><code>/usr/local/sbin/bricolage/2.0.1/bric_ftpd -S
+</pre></code>
+
+The symlink acts as a shortcut to the <code>bric.sh</code> script.  <code>bric.sh</code> configures the necessary environment variables before executing the Bricolage script of the same name (<code>/srv/www/bricolage/2.0.1/bin/bric_ftpd</code> in the above example).
 
 h2. Configure the Bricolage Apache script to run at startup
 
