@@ -267,17 +267,21 @@ See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public
   Net::FTPServer
 </pre></code>
 
+h2. Create a user under which Bricolage will run
+
+Instead of using the default <code>www-data</code> user, we will configure Bricolage to run under its own user.  For added security, this user will not have a password, a home directory or a shell:
+
+<pre><code>sudo adduser \
+    --system \
+    --no-create-home \
+    --disabled-login \
+    --disabled-password \
+    --uid 9001 \
+    --group \
+    bric201
+</pre></code>
+
 h2. Install Bricolage 2.0.1 from source
-
-*Note:* <code>perl Makefile.PL</code> does not produce any output on success.
-
-See the "Installation Variables":http://bricolagecms.org/docs/current/api/Bric::Admin#Installation-Variables section of "Bric::Admin":http://bricolagecms.org/docs/current/api/Bric::Admin for more information about variables that can be passed to <code>make</code>.
-
-All default options can be accepted, but be aware of the following:
-
-*SSL:* Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted with <code>Do you want to use SSL?</code>.
-
-*Postgres:* If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
 
 <pre><code>sudo mkdir -p /usr/local/src/bricolage
 sudo chown user:user /usr/local/src/bricolage/
@@ -291,6 +295,16 @@ cd /usr/local/src/bricolage/bricolage-2.0.1/
 
 <pre><code>eval $(perl -Mlocal::lib=/srv/www/bricolage/2.0.1/extlib/)
 </pre></code>
+
+*Note:* <code>perl Makefile.PL</code> does not produce any output on success.
+
+See the "Installation Variables":http://bricolagecms.org/docs/current/api/Bric::Admin#Installation-Variables section of "Bric::Admin":http://bricolagecms.org/docs/current/api/Bric::Admin for more information about variables that can be passed to <code>make</code>.
+
+All default options can be accepted, but be aware of the following:
+
+*SSL:* Apache SSL will be used by default in this configuration.  You can disable it by changing the appropriate option to <code>no</code> when prompted with <code>Do you want to use SSL?</code>.
+
+*Postgres:* If you configured Postgres MD5 password authentication earlier, you will need to enter the chosen password when asked for the super user password.
 
 <pre><code>perl Makefile.PL
 make \
