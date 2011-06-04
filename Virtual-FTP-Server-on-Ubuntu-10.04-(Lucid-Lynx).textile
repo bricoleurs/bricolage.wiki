@@ -16,7 +16,7 @@ h2. Enable the Virtual FTP Server
 
 Edit <code>bricolage.conf</code>:
 
-<pre><code>sudo vim conf/bricolage.conf
+<pre><code>sudo vim /usr/local/bricolage/conf/bricolage.conf
 </pre></code>
 
 <pre><code># ENABLE_FTP_SERVER       = No 
