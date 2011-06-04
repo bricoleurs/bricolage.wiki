@@ -405,9 +405,14 @@ fi
 exec $BRICOLAGE_ROOT/bin/$FILENAME "$@"
 </pre></code>
 
+Give <code>bric201</code> permissions:
+
+<pre><code>sudo chown -R root:bric201 /usr/local/sbin/bricolage/2.0.1
+</pre></code>
+
 Make <code>bric.sh</code> executable:
 
-<pre><code>sudo chmod u+x /usr/local/sbin/bricolage/2.0.1/bric.sh
+<pre><code>sudo chmod ug+x /usr/local/sbin/bricolage/2.0.1/bric.sh
 </pre></code>
 
 Use the filenames from each of the files in the <code>/srv/www/bricolage/2.0.1/bin/</code> directory to create symlinks to <code>bric.sh</code>:
