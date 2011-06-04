@@ -99,7 +99,9 @@ cd petdance-vim-perl-23483b7/
 make install
 </code></pre>
 
-To enable automatic syntax detection, add the following lines to the end of <code>filetype.vim</code>(<code>vim73</code> may need changing if you have a different version of Vim):
+To enable automatic syntax detection, add the following lines to the end of <code>filetype.vim</code>.
+
+Note: <code>vim73</code> may need changing if you have a different version of Vim.
 
 <pre><code>sudo vim /usr/share/vim/vim73/filetype.vim
 </code></pre>
