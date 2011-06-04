@@ -108,7 +108,7 @@ Add these lines at the end:
 
 <pre><code>" Template Toolkit
 au BufNewFile,BufRead *.tt,*.tt2
-        \  if getline(1) . getline(2) . getline(3) =~ '\c<!DOCTYPE html'
+        \  if getline(1) . getline(2) . getline(3) =~ '\c<!DOCTYPE html' ||
         \     getline(1) . getline(2) . getline(3) =~ '\c<html'
         \|   setf tt2html
         \| else
