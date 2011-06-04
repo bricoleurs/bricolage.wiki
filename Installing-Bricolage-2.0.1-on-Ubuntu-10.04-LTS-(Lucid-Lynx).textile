@@ -12,7 +12,7 @@ It differs slightly from other installation guides in that it:
 h2. Contents
 
 * <a href="#update_the_system">Update the system</a>
-* <a href="#"install_dependencies">Install dependencies</a>
+* <a href="#install_dependencies">Install dependencies</a>
 * <a href="#configure_apache">Configure Apache</a>
 * <a href="#create_a_self-signed_certificate_for_apache">Create a self-signed certificate for Apache</a>
 * <a href="#configure_postgresql_authentication">Configure PostgreSQL authentication</a>
