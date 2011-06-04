@@ -12,16 +12,20 @@ It differs slightly from other installation guides in that it:
 h2. Contents
 
 * <a href="#update_the_system">Update the system</a>
+* <a href="#"install_dependencies">Install dependencies</a>
 * <a href="#configure_apache">Configure Apache</a>
 * <a href="#create_a_self-signed_certificate_for_apache">Create a self-signed certificate for Apache</a>
-* <a href="#"></a>
-* <a href="#"></a>
-* <a href="#"></a>
-* <a href="#"></a>
-* <a href="#"></a>
-* <a href="#"></a>
-* <a href="#"></a>
-* <a href="#"></a>
+* <a href="#configure_postgresql_authentication">Configure PostgreSQL authentication</a>
+* <a href="#configure_cpan">Configure CPAN</a>
+* <a href="#install_locallib_and_cpanminus">Install local::lib and cpanminus</a>
+* <a href="#prepare_bricolage extlib directory">Prepare Bricolage extlib directory</a>
+* <a href="#install_required_cpan_modules">Install required CPAN modules</a>
+* <a href="#install_optional_cpan_modules">Install optional CPAN modules</a>
+* <a href="#create_a_bricolage_user">Create a Bricolage user</a>
+* <a href="#install_bricolage_from_source">Install Bricolage from source</a>
+* <a href="#create_a_shell_wrapper_to_configure_environment_variables">Create a shell wrapper to configure environment variables</a>
+* <a href="#configure_the_bricolage_apache_script_to_run_at_startup">Configure the Bricolage Apache script to run at startup</a>
+* <a href="#start_bricolage_and_login">Start Bricolage and login</a>
 
 <h2 id="update_the_system">Update the system</h2>
 
@@ -93,7 +97,7 @@ Edit <code>server.key</code> and remove the entire <code>-----BEGIN CERTIFICATE-
 <pre><code>sudo vim /etc/apache2/conf/ssl.key/server.key
 </pre></code>
 
-<h2 id="">Configure Postgres authentication</h2>
+<h2 id="configure_postgresql_authentication">Configure PostgreSQL authentication</h2>
 
 The default installation of PostgreSQL 8.4 on Unbuntu sets _ident_ authentication for the _postgres_ super user.  Here, we change that to _MD5_ password authentication, and then set a password.  This may not be suitable for your needs.  Please see the relevant documentation for more information.
 
@@ -133,7 +137,7 @@ Restart Postgres:
 <pre><code>sudo /etc/init.d/postgresql-8.4 restart
 </pre></code>
 
-<h2 id="">Configure CPAN
+<h2 id="configure_cpan">Configure CPAN</h2>
 
 If you haven't done so already, you may wish to configure CPAN:
 
@@ -145,19 +149,19 @@ o conf commit
 exit
 </pre></code>
 
-<h2 id="">Install local::lib and cpanminus
+<h2 id="install_locallib_and_cpanminus">Install local::lib and cpanminus</h2>
 
 <pre><code>sudo cpan local::lib App::cpanminus
 </pre></code>
 
-<h2 id="">Prepare Bricolage extlib directory
+<h2 id="prepare_bricolage extlib directory">Prepare Bricolage extlib directory</h2>
 
 Create the <code>extlib</code> directory that will hold all the CPAN modules:
 
 <pre><code>sudo mkdir -p /srv/www/bricolage/2.0.1/extlib
 </pre></code>
 
-<h2 id="">Install required CPAN modules
+<h2 id="install_required_cpan_modules">Install required CPAN modules</h2>
 
 These take a while to install:
 
@@ -192,7 +196,7 @@ These take a while to install:
   XML::Writer
 </pre></code>
 
-<h2 id="">Install optional CPAN modules
+<h2 id="install_optional_cpan_modules">Install optional CPAN modules</h2>
 
 You may choose to install additional optional modules, or remove some of those shown.  See _Optional Perl Modules_ in "Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html.
 
@@ -289,7 +293,7 @@ See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public
   Net::FTPServer
 </pre></code>
 
-<h2 id="">Create a Bricolage user
+<h2 id="create_a_bricolage_user">Create a Bricolage user</h2>
 
 Instead of using the default <code>www-data</code> user, we will configure Bricolage to run under its own user (<code>bric201</code>).  For added security, this user will not have a password, a home directory or a shell:
 
@@ -302,7 +306,7 @@ Instead of using the default <code>www-data</code> user, we will configure Brico
     bric201
 </pre></code>
 
-<h2 id="">Install Bricolage 2.0.1 from source
+<h2 id="install_bricolage_from_source">Install Bricolage from source</h2>
 
 <pre><code>sudo mkdir -p /usr/local/src/bricolage
 sudo chown user:user /usr/local/src/bricolage/
@@ -372,7 +376,7 @@ Test and install:
 sudo make install
 </pre></code>
 
-<h2 id="">Create a shell wrapper to configure environment variables
+<h2 id="create_a_shell_wrapper_to_configure_environment_variables">Create a shell wrapper to configure environment variables</h2>
 
 Because Bricolage has not been installed in the default location, the <code>BRICOLAGE_ROOT</code> environment variable must be set with the correct location.  Bricolage also needs to know about the <code>extlib</code> directory.  This sort of configuration is often done by adding the necessary environment variables and configuration code to the <code>~/.bashrc</code> file that belongs to the user under which the process runs.  However, in this case the user (<code>bric201</code>) does not have a shell, a login, or a home directory.  Instead, a bash script will be created which first sets the necessary environment variables, and then calls the original Bricolage script.
 
@@ -422,19 +426,19 @@ Instead of calling the <code>/srv/www/bricolage/2.0.1/bin/bric_*</code> files di
 
 The symlink acts as a shortcut to the <code>bric.sh</code> script.  <code>bric.sh</code> configures the necessary environment variables before executing the Bricolage script of the same name (<code>/srv/www/bricolage/2.0.1/bin/bric_ftpd</code> in the above example).
 
-<h2 id="">Configure the Bricolage Apache script to run at startup
+<h2 id="configure_the_bricolage_apache_script_to_run_at_startup">Configure the Bricolage Apache script to run at startup</h2>
 
 <pre><code>cd /etc/init.d/
 sudo ln -s /usr/local/sbin/bricolage/2.0.1/bric.sh bric_apachectl
 sudo update-rc.d bric_apachectl defaults 92
 </pre></code>
 
-<h2 id="">Configure Bricolage
+<h2 id="configure_bricolage">Configure Bricolage</h2>
 
 <pre><code>sudo vim /srv/www/bricolage/2.0.1/conf/bricolage.conf
 </pre></code>
 
-Set the following as appropriate:
+These are suggested configuration changes -- review the "Distribution Configuration":http://bricolagecms.org/docs/current/api/?Bric::Admin#Distribution-Configuration documentation for more information:
 
 <pre><code>ALWAYS_USE_SSL          = Yes
 TT_OPTIONS              = PRE_CHOMP => 3, POST_CHOMP => 0, TRIM => 1
@@ -442,7 +446,7 @@ AUTO_PREVIEW_MEDIA      = Yes
 MEDIA_UNIQUE_FILENAME   = Yes
 </pre></code>
 
-<h2 id="">Start Bricolage and login
+<h2 id="start_bricolage_and_login">Start Bricolage and login</h2>
 
 <pre><code>sudo /etc/init.d/bric_apachectl start
 </pre></code>
