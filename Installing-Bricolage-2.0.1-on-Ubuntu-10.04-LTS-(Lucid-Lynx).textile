@@ -83,9 +83,12 @@ h2. Configure Postgres authentication
 
 The default installation of PostgreSQL 8.4 on Unbuntu sets _ident_ authentication for the _postgres_ super user.  Here, we change that to _MD5_ password authentication, and then set a password.  This may not be suitable for your needs.  Please see the relevant documentation for more information.
 
-See the "Ubuntu PostrgreSQL guide":https://help.ubuntu.com/10.04/serverguide/C/postgresql.html for a very quick introduction to PostgreSQL.
+Recommended reading:
 
-See the official PostgreSQL 8.4 "Client Authentication":http://www.postgresql.org/docs/8.4/interactive/client-authentication.html documentation for a more thorough explanation of authentication methods.
+* "Ubuntu PostrgreSQL guide":https://help.ubuntu.com/10.04/serverguide/C/postgresql.html for a very quick introduction to PostgreSQL.
+* the official PostgreSQL 8.4 "Client Authentication":http://www.postgresql.org/docs/8.4/interactive/client-authentication.html documentation for a more thorough explanation of authentication methods
+* "&#8220;FATAL: Ident authentication failed&#8221;, or how cool ideas get bad usage schemas":http://www.depesz.com/index.php/2007/10/04/ident/ for a view on why ident authentication is problematic
+* The "Tuning":http://www.bricolagecms.org/docs/current/api/Bric::DBA#Tuning section of the Bricolage documentation for information on tuning PostgreSQL for your hardware
 
 Set a password:
 
