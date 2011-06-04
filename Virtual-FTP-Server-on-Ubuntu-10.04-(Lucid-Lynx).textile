@@ -1,22 +1,14 @@
-The "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#Virtual-FTP-Server-Configuration should be run as the same user that runs the Bricolage Apache process.  This document uses the Ubuntu default of <code>www-data</code>.  You'll need to change this if you are using a different user.
+This document assumes a standard Bricolage installation on Ubuntu.  If you've configured Bricolage with "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.p, as per [[Installing Bricolage 2.0.1 on Ubuntu 10.04 LTS (Lucid Lynx)]], then you'll need to adjust the user name, group and <code>bric_ftpd</code> paths accordingly.  For example:
 
-h2. local::lib
+User: <code>bric201</code>
+Group: <code>bric201</code>
+Path: <code>/usr/local/sbin/bricolage/2.0.1/bric_ftpd</code>
 
-If you've configured Bricolage with "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.p, as per the above document, then you'll need to tell the FTP daemon where to find the <code>extlib</code> directory.  One way to do that is to modify the <code>bin/bric_ftpd</code> file.
+Instead of:
 
-<pre><code>sudo vim /usr/local/bricolage/bin/bric_ftpd
-</pre></code>
-
-Insert the following two lines immediately after the <code>#!/usr/bin/perl -w</code> line:
-
-<pre><code>use FindBin qw($RealBin);
-use local::lib "$RealBin/../extlib";
-</pre></code>
-
-Alternatively, run the following command prior to starting the daemon:
-
-<pre><code>eval $(perl -Mlocal::lib=/usr/local/bricolage/extlib/)
-</pre></code>
+User: <code>www-data</code>
+Group: <code>www-data</code>
+Path: <code>/usr/local/bricolage/bin/bric_ftpd</code>
 
 h2. Enable the Virtual FTP Server
 
@@ -35,6 +27,8 @@ Restart Bricolage:
 </pre></code>
 
 h2. Permissions
+
+The "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#Virtual-FTP-Server-Configuration should be run as the same user that runs the Bricolage Apache process.
 
 You'll probably need to change some permissions to allow <code>www-data</code> to read the Bricolage configuration and write to the FTP log files:
 
