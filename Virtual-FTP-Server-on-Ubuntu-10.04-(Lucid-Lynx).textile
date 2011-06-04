@@ -27,11 +27,9 @@ h2. Permissions
 
 The "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#Virtual-FTP-Server-Configuration should be run as the same user that runs the Bricolage Apache process.
 
-You'll probably need to change some permissions to allow <code>www-data</code> to read the Bricolage configuration and write to the FTP log files:
+You'll probably need to change some permissions to allow <code>www-data</code> to read the Bricolage configuration:
 
 <pre><code>sudo chown -R root:www-data /usr/local/bricolage/conf
-sudo chmod g+w /usr/local/bricolage/log
-sudo chown root:www-data /usr/local/bricolage/log
 </code></pre>
 
 h2. Start and stop the daemon:
