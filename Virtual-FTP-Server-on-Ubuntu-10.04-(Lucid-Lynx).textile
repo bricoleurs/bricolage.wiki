@@ -1,4 +1,4 @@
-This page follows on from "[[Installing Bricolage 2.0.1 on Ubuntu 10.04 LTS (Lucid Lynx)]]".  It assumes that you want to run the "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#Virtual-FTP-Server-Configuration as the <code>www-data</code> user -- the same user that runs the <code>apache2</code> process for Bricolage.
+The "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#Virtual-FTP-Server-Configuration should be run as the same user that runs the Bricolage Apache process.  This document uses the Ubuntu default of <code>www-data</code>.  You'll need to change this if you are using a different user.
 
 h2. local::lib
 
