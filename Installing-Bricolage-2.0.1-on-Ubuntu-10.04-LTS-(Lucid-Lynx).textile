@@ -9,13 +9,27 @@ It differs slightly from other installation guides in that it:
 * describes the installation of some of the more awkward CPAN modules, such as the Crypt::* modules and Net::FTPServer
 * creates a simple shell wrapper so that the Bricolage application files receive the correct <code>BRICOLAGE_ROOT</code> and <code>local::lib</code> environment settings
 
-h2. Update the system
+h2. Contents
+
+* <a href="#update_the_system">Update the system</a>
+* <a href="#configure_apache">Configure Apache</a>
+* <a href="#create_a_self-signed_certificate_for_apache">Create a self-signed certificate for Apache</a>
+* <a href="#"></a>
+* <a href="#"></a>
+* <a href="#"></a>
+* <a href="#"></a>
+* <a href="#"></a>
+* <a href="#"></a>
+* <a href="#"></a>
+* <a href="#"></a>
+
+<h2 id="update_the_system">Update the system</h2>
 
 <pre><code>sudo apt-get update
 sudo apt-get upgrade
 </code></pre>
 
-h2. Install dependencies
+<h2 id="install_dependencies">Install dependencies</h2>
 
 <pre><code>sudo apt-get install \
   apache2 \
@@ -36,7 +50,7 @@ h2. Install dependencies
   postgresql-server-dev-8.4
 </pre></code>
 
-h2. Configure Apache
+<h2 id="configure_apache">Configure Apache</h2>
 
 <pre><code>/etc/init.d/apache2 stop
 </pre></code>
@@ -53,7 +67,7 @@ Enable the "Apache request library":http://packages.ubuntu.com/lucid/libapache2-
 <pre><code>sudo a2enmod apreq ssl
 </pre></code>
 
-h2. Create a self-signed certificate for Apache
+<h2 id="create_a_self-signed_certificate_for_apache">Create a self-signed certificate for Apache</h2>
 
 This step is only necessary if you have chosen to use Apache SSL, and if you are not using a certificate from a trusted certificate authority.  Self-signed certificates are usually only useful for testing, as browsers that encounter them will produce untrusted certificate warnings.
 
@@ -79,7 +93,7 @@ Edit <code>server.key</code> and remove the entire <code>-----BEGIN CERTIFICATE-
 <pre><code>sudo vim /etc/apache2/conf/ssl.key/server.key
 </pre></code>
 
-h2. Configure Postgres authentication
+<h2 id="">Configure Postgres authentication</h2>
 
 The default installation of PostgreSQL 8.4 on Unbuntu sets _ident_ authentication for the _postgres_ super user.  Here, we change that to _MD5_ password authentication, and then set a password.  This may not be suitable for your needs.  Please see the relevant documentation for more information.
 
@@ -92,7 +106,7 @@ Recommended reading:
 
 Set a password:
 
-<pre><code>sudo -u postgres psql postgres
+<pre><code>sudo -u postgres psql
 \password postgres
 </pre></code>
 
@@ -119,7 +133,7 @@ Restart Postgres:
 <pre><code>sudo /etc/init.d/postgresql-8.4 restart
 </pre></code>
 
-h2. Configure CPAN
+<h2 id="">Configure CPAN
 
 If you haven't done so already, you may wish to configure CPAN:
 
@@ -131,19 +145,19 @@ o conf commit
 exit
 </pre></code>
 
-h2. Install local::lib and cpanminus
+<h2 id="">Install local::lib and cpanminus
 
 <pre><code>sudo cpan local::lib App::cpanminus
 </pre></code>
 
-h2. Prepare Bricolage extlib directory
+<h2 id="">Prepare Bricolage extlib directory
 
 Create the <code>extlib</code> directory that will hold all the CPAN modules:
 
 <pre><code>sudo mkdir -p /srv/www/bricolage/2.0.1/extlib
 </pre></code>
 
-h2. Install required CPAN modules
+<h2 id="">Install required CPAN modules
 
 These take a while to install:
 
@@ -178,7 +192,7 @@ These take a while to install:
   XML::Writer
 </pre></code>
 
-h2. Install optional CPAN modules
+<h2 id="">Install optional CPAN modules
 
 You may choose to install additional optional modules, or remove some of those shown.  See _Optional Perl Modules_ in "Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html.
 
@@ -275,7 +289,7 @@ See ""Bug #21261: t/240abort doesn't iterate enough"":https://rt.cpan.org/Public
   Net::FTPServer
 </pre></code>
 
-h2. Create a Bricolage user
+<h2 id="">Create a Bricolage user
 
 Instead of using the default <code>www-data</code> user, we will configure Bricolage to run under its own user (<code>bric201</code>).  For added security, this user will not have a password, a home directory or a shell:
 
@@ -288,7 +302,7 @@ Instead of using the default <code>www-data</code> user, we will configure Brico
     bric201
 </pre></code>
 
-h2. Install Bricolage 2.0.1 from source
+<h2 id="">Install Bricolage 2.0.1 from source
 
 <pre><code>sudo mkdir -p /usr/local/src/bricolage
 sudo chown user:user /usr/local/src/bricolage/
@@ -358,7 +372,7 @@ Test and install:
 sudo make install
 </pre></code>
 
-h2. Create a shell wrapper to configure environment variables
+<h2 id="">Create a shell wrapper to configure environment variables
 
 Because Bricolage has not been installed in the default location, the <code>BRICOLAGE_ROOT</code> environment variable must be set with the correct location.  Bricolage also needs to know about the <code>extlib</code> directory.  This sort of configuration is often done by adding the necessary environment variables and configuration code to the <code>~/.bashrc</code> file that belongs to the user under which the process runs.  However, in this case the user (<code>bric201</code>) does not have a shell, a login, or a home directory.  Instead, a bash script will be created which first sets the necessary environment variables, and then calls the original Bricolage script.
 
@@ -408,14 +422,14 @@ Instead of calling the <code>/srv/www/bricolage/2.0.1/bin/bric_*</code> files di
 
 The symlink acts as a shortcut to the <code>bric.sh</code> script.  <code>bric.sh</code> configures the necessary environment variables before executing the Bricolage script of the same name (<code>/srv/www/bricolage/2.0.1/bin/bric_ftpd</code> in the above example).
 
-h2. Configure the Bricolage Apache script to run at startup
+<h2 id="">Configure the Bricolage Apache script to run at startup
 
 <pre><code>cd /etc/init.d/
 sudo ln -s /usr/local/sbin/bricolage/2.0.1/bric.sh bric_apachectl
 sudo update-rc.d bric_apachectl defaults 92
 </pre></code>
 
-h2. Configure Bricolage
+<h2 id="">Configure Bricolage
 
 <pre><code>sudo vim /srv/www/bricolage/2.0.1/conf/bricolage.conf
 </pre></code>
@@ -428,7 +442,7 @@ AUTO_PREVIEW_MEDIA      = Yes
 MEDIA_UNIQUE_FILENAME   = Yes
 </pre></code>
 
-h2. Start Bricolage and login
+<h2 id="">Start Bricolage and login
 
 <pre><code>sudo /etc/init.d/bric_apachectl start
 </pre></code>
