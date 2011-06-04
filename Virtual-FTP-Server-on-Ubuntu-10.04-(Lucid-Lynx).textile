@@ -23,11 +23,6 @@ Edit <code>bricolage.conf</code>:
 ENABLE_FTP_SERVER       = Yes
 </pre></code>
 
-Restart Bricolage:
-
-<pre><code>sudo /etc/init.d/bric_apachectl start
-</pre></code>
-
 h2. Permissions
 
 The "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#Virtual-FTP-Server-Configuration should be run as the same user that runs the Bricolage Apache process.
