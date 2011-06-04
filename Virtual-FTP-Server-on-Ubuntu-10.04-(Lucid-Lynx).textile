@@ -99,14 +99,12 @@ cd petdance-vim-perl-23483b7/
 make install
 </code></pre>
 
-Edit Vim filetype file (<code>vim73</code> may need changing if you have a different version of Vim):
+To enable automatic syntax detection, add the following lines to the end of <code>filetype.vim</code>(<code>vim73</code> may need changing if you have a different version of Vim):
 
 <pre><code>sudo vim /usr/share/vim/vim73/filetype.vim
 </code></pre>
 
-Add these lines at the end:
-
-<pre><code>" Template Toolkit
+<pre><code>" TT2 - Template Toolkit
 au BufNewFile,BufRead *.tt,*.tt2
         \  if getline(1) . getline(2) . getline(3) =~ '\c<!DOCTYPE html' ||
         \     getline(1) . getline(2) . getline(3) =~ '\c<html'
