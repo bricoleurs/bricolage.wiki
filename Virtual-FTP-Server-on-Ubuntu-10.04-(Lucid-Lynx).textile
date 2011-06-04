@@ -66,7 +66,7 @@ Not connected.
 Not connected.
 </code></pre>
 
-Any updates to this section would therefore be appreciated :)
+Any updates to this section would therefore be appreciated :)  See "Virtual FTP Server with Vim":http://www.gossamer-threads.com/lists/bricolage/users/40174 for more information.
 
 h3. Swap files
 
