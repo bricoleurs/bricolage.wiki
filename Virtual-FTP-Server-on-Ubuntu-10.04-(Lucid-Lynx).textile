@@ -1,4 +1,4 @@
-This document assumes a standard Bricolage installation on Ubuntu.  If you've configured Bricolage with "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.p, as per [[Installing Bricolage 2.0.1 on Ubuntu 10.04 LTS (Lucid Lynx)]], then you'll need to adjust the user name, group and <code>bric_ftpd</code> paths accordingly.  For example:
+This document assumes a standard Bricolage installation on Ubuntu.  If you've configured Bricolage with "local::lib":http://search.cpan.org/dist/local-lib/lib/local/lib.p and a different user, as per [[Installing Bricolage 2.0.1 on Ubuntu 10.04 LTS (Lucid Lynx)]], then you'll need to adjust the user name, group and <code>bric_ftpd</code> paths accordingly.  For example:
 
 User: <code>bric201</code>
 Group: <code>bric201</code>
