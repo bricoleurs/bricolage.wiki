@@ -34,7 +34,7 @@ The "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#V
 
 You'll probably need to change some permissions to allow <code>www-data</code> to read the Bricolage configuration and write to the FTP log files:
 
-<pre><code>sudo chown root:www-data /usr/local/bricolage/conf/*
+<pre><code>sudo chown -R root:www-data /usr/local/bricolage/conf
 sudo chown www-data:www-data /usr/local/bricolage/log/ftp.log
 </code></pre>
 
