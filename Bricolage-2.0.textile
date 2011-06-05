@@ -51,7 +51,7 @@ A quick guide on how to get the Bricolage "Virtual FTP Server":http://bricolagec
 __~by "David Wheeler":http://www.kineticode.com/ on October 28, 2004~__
 
 "Bricolage 2.0 On Ubuntu Lucid Server Installation Notes":http://staff.adams.edu/~cdmiller/posts/Bricolage2.0-Lucid-install-notes/
-__~by "Cameron Miller":http://staff.adams.edu/~cdmiller/, July 7, 2010~__
+__~by "Cameron Miller":http://staff.adams.edu/~cdmiller/ on July 7, 2010~__
 
 "Installing Bricolage 2 on Mac OS X 10.6 &#8220;Snow Leopard&#8221;":http://blogs.perl.org/users/phillip_smith/2010/07/not-for-the-faint-of-heart-installing-bricolage-2-on-os-x-106-snow-leopard.html
 __~by "Phillip Smith":http://www.phillipadsmith.com/ on July 2, 2010~__
