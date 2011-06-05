@@ -17,25 +17,25 @@ Although quite old by web standards, the following articles are still relevant, 
 
 bq. Done right, you get the Holy Grail of one canonical document and unlimited representations of that document.
 
-__~by David Wheeler August 27, 2004~__
+__~by "David Wheeler":http://www.kineticode.com/ August 27, 2004~__
 
 "Document Modeling with Bricolage":http://www.perl.com/pub/a/2005/11/23/bricolage_analysis.html
 
 bq. Bricolage encourages a highly structured model for your documents
 
-__~by David Wheeler November 23, 2005~__
+__~by "David Wheeler":http://www.kineticode.com/ November 23, 2005~__
 
 "Ten things to love (or hate) about Bricolage":http://www.newint.org/blog/tech/2009/07/06/ten-things-to-love-or-hate-about-bricolage/
 
 bq. a tireless workhorse -- a system that just keeps giving and giving
 
-__~by Phillip A. Smith on July 6, 2009~__
+__~by "Phillip Smith":http://www.phillipadsmith.com/ on July 6, 2009~__
 
 "Ten things to love (or hate) about Bricolage. Part II.":http://www.newint.org/blog/tech/2009/07/15/ten-things-to-love-or-hate-about-bricolage-part-2/
 
 bq. The core of Bricolage's ewwy-chewy-goodness &hellip; is its flexible approach to describing assets and creating interfaces
 
-__~by Phillip A. Smith on July 15, 2009~__
+__~by "Phillip Smith":http://www.phillipadsmith.com/ on July 15, 2009~__
 
 h2. Installing Bricolage
 
@@ -48,13 +48,13 @@ A complete step-by-step guide to installing Bricolage 2.0.1 on a clean Ubuntu 10
 A quick guide on how to get the Bricolage "Virtual FTP Server":http://bricolagecms.org/docs/current/api/?Bric::Admin#Virtual-FTP-Server-Configuration up and running on Ubuntu 10.04.
 
 "Installing Bricolage":http://www.perl.com/pub/2004/10/28/bricolage_installation.html
-__~by David Wheeler on October 28, 2004~__
+__~by "David Wheeler":http://www.kineticode.com/ on October 28, 2004~__
 
 "Bricolage 2.0 On Ubuntu Lucid Server Installation Notes":http://staff.adams.edu/~cdmiller/posts/Bricolage2.0-Lucid-install-notes/
-__~by Cameron Miller, July 7, 2010~__
+__~by "Cameron Miller":http://staff.adams.edu/~cdmiller/, July 7, 2010~__
 
 "Installing Bricolage 2 on Mac OS X 10.6 &#8220;Snow Leopard&#8221;":http://blogs.perl.org/users/phillip_smith/2010/07/not-for-the-faint-of-heart-installing-bricolage-2-on-os-x-106-snow-leopard.html
-__~by Phillip Smith on July 2, 2010~__
+__~by "Phillip Smith":http://www.phillipadsmith.com/ on July 2, 2010~__
 
 [[HOWTO: How to run Bricolage on a Virtual Host and on Non Standard Ports]]
 
@@ -87,7 +87,7 @@ h3. Permissions
 bq. Permissions, though confusing as hell, is one of the areas where Bricolage really shines. For a general overview, just have a scan through the Bricolage Security Guide. And, if you want to know more, just read it another five times. ;-)
 
 "Bricolage permissions 101":http://www.phillipadsmith.com/2008/04/bricolage-permissions-101.html
-__~by Phillip Smith on April 2, 2008~__
+__~by "Phillip Smith":http://www.phillipadsmith.com/ on April 2, 2008~__
 
 h2. How To & Tutorials
 
