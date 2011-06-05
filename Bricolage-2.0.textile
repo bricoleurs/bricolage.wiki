@@ -83,6 +83,7 @@ Template Producing: Advanced Topics
 h3. Permissions
 
 "The Bricolage Security Guide":http://bricolage.cc/docs/current/api/?Bric::Security
+
 bq. Permissions, though confusing as hell, is one of the areas where Bricolage really shines. For a general overview, just have a scan through the Bricolage Security Guide. And, if you want to know more, just read it another five times. ;-)
 
 "Bricolage permissions 101":http://www.phillipadsmith.com/2008/04/bricolage-permissions-101.html
