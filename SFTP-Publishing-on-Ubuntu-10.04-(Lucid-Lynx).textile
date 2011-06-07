@@ -26,14 +26,14 @@ Create a password for the remote user:
 <pre><code>sudo passwd remote_user
 </code></pre>
 
-h2. Create SSH certificates on the Bricolage server
+h2. Create SSH keys on the Bricolage server
 
-Make directory for SSH certificates:
+Make directory for SSH keys:
 
 <pre><code>sudo mkdir -m 0700 /usr/local/bricolage/.ssh
 </code></pre>
 
-Create SSH certificates -- for added security, enter a password when prompted:
+Create SSH keys -- for added security, enter a password when prompted:
 
 <pre><code>sudo ssh-keygen \
   -t rsa \
