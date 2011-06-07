@@ -99,7 +99,9 @@ If you are unable to connect, ensure that the file permissions for the SSH keys 
 
 Type <code>quit</code> to exit the SFTP console.
 
-hDisable SSH password authentication on remote server (optional):
+h2. Disable SSH password authentication on remote server (optional):
+
+This step prevents SSH connections from using password authentication (it does not prevent the use of password protected SSH keys):
 
 <pre><code>sudo vim /etc/ssh/sshd_config
 </code></pre>
