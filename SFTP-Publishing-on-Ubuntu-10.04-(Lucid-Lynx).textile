@@ -67,7 +67,7 @@ SFTP_PUBLIC_KEY_FILE    = /usr/local/bricolage/.ssh/id_rsa.pub
 FTP_UNLINK_BEFORE_MOVE  = Yes
 </code></pre>
 
-*Note:* Enabling <code>FTP_UNLINK_BEFORE_MOVE</code> is optional.  However, if you receive the following error when attempting to publish, enabling it should solve the problem:
+*Note:* Enabling <code>FTP_UNLINK_BEFORE_MOVE</code> is optional.  However, if you receive the following error when attempting to publish updated files, enabling it should solve the problem:
 
 <pre><code>An error occurred while processing your request:
 
