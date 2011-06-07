@@ -50,7 +50,7 @@ sudo chmod 0600 \
   /usr/local/bricolage/.ssh/id_rsa.pub
 </code></pre>
 
-h2. Copy the public key to the remote server
+h2. Copy the public key from the Bricolage server to the remote server
 
 <pre><code>sudo ssh-copy-id \
   -i /usr/local/bricolage/.ssh/id_rsa \
