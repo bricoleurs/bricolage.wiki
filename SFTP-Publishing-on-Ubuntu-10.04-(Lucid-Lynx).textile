@@ -11,6 +11,7 @@ h3. Dependencies
 It is assumed that libgmp3-dev libssh2, Net::SFTP, Net::SSH2 and Net::SSH::Perl have all been installed on the Bricolage server.  See [[Installing Bricolage 2.0.1 on Ubuntu 10.04 LTS (Lucid Lynx)]] for more information.  Note that it is recommended that the latest version of libssh2 be installed from source, rather than using the Ubuntu libssh2-1-dev package.
 
 h2. Create a user on the remote server
+__From the remote server __
 
 Create a separate user account for the website files on the remote server.  A <code>public_html</code> directory in the user's home area will be used as the website's document root.
 
@@ -26,7 +27,8 @@ Create a password for the remote user:
 <pre><code>sudo passwd remote_user
 </code></pre>
 
-h2. Create SSH keys on the Bricolage server
+h2. Create SSH keys
+__From the Bricolage server __
 
 Make directory for SSH keys:
 
@@ -50,7 +52,8 @@ sudo chmod 0600 \
   /usr/local/bricolage/.ssh/id_rsa.pub
 </code></pre>
 
-h2. Copy the public key from the Bricolage server to the remote server
+h2. Copy the public key from to the remote server
+__From the Bricolage server __
 
 <pre><code>sudo ssh-copy-id \
   -i /usr/local/bricolage/.ssh/id_rsa \
@@ -68,7 +71,8 @@ If you are unable to connect, ensure that the file permissions for the SSH keys 
 
 Type <code>quit</code> to exit the SFTP console.
 
-h2. Disable SSH password authentication on remote server (optional):
+h2. Disable SSH password authentication (optional):
+__From the remote server __
 
 This step prevents SSH connections from using password authentication (it does not prevent the use of password protected SSH keys):
 
@@ -85,7 +89,8 @@ Restart the SSH daemon:
 <pre><code>sudo /etc/init.d/ssh restart
 </code></pre>
 
-h2. Configure Bricolage to enable SFTP
+h2. Enable SFTP from Bricolage
+__From the Bricolage server __
 
 For more information about the configuration directives, see "Distribution Configuration":http://bricolagecms.org/docs/current/api/Bric::Admin#Distribution-Configuration.
 
@@ -116,7 +121,8 @@ Restart Bricolage:
 <pre><code>sudo /etc/init.d/bric_apachectl restart
 </code></pre>
 
-h2. Configure a Bricolage publishing destination
+h2. Create Bricolage publishing destination
+__From the Bricolage server __
 
 From the Bricolage GUI:
 
