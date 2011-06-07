@@ -12,7 +12,7 @@ It is assumed that libgmp3-dev libssh2, Net::SFTP, Net::SSH2 and Net::SSH::Perl 
 
 h2. Create a user on the remote server
 
-__From the remote server __
+__From the remote server__
 
 Create a separate user account for the website files on the remote server.  A <code>public_html</code> directory in the user's home area will be used as the website's document root.
 
@@ -30,7 +30,7 @@ Create a password for the remote user:
 
 h2. Create SSH keys
 
-__From the Bricolage server __
+__From the Bricolage server__
 
 Make directory for SSH keys:
 
@@ -56,7 +56,7 @@ sudo chmod 0600 \
 
 h2. Copy the public key from to the remote server
 
-__From the Bricolage server __
+__From the Bricolage server__
 
 <pre><code>sudo ssh-copy-id \
   -i /usr/local/bricolage/.ssh/id_rsa \
@@ -76,7 +76,7 @@ Type <code>quit</code> to exit the SFTP console.
 
 h2. Disable SSH password authentication (optional)
 
-__From the remote server __
+__From the remote server__
 
 This step prevents SSH connections from using password authentication (it does not prevent the use of password protected SSH keys):
 
@@ -95,7 +95,7 @@ Restart the SSH daemon:
 
 h2. Enable SFTP from Bricolage
 
-__From the Bricolage server __
+__From the Bricolage server__
 
 For more information about the configuration directives, see "Distribution Configuration":http://bricolagecms.org/docs/current/api/Bric::Admin#Distribution-Configuration.
 
@@ -128,7 +128,7 @@ Restart Bricolage:
 
 h2. Create Bricolage publishing destination
 
-__From the Bricolage server __
+__From the Bricolage server__
 
 From the Bricolage GUI:
 
