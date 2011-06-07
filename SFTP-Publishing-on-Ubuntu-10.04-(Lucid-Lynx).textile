@@ -50,38 +50,7 @@ sudo chmod 0600 \
   /usr/local/bricolage/.ssh/id_rsa.pub
 </code></pre>
 
-h2. Configure Bricolage to enable SFTP
-
-For more information about the configuration directives, see "Distribution Configuration":http://bricolagecms.org/docs/current/api/Bric::Admin#Distribution-Configuration.
-
-Edit <code>bricolage.conf</code>:
-
-<pre><code>sudo vim /usr/local/bricolage/conf/bricolage.conf
-</code></pre>
-
-<pre><code>ENABLE_SFTP_MOVER       = Yes
-SFTP_MOVER_CIPHER       = 0
-SFTP_KEY_TYPE           = ssh-rsa
-SFTP_PRIVATE_KEY_FILE   = /usr/local/bricolage/.ssh/id_rsa
-SFTP_PUBLIC_KEY_FILE    = /usr/local/bricolage/.ssh/id_rsa.pub
-FTP_UNLINK_BEFORE_MOVE  = Yes
-</code></pre>
-
-*Note:* Enabling <code>FTP_UNLINK_BEFORE_MOVE</code> is optional.  However, if you receive the following error when attempting to publish updated files, enabling it should solve the problem:
-
-<pre><code>An error occurred while processing your request:
-
-Error renaming 'index.htm.tmp' to 'index.htm' on 'remote_server'
-
-4 SSH_FX_FAILURE
-</code></pre>
-
-Restart Bricolage:
-
-<pre><code>sudo /etc/init.d/bric_apachectl restart
-</code></pre>
-
-Copy the public key to the remote server:
+h2. Copy the public key to the remote server
 
 <pre><code>sudo ssh-copy-id \
   -i /usr/local/bricolage/.ssh/id_rsa \
@@ -116,7 +85,38 @@ Restart the SSH daemon:
 <pre><code>sudo /etc/init.d/ssh restart
 </code></pre>
 
-h2. Configure Bricolage
+h2. Configure Bricolage to enable SFTP
+
+For more information about the configuration directives, see "Distribution Configuration":http://bricolagecms.org/docs/current/api/Bric::Admin#Distribution-Configuration.
+
+Edit <code>bricolage.conf</code>:
+
+<pre><code>sudo vim /usr/local/bricolage/conf/bricolage.conf
+</code></pre>
+
+<pre><code>ENABLE_SFTP_MOVER       = Yes
+SFTP_MOVER_CIPHER       = 0
+SFTP_KEY_TYPE           = ssh-rsa
+SFTP_PRIVATE_KEY_FILE   = /usr/local/bricolage/.ssh/id_rsa
+SFTP_PUBLIC_KEY_FILE    = /usr/local/bricolage/.ssh/id_rsa.pub
+FTP_UNLINK_BEFORE_MOVE  = Yes
+</code></pre>
+
+*Note:* Enabling <code>FTP_UNLINK_BEFORE_MOVE</code> is optional.  However, if you receive the following error when attempting to publish updated files, enabling it should solve the problem:
+
+<pre><code>An error occurred while processing your request:
+
+Error renaming 'index.htm.tmp' to 'index.htm' on 'remote_server'
+
+4 SSH_FX_FAILURE
+</code></pre>
+
+Restart Bricolage:
+
+<pre><code>sudo /etc/init.d/bric_apachectl restart
+</code></pre>
+
+h2. Configure a Bricolage publishing destination
 
 From the Bricolage GUI:
 
