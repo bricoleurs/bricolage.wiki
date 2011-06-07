@@ -2,7 +2,7 @@ h2. Prerequisites
 
 h3. Servers
 
-This guide assumes the use of two Ubuntu 10.04 servers, both with the OpenSSH Ubuntu "ssh":http://packages.ubuntu.com/lucid/ssh package installed.  An SFTP server is included as part of the OpenSSH server.
+This guide assumes the use of two Ubuntu 10.04 servers, both with the OpenSSH "ssh":http://packages.ubuntu.com/lucid/ssh meta-package installed.  An SFTP server is included as part of the OpenSSH server.
 
 One server is the Bricolage server -- the server on which Bricolage CMS is running.  The other server is a remote server onto which the Bricolage content is to be published -- the web server.  The remote server hostname is shown as <code>remote_server</code>, and the user with permissions to the remote directory structure is <code>remote_user</code>.
 
