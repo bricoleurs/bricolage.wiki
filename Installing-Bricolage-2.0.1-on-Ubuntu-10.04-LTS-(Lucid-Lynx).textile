@@ -445,8 +445,7 @@ sudo update-rc.d bric_apachectl defaults 92
 
 These are suggested configuration changes -- review the "Distribution Configuration":http://bricolagecms.org/docs/current/api/?Bric::Admin#Distribution-Configuration documentation for more information:
 
-<pre><code>ALWAYS_USE_SSL          = Yes
-TT_OPTIONS              = PRE_CHOMP => 3, POST_CHOMP => 0, TRIM => 1
+<pre><code>TT_OPTIONS              = PRE_CHOMP => 3, POST_CHOMP => 0, TRIM => 1
 AUTO_PREVIEW_MEDIA      = Yes
 MEDIA_UNIQUE_FILENAME   = Yes
 </pre></code>
