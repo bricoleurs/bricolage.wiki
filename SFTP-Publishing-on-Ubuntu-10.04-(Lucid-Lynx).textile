@@ -71,7 +71,7 @@ FTP_UNLINK_BEFORE_MOVE  = Yes
 
 <pre><code>An error occurred while processing your request:
 
-Error renaming 'index.htm.tmp' to 'index.htm' on 'my_server'
+Error renaming 'index.htm.tmp' to 'index.htm' on 'remote_server'
 
 4 SSH_FX_FAILURE
 </code></pre>
@@ -81,14 +81,14 @@ Restart Bricolage:
 <pre><code>sudo /etc/init.d/bric_apachectl restart
 </code></pre>
 
-Copy the public key to remote server:
+Copy the public key to the remote server:
 
-<pre><code>sudo ssh-copy-id -i /usr/local/bricolage/.ssh/id_rsa remote_user@my_server
+<pre><code>sudo ssh-copy-id -i /usr/local/bricolage/.ssh/id_rsa remote_user@remote_server
 </code></pre>
 
 Check that you can login via SFTP:
 
-<pre><code>sudo sftp -oIdentityFile=/usr/local/bricolage/.ssh/id_rsa remote_user@my_server
+<pre><code>sudo sftp -oIdentityFile=/usr/local/bricolage/.ssh/id_rsa remote_user@remote_server
 </code></pre>
 
 If you are unable to connect, ensure that the file permissions for the SSH keys are correct, and that you are using the correct username and password.
