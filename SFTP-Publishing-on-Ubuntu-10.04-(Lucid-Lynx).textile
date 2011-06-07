@@ -140,4 +140,4 @@ __Next &rarr;__
 Add A New Server (section 5, SERVERS)
 
 |_. Host Name     |_. OS   |_. Document Root                |_. Login       |_. Password             |
-|   remote_server |_. Unix |_. /srv/www/website/public_html |   remote_user |_. __SSH key password__ |
+|   remote_server |   Unix |   /srv/www/website/public_html |   remote_user |   __SSH key password__ |
