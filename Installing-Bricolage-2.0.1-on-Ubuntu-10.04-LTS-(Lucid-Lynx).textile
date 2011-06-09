@@ -418,7 +418,7 @@ Make <code>bric.sh</code> executable:
 Use the filenames from each of the files in the <code>/srv/www/bricolage/2.0.1/bin/</code> directory to create symlinks to <code>bric.sh</code>:
 
 <pre><code>for file in $(ls --format=single-column -AL /srv/www/bricolage/2.0.1/bin); \
-  do sudo ln -s bric.sh `basename $file`; \
+  do sudo ln -s bric.sh $file; \
 done
 </pre></code>
 
