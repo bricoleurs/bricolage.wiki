@@ -31,6 +31,8 @@
                 <dd>Commentary and other literary exercises as they pertain to professional, college, national team and youth soccer in the United States and Canada.</dd>
             <dt><a href="http://www.flynngroupky.com/">Flynn Group</a></dt>
                 <dd>Using the ability to add multiple output channels to a single story in Bricolage, Flynn Group is able to manage their property listings stories, and the <a href="http://www.flynngroupky.com/properties/properties_list.php">list of available properties<a/> page is automatically updated, as is the JavaScript include file needed to power the Google Maps overview.</dd>
+            <dt><a href="http://www.groupcomplete.com">Group Complete</a></dt>
+                <dd>Group Complete is a collaborative & real-time mobile data collection system for Android and iOS.  Bricolage is used to power the website, RSS feeds and provide content for email marketing campaigns for the product.</dd>
             <dt><a href="http://www.ifex.org/" title="Visit IFEX.org">IFEX</a></dt>
                 <dd>The International Freedom of Expression eXchange (IFEX) is a global network of 88 organisations working to defend and promote the right to free expression. IFEX.org uses Bricolage to power both its website (with content in English, French, Spanish and Arabic) and its large network of email alerts and publications.</dd>
             <dt><a href="http://www.insightonconflict.org/" title="Visit Insight on Conflict">Insight on Conflict</a></dt>
