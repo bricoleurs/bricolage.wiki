@@ -22,6 +22,8 @@ By Adams State College
 
 h2. Basic tutorials
 
+**This links are not working. Need fixing -- Phillip**
+
 "Quick overview of Bricolage's user interface":http://wiki.github.com/bricoleurs/bricolage/getting-started-using-the-user-interface
 By ScottLanning
 
