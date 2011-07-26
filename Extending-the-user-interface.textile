@@ -1,3 +1,5 @@
+[PROPOSED DOC UPDATE: DEPRECIATE THIS PAGE]
+
 h2. Grease Monkey Scripts
 
 A collection of "Greasemonkey":http://greasemonkey.mozdev.org/ scripts to enhance the Bricolage UI.
