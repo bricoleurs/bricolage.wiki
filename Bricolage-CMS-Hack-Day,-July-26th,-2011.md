@@ -8,5 +8,6 @@ Put your ideas / ticket here:
 - Mason 2 / PSGI port
 - Developing a "Quick start" guide for new users
 - The ever-present need for better documentation
+- Putting the document model stuff back on the bricolagecms.org web site
 
 More here please!
