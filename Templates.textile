@@ -1,7 +1,6 @@
+A Template takes the data in a Story and translates it in to something more legible. This is usually HTML, but it could be anything; text, XML, PHP, JSP, PDF, or whatever else you need.
 
-A Template takes the data in a [[Story]] and translates it in to something more legible. This is usually HTML, but it could be anything; text, XML, PHP, JSP, PDF, or whatever else you need.
-
-In [[Bricolage]] a template is associated with an [[OutputChannel][Output Channel]]. You can have more than one Output Channel. For each story, the [[Publish]] step checks to see if there is a Template that matches both the [[Story Type]] and the Output Channel. If so, the data is run through the Template and a file is created. If there are multiple matches they are all run.
+In Bricolage a template is associated with an OutputChannel. You can have more than one Output Channel. For each story, the [[Publish]] step checks to see if there is a Template that matches both the [[Story Type]] and the Output Channel. If so, the data is run through the Template and a file is created. If there are multiple matches they are all run.
 
 In this way, you can generate all the files you need from a given Story without duplicating any data. 
 
