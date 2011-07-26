@@ -1,6 +1,6 @@
 h2. Mac OS X 10.6 “Snow Leopard”
 
-Instructions written up on "Phillip Smith's blog":http://www.phillipadsmith.com/2010/07/not-for-the-faint-of-heart-installing-bricolage-2-on-mac-os-x-106-snow-leopard.html
+Instructions written up on "Phillip Smith's blog.":http://www.phillipadsmith.com/2010/07/not-for-the-faint-of-heart-installing-bricolage-2-on-mac-os-x-106-snow-leopard.html
 
 h2. Mac OS X 10.5 “Leopard”
 
