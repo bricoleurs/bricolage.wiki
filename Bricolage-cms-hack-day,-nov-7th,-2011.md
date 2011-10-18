@@ -9,6 +9,6 @@ Put your ideas / ticket here:
 - Developing a "Quick start" guide for new users
 - The ever-present need for better documentation
 - Putting the document model stuff back on the bricolagecms.org web site
-- And for the writer / creative types out there we're going to be talking about some recent digital projects that may were at least partly managed by the Bricolage CMS.
+- And for the writer / creative types out there we're going to be talking about some recent digital projects that were at least partly managed by the Bricolage CMS.
 
 More here please!
