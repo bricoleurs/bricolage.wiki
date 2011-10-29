@@ -5,6 +5,7 @@ Join us on IRC! That's channel **#bricolage** on `irc.perl.org`.
 Put your ideas / ticket here:
 
 - UI / CSS revamp
+- REPL interface for testing and quick scripting
 - Mason 2 / PSGI port
 - Developing a "Quick start" guide for new users
 - The ever-present need for better documentation
