@@ -4,6 +4,7 @@ Join us on IRC! That's channel **#bricolage** on `irc.perl.org`.
 
 Put your ideas / ticket here:
 
+- Bug #240 [Return button does not work in modern browsers (IE9, FF4+)](http://bricolage.lighthouseapp.com/projects/29601/tickets/240)
 - UI / CSS revamp
 - REPL interface for testing and quick scripting
 - Mason 2 / PSGI port
