@@ -10,6 +10,7 @@ Put your ideas / ticket here:
  * REPL interface for testing and quick scripting
 * UI / CSS revamp
  * Implement a "Select All" (maybe "Select All Results) for most list-type screens.
+ * Assets on desks should have check-boxes: At the top/bottom of the screen, there should be an 'Actions' menu, which would include: Check-in, Check-out, Move, Delete, and Publish.
  * Hook Alerts up to Notifier JS http://srirangan.net/tag/notifier-js
 * Marketing
   * Publish a newsletter
