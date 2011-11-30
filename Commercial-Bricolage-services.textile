@@ -18,8 +18,7 @@ People and organizations that provide commercial Bricolage services:
 "Gossamer Threads":http://gossamer-threads.com/ has been working with Perl and developing applications in Perl since 1995. Drawing upon their experience with the language, they’ve set up a hosting platform to support Bricolage the way it should be supported.
 
 **PostgreSQL Experts, Inc.**
-Co-Founded by Bricolage maintainer and lead developer David Wheeler, "PGX":http://www.pgexperts.com/ is a San
-Francisco-based consulting firm which offers support and consulting on the PostgreSQL database and applications that use PostgreSQL, including, of course, Bricolage.
+Co-Founded by Bricolage maintainer and lead developer David Wheeler, "PGX":http://www.pgexperts.com/ is a San Francisco-based consulting firm which offers support and consulting on the PostgreSQL database and applications that use PostgreSQL, including, of course, Bricolage.
 
 **Pectopah Productions**
 "Pectopah":http://pectopah.com/ specializes in building large, complex web sites and services using open-source applications and custom web software. Our content management system (CMS) of choice is Bricolage, an open-source enterprise-class application.
