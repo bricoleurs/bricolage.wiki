@@ -1,10 +1,10 @@
  <p>Bricolage is used to manage a vast array of Websites in a variety of organizations world-wide. Here is a sampling of some of the best-known sites to be powered by Bricolage. </p>
           <dl class="sites">
             <dt><a href="http://www.adcouncil.org/" title="Visit Ad Council">Ad Council</a></dt>
-            <dt><a href="http://www.adams.edu/" title="Visit Adams State College">Adams State College</a></dt>
-                <dd>Adams State College located in the beautiful San Luis Valley, is the designated Regional Education Provider for southern Colorado. Bricolage manages the primary web presence for the college with over 70 active users producing static and dynamic content.<br />
+            <dt><a href="http://www.adams.edu/" title="Visit Adams State University">Adams State University</a></dt>
+                <dd>Adams State University located in the beautiful San Luis Valley, is the designated Regional Education Provider for southern Colorado. Bricolage manages the primary web presence for the college with over 70 active users producing static and dynamic content.<br />
                 <br />
-                For a look at the Adams State College Bricolage installation in action, visit <a target="_blank" href="http://www.adams.edu/about/site/about_tutorials/about_tutorials.php">this series of online tutorials</a>. (Links to individual tutorial sections are in the right-hand column.)</dd>
+                For a look at the Adams State University Bricolage installation in action, visit <a target="_blank" href="http://www.adams.edu/about/site/about_tutorials.php">this series of online tutorials</a>. (Links to individual tutorial sections are in the right-hand column.)</dd>
             <dt><a href="http://www.ambusi.com/" title="Visit American Business Institute">American Business Institute</a></dt>
                 <dd>AmBusi is a Membership Organization dedicated to helping small businesses save time and money. All membership content, and public content preview is managed through Bricolage.</dd>
             <dt><a href="http://www.archenergy.com/" title="Visit Architectural Energy Corporation">Architectural Energy Corporation</a></dt>
