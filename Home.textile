@@ -1,5 +1,6 @@
 h1. Welcome to the Bricolage Wiki
 
+I am happy to inform you that bricolage was added to "sysfaq.net":http://sysfaq.net/﻿. A Content Management Software Comparison & Review Website. Please feel free to add a small "Review about bricolage":http://sysfaq.net/bricolage/ and maybe other CMS you may use.
 bq. Bricolage, an open-source enterprise-class content management and publishing system, greatly simplifies the complex tasks of creating, managing, and publishing the vast libraries of content essential to any organization. Includes advanced features such as fully-configurable workflows, customizable document types, multisite management capabilities, and comprehensive Perl- and PHP-based templating support. Built to support large organizations.
 
 If you're new to Bricolage be sure to visit the "official Bricolage site":http://bricolagecms.org/ to learn of the various "support options":http://bricolagecms.org/support/ available.
