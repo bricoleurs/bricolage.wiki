@@ -20,7 +20,7 @@ This command creates a new local branch named “1449” and checks it out. I've
 
 <pre>
 git add lib/Bric.pm
-git commit -m 'Fixed typo in `Bric.pm`.
+git commit -m 'Fixed typo in `Bric.pm`.'
 </pre>
 
 Or, if you don't add any new files, you can commit all your current changes at once with @git commit -a@:
