@@ -51,7 +51,7 @@ git push origin --set-upstream +1449
 
 Great! Now your own fork has the changes on GitHub, free to be pulled in by anyone else who has cloned your fork. But your aim, of course, is to get the bug fix into the project repository. Chances are good that a project administrator will see your bug fix sooner or later and simply pull them in.
 
-But if you'd like to alert them to the fix so that they pull it in sooner rather than later, hit the home page for your fork of the project and click the !http://github.com/images/modules/repos/pull_request_button.png! button. This will open up a lightbox window in which you can type up a message to the project administrators, perhaps something like:
+But if you'd like to alert them to the fix so that they pull it in sooner rather than later, hit the home page for your fork of the project and click the “New Pull Request” button. This will open up a lightbox window in which you can type up a message to the project administrators, perhaps something like:
 
 <blockquote>
 Fellow Bricoleurs,
